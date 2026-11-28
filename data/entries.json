@@ -1400,6 +1400,74 @@
         "writing"
       ],
       "files": []
+    },
+    {
+      "id": "aws-associate-speaker-cert-2025",
+      "title": "AWS Associate Speaker Certification (learning path)",
+      "criterion": "other",
+      "status": "idea",
+      "date": "2025-06-15",
+      "summary": "Certificate of completion for the AWS Associate Speaker Certification (English) learning path, 15 June 2025.",
+      "impact": "Internal training; not a criterion. Background only.",
+      "links": [],
+      "tags": [
+        "AWS",
+        "speaking",
+        "training"
+      ],
+      "files": [
+        {
+          "name": "AWS-Associate-Speaker-Certification-2025-06-15.pdf",
+          "type": "application/pdf",
+          "size": 17732,
+          "path": "evidence/other/AWS-Associate-Speaker-Certification-2025-06-15.pdf"
+        }
+      ]
+    },
+    {
+      "id": "freecodecamp-author-2025",
+      "title": "Approved author, freeCodeCamp News",
+      "criterion": "authorship",
+      "status": "idea",
+      "date": "2025-07-01",
+      "summary": "freeCodeCamp approved your author application (1 July 2025), allowing you to publish technical tutorials on freeCodeCamp News.",
+      "impact": "Approval alone is not authorship. Add links to any published freeCodeCamp articles and their read counts; even then, it is supporting evidence rather than a scholarly journal.",
+      "links": [],
+      "tags": [
+        "freeCodeCamp",
+        "technical writing"
+      ],
+      "files": [
+        {
+          "name": "freeCodeCamp-Author-Approval-2025-07-01.pdf",
+          "type": "application/pdf",
+          "size": 45206,
+          "path": "evidence/authorship/freeCodeCamp-Author-Approval-2025-07-01.pdf"
+        }
+      ]
+    },
+    {
+      "id": "one-to-world-volunteer-2025",
+      "title": "Volunteer mentor, One to World x Amazon sessions for international students",
+      "criterion": "other",
+      "status": "idea",
+      "date": "2025-05-30",
+      "summary": "Volunteer shift confirmation from One to World for 30 May 2025. You volunteered as an Amazon mentor in One to World sessions advising international students on internships and job searching. Session screenshots are kept private because they show students' faces and names.",
+      "impact": "Community service; not a criterion. Useful color for the final-merits review alongside your IEEE PES mentoring.",
+      "links": [],
+      "tags": [
+        "volunteer",
+        "mentoring",
+        "One to World"
+      ],
+      "files": [
+        {
+          "name": "One-to-World-Volunteer-Shift-2025-05-30.pdf",
+          "type": "application/pdf",
+          "size": 69513,
+          "path": "evidence/other/One-to-World-Volunteer-Shift-2025-05-30.pdf"
+        }
+      ]
     }
   ],
   "invites": []
