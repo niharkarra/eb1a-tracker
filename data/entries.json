@@ -152,8 +152,8 @@
       "criterion": "other",
       "status": "collecting",
       "date": "",
-      "summary": "Listed on the official IEEE Day Ambassadors 2025 page as a volunteer selected as an IEEE Day Ambassador: Nihar Reddy Karra, Ambassador ID IEEEDay25473, IEEE Region 5, Dallas Section. The official IEEE Day #IAmAnIEEEDayAmbassador 2025 badge (Region 5, Amazon) is attached. Certificate of Appreciation for valuable service and contribution as IEEE Day 2025 Ambassador, signed by Kathleen A. Kramer (2025 IEEE President & CEO), Antonio Luque (2025 IEEE Vice President, Member and Geographic Activities) and Abdul Halik M I (2025 IEEE Day Chair).",
-      "impact": "A volunteer selection by IEEE. To strengthen: the ambassador acceptance email, how many ambassadors were selected, and any events or outreach you led. On its own it is unlikely to count as a leading or critical role.",
+      "summary": "Listed on the official IEEE Day Ambassadors 2025 page as a volunteer selected as an IEEE Day Ambassador: Nihar Reddy Karra, Ambassador ID IEEEDay25473, IEEE Region 5, Dallas Section. The official IEEE Day #IAmAnIEEEDayAmbassador 2025 badge (Region 5, Amazon) is attached. Certificate of Appreciation for valuable service and contribution as IEEE Day 2025 Ambassador, signed by Kathleen A. Kramer (2025 IEEE President & CEO), Antonio Luque (2025 IEEE Vice President, Member and Geographic Activities) and Abdul Halik M I (2025 IEEE Day Chair). The official listing filters to you out of 704 total ambassador entries, and the IEEE Day ambassador webinar (2 Aug 2025) reported 1,780+ submissions and 935+ selected ambassadors.",
+      "impact": "A volunteer role IEEE selected you for (about 935 chosen from 1,780+ applicants). Shows standing in IEEE, but it is unlikely to meet Leading/critical role on its own. Add your selection email and any IEEE Day events you organized.",
       "links": [],
       "tags": [
         "IEEE",
@@ -178,6 +178,18 @@
           "type": "application/pdf",
           "size": 230017,
           "path": "evidence/other/IEEE-Day-2025-Ambassador-Certificate.pdf"
+        },
+        {
+          "name": "IEEE-Day-2025-Ambassador-Listing-704-Total.png",
+          "type": "image/png",
+          "size": 1051645,
+          "path": "evidence/other/IEEE-Day-2025-Ambassador-Listing-704-Total.png"
+        },
+        {
+          "name": "IEEE-Day-2025-Ambassador-Program-Selection-Stats.png",
+          "type": "image/png",
+          "size": 1017181,
+          "path": "evidence/other/IEEE-Day-2025-Ambassador-Program-Selection-Stats.png"
         }
       ]
     },
@@ -1088,6 +1100,57 @@
           "type": "application/pdf",
           "size": 437823,
           "path": "evidence/judging/Nature-Masterclasses-Focus-on-Peer-Review-2025-09-15.pdf"
+        }
+      ]
+    },
+    {
+      "id": "public-customer-praise",
+      "title": "Public customer praise for AWS Support work (LinkedIn and X/Twitter)",
+      "criterion": "other",
+      "status": "idea",
+      "date": "2022-01-18",
+      "summary": "Unsolicited public posts from AWS customers praising your support: a LinkedIn post by Gal Sela (Senior System Administrator, Union Bank of Israel) on case 10158505081, and a tweet by Stepan Greenberg to @awscloud (18 Jan 2022) on case 9457892571, acknowledged by @AWSSupport.",
+      "impact": "Supporting evidence of your impact on customers. On its own it does not meet a criterion; use it inside an Original contributions or Leading/critical role narrative.",
+      "links": [],
+      "tags": [
+        "customer praise",
+        "AWS Support",
+        "social media"
+      ],
+      "files": [
+        {
+          "name": "Customer-Praise-LinkedIn-Post.png",
+          "type": "image/png",
+          "size": 47401,
+          "path": "evidence/other/Customer-Praise-LinkedIn-Post.png"
+        },
+        {
+          "name": "Customer-Praise-Tweet-2022-01-18.png",
+          "type": "image/png",
+          "size": 91061,
+          "path": "evidence/other/Customer-Praise-Tweet-2022-01-18.png"
+        }
+      ]
+    },
+    {
+      "id": "amazon-awsome-builder-award",
+      "title": "Amazon AWSome Builder award",
+      "criterion": "awards",
+      "status": "idea",
+      "date": "",
+      "summary": "AWSome Builder peer award eCertificate: 'Thank you for continually raising the bar and embodying our Leadership Principles.' Nominated by Shannon Kessner.",
+      "impact": "Caution: an internal company peer award, not nationally recognized, so it will not count under Awards. Supporting evidence only.",
+      "links": [],
+      "tags": [
+        "Amazon",
+        "internal award"
+      ],
+      "files": [
+        {
+          "name": "Amazon-AWSome-Builder-Award.pdf",
+          "type": "application/pdf",
+          "size": 556565,
+          "path": "evidence/awards/Amazon-AWSome-Builder-Award.pdf"
         }
       ]
     }
