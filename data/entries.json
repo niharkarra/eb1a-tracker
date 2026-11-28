@@ -1153,6 +1153,96 @@
           "path": "evidence/awards/Amazon-AWSome-Builder-Award.pdf"
         }
       ]
+    },
+    {
+      "id": "devopsdays-dfw-2025-talk",
+      "title": "Speaker, DevOpsDays Dallas-Fort Worth 2025: 'I Wrote Perfect CloudFormation... Then Learned Infrastructure is Only Half the Battle'",
+      "criterion": "other",
+      "status": "collecting",
+      "date": "2025-09-17",
+      "summary": "Talk at DevOpsDays Dallas 2025 (Plano Event Center, 17-18 September 2025). Photos of you presenting on the main stage and your slide deck are attached. The deck introduces you as an AWS Cloud Support Engineer and certified Deployment Services SME who has worked on 500+ CloudFormation cases with 500+ companies.",
+      "impact": "Invited or selected conference talks support Original contributions (others adopting your approach) and the final-merits review. Add the acceptance email from the organizers, the published agenda showing your session, and any recording or attendance numbers.",
+      "links": [
+        "https://devopsdays.org/events/2025-dallas/welcome/"
+      ],
+      "tags": [
+        "speaker",
+        "conference",
+        "DevOpsDays",
+        "CloudFormation"
+      ],
+      "files": [
+        {
+          "name": "DevOpsDays-DFW-2025-Talk-Photo-1.jpg",
+          "type": "image/jpeg",
+          "size": 509968,
+          "path": "evidence/other/DevOpsDays-DFW-2025-Talk-Photo-1.jpg"
+        },
+        {
+          "name": "DevOpsDays-DFW-2025-Talk-Photo-2.jpg",
+          "type": "image/jpeg",
+          "size": 475076,
+          "path": "evidence/other/DevOpsDays-DFW-2025-Talk-Photo-2.jpg"
+        },
+        {
+          "name": "DevOpsDays-DFW-2025-Talk-Slides.pdf",
+          "type": "application/pdf",
+          "size": 471131,
+          "path": "evidence/other/DevOpsDays-DFW-2025-Talk-Slides.pdf"
+        }
+      ]
+    },
+    {
+      "id": "times-square-billboard",
+      "title": "Featured on a Times Square digital billboard (Dream Outdoor)",
+      "criterion": "other",
+      "status": "idea",
+      "date": "",
+      "summary": "Photos of a Dream Outdoor digital billboard in Times Square, New York, showing your photo and name next to a feature titled 'Your Insider's Guide to Getting Hired at Amazon'.",
+      "impact": "Caution: billboard placements like this are usually paid promotions. USCIS does not count paid advertising as published material about you, so treat this as background only and do not lead with it.",
+      "links": [],
+      "tags": [
+        "media",
+        "billboard",
+        "Times Square"
+      ],
+      "files": [
+        {
+          "name": "Times-Square-Billboard-1.jpg",
+          "type": "image/jpeg",
+          "size": 182324,
+          "path": "evidence/other/Times-Square-Billboard-1.jpg"
+        },
+        {
+          "name": "Times-Square-Billboard-2.jpg",
+          "type": "image/jpeg",
+          "size": 233915,
+          "path": "evidence/other/Times-Square-Billboard-2.jpg"
+        },
+        {
+          "name": "Times-Square-Billboard-3.jpg",
+          "type": "image/jpeg",
+          "size": 264717,
+          "path": "evidence/other/Times-Square-Billboard-3.jpg"
+        }
+      ]
+    },
+    {
+      "id": "aws-knowledge-center-beanstalk-article",
+      "title": "Author, AWS Knowledge Center article: 'Why is my AWS Elastic Beanstalk environment in a non-operational/invalid state?'",
+      "criterion": "contributions",
+      "status": "collecting",
+      "date": "",
+      "summary": "You wrote an AWS Knowledge Center (re:Post) article on troubleshooting Elastic Beanstalk environments in a non-operational state, and took part in the related video shoot (Oct 2025). Your usage screenshots come from an internal Amazon dashboard, so they are kept private.",
+      "impact": "Strong candidate for Original contributions if you can show adoption: get public page-view or helpfulness numbers, or a letter from an AWS leader stating views and the reduction in support cases. Add the public article URL here.",
+      "links": [],
+      "tags": [
+        "AWS",
+        "Knowledge Center",
+        "Elastic Beanstalk",
+        "article"
+      ],
+      "files": []
     }
   ],
   "invites": []
