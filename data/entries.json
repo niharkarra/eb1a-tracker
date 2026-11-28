@@ -146,7 +146,7 @@
       "criterion": "other",
       "status": "collecting",
       "date": "",
-      "summary": "Listed on the official IEEE Day Ambassadors 2025 page as a volunteer selected as an IEEE Day Ambassador: Nihar Reddy Karra, Ambassador ID IEEEDay25473, IEEE Region 5, Dallas Section. The official IEEE Day #IAmAnIEEEDayAmbassador 2025 badge (Region 5, Amazon) is attached.",
+      "summary": "Listed on the official IEEE Day Ambassadors 2025 page as a volunteer selected as an IEEE Day Ambassador: Nihar Reddy Karra, Ambassador ID IEEEDay25473, IEEE Region 5, Dallas Section. The official IEEE Day #IAmAnIEEEDayAmbassador 2025 badge (Region 5, Amazon) is attached. Certificate of Appreciation for valuable service and contribution as IEEE Day 2025 Ambassador, signed by Kathleen A. Kramer (2025 IEEE President & CEO), Antonio Luque (2025 IEEE Vice President, Member and Geographic Activities) and Abdul Halik M I (2025 IEEE Day Chair).",
       "impact": "A volunteer selection by IEEE. To strengthen: the ambassador acceptance email, how many ambassadors were selected, and any events or outreach you led. On its own it is unlikely to count as a leading or critical role.",
       "links": [],
       "tags": [
@@ -166,6 +166,36 @@
           "type": "image/png",
           "size": 1029962,
           "path": "evidence/other/IEEE-Day-2025-Ambassador-Badge.png"
+        },
+        {
+          "name": "IEEE-Day-2025-Ambassador-Certificate.pdf",
+          "type": "application/pdf",
+          "size": 230017,
+          "path": "evidence/other/IEEE-Day-2025-Ambassador-Certificate.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ieeextreme-19-proctor-2025",
+      "title": "Proctor, IEEEXtreme 19.0 programming competition (19,000+ participants)",
+      "criterion": "other",
+      "status": "collecting",
+      "date": "2025-10-25",
+      "summary": "IEEE Certificate of Appreciation certifying that Nihar Karra volunteered as a proctor to guide and oversee competing teams in the IEEEXtreme 19.0 programming competition, which hosted 19,000+ participants. Dated 25 October 2025, signed by Kathleen A. Kramer, IEEE President 2025.",
+      "impact": "Proctoring means supervising teams, not evaluating their work, so it likely does not meet the Judging criterion on its own. If you also judged or scored submissions, or served as a problem-setter or judge, get that in writing and this can move to Judging. Otherwise use it as supporting evidence of IEEE service and recognition, signed by the IEEE President.",
+      "links": [],
+      "tags": [
+        "IEEE",
+        "IEEEXtreme",
+        "volunteer",
+        "certificate"
+      ],
+      "files": [
+        {
+          "name": "IEEEXtreme-19-Proctor-Certificate-2025-10-25.pdf",
+          "type": "application/pdf",
+          "size": 393462,
+          "path": "evidence/other/IEEEXtreme-19-Proctor-Certificate-2025-10-25.pdf"
         }
       ]
     }
