@@ -146,7 +146,7 @@
       "criterion": "other",
       "status": "collecting",
       "date": "",
-      "summary": "Listed on the official IEEE Day Ambassadors 2025 page as a volunteer selected as an IEEE Day Ambassador: Nihar Reddy Karra, Ambassador ID IEEEDay25473, IEEE Region 5, Dallas Section.",
+      "summary": "Listed on the official IEEE Day Ambassadors 2025 page as a volunteer selected as an IEEE Day Ambassador: Nihar Reddy Karra, Ambassador ID IEEEDay25473, IEEE Region 5, Dallas Section. The official IEEE Day #IAmAnIEEEDayAmbassador 2025 badge (Region 5, Amazon) is attached.",
       "impact": "A volunteer selection by IEEE. To strengthen: the ambassador acceptance email, how many ambassadors were selected, and any events or outreach you led. On its own it is unlikely to count as a leading or critical role.",
       "links": [],
       "tags": [
@@ -160,6 +160,12 @@
           "type": "image/png",
           "size": 1072127,
           "path": "evidence/other/IEEE-Day-2025-Ambassador-Listing.png"
+        },
+        {
+          "name": "IEEE-Day-2025-Ambassador-Badge.png",
+          "type": "image/png",
+          "size": 1029962,
+          "path": "evidence/other/IEEE-Day-2025-Ambassador-Badge.png"
         }
       ]
     }
