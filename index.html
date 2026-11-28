@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- No network access at all: everything stays in this browser. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; media-src blob:; frame-src blob:; object-src blob:; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; frame-src 'self' blob:; object-src 'self' blob:; form-action 'none'; base-uri 'none'">
 <title>EB-1A Evidence Tracker</title>
 <style>
   :root {
@@ -110,6 +110,8 @@
   #toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 8px 14px; border-radius: 8px; opacity: 0; transition: opacity .2s; pointer-events: none; }
   #toast.show { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
+  .thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .thumbs img { max-height: 140px; max-width: 100%; border: 1px solid var(--border); border-radius: 8px; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   @media print {
     .no-print, .toolbar, .filters, footer, #toast { display: none !important; }
@@ -392,7 +394,37 @@ function toast(msg) {
 }
 
 // ---------- Rendering ----------
-async function refresh() { items = await getAll('items'); invites = await getAll('invites'); render(); }
+// Evidence kept in the repo (evidence/<criterion>/ + data/entries.json) is shown read-only next to browser-local entries.
+let repoItems = [], repoInvites = [];
+const safePath = p => typeof p === 'string' && /^evidence\/[\w .()+,&@=-]+(\/[\w .()+,&@=-]+)+$/.test(p) && !p.includes('..');
+function repoFiles(files, ownerId) {
+  return (Array.isArray(files) ? files : []).filter(f => f && safePath(f.path)).map((f, n) => ({
+    id: ownerId + '-f' + n, itemId: ownerId, name: str(f.name, 500) || f.path.split('/').pop(),
+    type: str(f.type, 200), size: Number(f.size) || 0, path: f.path
+  }));
+}
+async function loadRepoData() {
+  try {
+    const r = await fetch('data/entries.json', { cache: 'no-cache' });
+    if (!r.ok) return;
+    const d = await r.json();
+    const mk = (list, clean) => (Array.isArray(list) ? list : []).map(e => {
+      const rec = clean(e);
+      if (!rec) return null;
+      rec.id = 'repo-' + rec.id;
+      rec.repo = true;
+      rec.files = repoFiles(e.files, rec.id);
+      return rec;
+    }).filter(Boolean);
+    repoItems = mk(d.entries, cleanItem);
+    repoInvites = mk(d.invites, cleanInvite);
+  } catch { /* offline or opened from a file: only local entries are shown */ }
+}
+async function refresh() {
+  items = [...await getAll('items'), ...repoItems];
+  invites = [...await getAll('invites'), ...repoInvites];
+  render();
+}
 function render() { renderCriteria(); renderList(); renderInvites(); updateStorage(); }
 const completedJudging = () => invites.filter(v => v.response === 'completed' && JUDGING_TYPES.has(v.type)).length;
 
@@ -418,7 +450,8 @@ function miniEntry(i) {
     h('span', { class: 'badge status-' + i.status }, statusLabel(i.status)),
     i.date ? h('span', { class: 'mini-meta' }, fmtDate(i.date)) : null,
     nFiles ? h('span', { class: 'mini-meta' }, '📎 ' + nFiles) : null,
-    h('button', { type: 'button', class: 'link no-print', 'aria-label': `Edit ${i.title}`, onclick: () => openForm(i) }, 'Edit'));
+    i.repo ? h('span', { class: 'mini-meta' }, '📁 repo')
+      : h('button', { type: 'button', class: 'link no-print', 'aria-label': `Edit ${i.title}`, onclick: () => openForm(i) }, 'Edit'));
 }
 
 function miniInvite(v) {
@@ -429,7 +462,8 @@ function miniInvite(v) {
     v.venue ? h('span', { class: 'mini-meta' }, v.venue) : null,
     v.received ? h('span', { class: 'mini-meta' }, fmtDate(v.received)) : null,
     nFiles ? h('span', { class: 'mini-meta' }, '📎 ' + nFiles) : null,
-    h('button', { type: 'button', class: 'link no-print', 'aria-label': `Edit ${v.title}`, onclick: () => openInviteForm(v) }, 'Edit'));
+    v.repo ? h('span', { class: 'mini-meta' }, '📁 repo')
+      : h('button', { type: 'button', class: 'link no-print', 'aria-label': `Edit ${v.title}`, onclick: () => openInviteForm(v) }, 'Edit'));
 }
 
 function renderCriteria() {
@@ -523,12 +557,14 @@ function card(i) {
     i.files && i.files.length ? h('ul', { class: 'files', 'aria-label': 'Evidence files' },
       i.files.map(f => h('li', {},
         h('span', {}, `📎 ${f.name} (${fmtSize(f.size)})`),
-        h('button', { type: 'button', class: 'link no-print', 'aria-label': `Open ${f.name}`, onclick: () => openFile(f.id, false) }, 'Open'),
-        h('button', { type: 'button', class: 'link no-print', 'aria-label': `Download ${f.name}`, onclick: () => openFile(f.id, true) }, 'Download')))) : null,
+        h('button', { type: 'button', class: 'link no-print', 'aria-label': `Open ${f.name}`, onclick: () => openFile(f, false) }, 'Open'),
+        h('button', { type: 'button', class: 'link no-print', 'aria-label': `Download ${f.name}`, onclick: () => openFile(f, true) }, 'Download')))) : null,
     i.tags && i.tags.length ? h('div', { class: 'tags' }, i.tags.map(t => h('span', { class: 'tag' }, '#' + t))) : null,
-    h('div', { class: 'actions no-print' },
-      h('button', { type: 'button', onclick: () => openForm(i) }, 'Edit'),
-      h('button', { type: 'button', class: 'danger', onclick: () => removeItem(i) }, 'Delete'))
+    thumbs(i.files),
+    i.repo ? h('p', { class: 'muted no-print' }, '📁 Stored in the repo under evidence/. Ask Kiro to change or remove it.')
+      : h('div', { class: 'actions no-print' },
+        h('button', { type: 'button', onclick: () => openForm(i) }, 'Edit'),
+        h('button', { type: 'button', class: 'danger', onclick: () => removeItem(i) }, 'Delete'))
   );
 }
 
@@ -539,8 +575,15 @@ async function updateStorage() {
 }
 
 // ---------- Files ----------
-async function openFile(id, download) {
-  const f = await req(db.transaction('files').objectStore('files').get(id));
+async function openFile(meta, download) {
+  if (meta.path) {
+    if (download) {
+      const a = h('a', { href: meta.path, download: meta.name });
+      document.body.append(a); a.click(); a.remove();
+    } else window.open(meta.path, '_blank', 'noopener');
+    return;
+  }
+  const f = await req(db.transaction('files').objectStore('files').get(meta.id));
   if (!f) { toast('File not found.'); return; }
   const url = URL.createObjectURL(f.blob);
   if (download || !window.open(url, '_blank')) {
@@ -653,13 +696,21 @@ async function readFiles(input, itemId) {
   return out;
 }
 
+// Inline previews for images stored in the repo.
+function thumbs(files) {
+  const imgs = (files || []).filter(f => f.path && /\.(png|jpe?g|gif|webp)$/i.test(f.path));
+  if (!imgs.length) return null;
+  return h('div', { class: 'thumbs' }, imgs.map(f => h('a', { href: f.path, target: '_blank', rel: 'noopener' },
+    h('img', { src: f.path, alt: `Preview of ${f.name}`, loading: 'lazy' }))));
+}
+
 function fileList(files) {
   if (!files || !files.length) return null;
   return h('ul', { class: 'files', 'aria-label': 'Attached files' },
     files.map(f => h('li', {},
       h('span', {}, `📎 ${f.name} (${fmtSize(f.size)})`),
-      h('button', { type: 'button', class: 'link no-print', 'aria-label': `Open ${f.name}`, onclick: () => openFile(f.id, false) }, 'Open'),
-      h('button', { type: 'button', class: 'link no-print', 'aria-label': `Download ${f.name}`, onclick: () => openFile(f.id, true) }, 'Download'))));
+      h('button', { type: 'button', class: 'link no-print', 'aria-label': `Open ${f.name}`, onclick: () => openFile(f, false) }, 'Open'),
+      h('button', { type: 'button', class: 'link no-print', 'aria-label': `Download ${f.name}`, onclick: () => openFile(f, true) }, 'Download'))));
 }
 
 // ---------- Invitations ----------
@@ -702,7 +753,9 @@ function inviteCard(v) {
     v.notes ? h('p', {}, v.notes) : null,
     v.link ? h('p', {}, safeUrl(v.link) ? h('a', { href: v.link, target: '_blank', rel: 'noopener noreferrer' }, v.link) : v.link) : null,
     fileList(v.files),
-    h('div', { class: 'actions no-print' },
+    thumbs(v.files),
+    v.repo ? h('p', { class: 'muted no-print' }, '📁 Stored in the repo under evidence/. Ask Kiro to change or remove it.')
+      : h('div', { class: 'actions no-print' },
       h('button', { type: 'button', onclick: () => openInviteForm(v) }, 'Edit'),
       h('button', { type: 'button', class: 'danger', onclick: () => removeRecord('invites', v, 'Invitation') }, 'Delete')));
 }
@@ -934,6 +987,7 @@ async function init() {
   }
   // Ask the browser not to evict our data under storage pressure.
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  await loadRepoData();
   await refresh();
 }
 init();
