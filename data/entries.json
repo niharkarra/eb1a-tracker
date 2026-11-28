@@ -708,10 +708,10 @@
       "id": "bpb-technical-reviewer-2025",
       "title": "Technical reviewer, BPB Publications: 'Mastering Advanced Cloud Computing' and 'Certified Kubernetes Security Specialist Exam Guide'",
       "criterion": "judging",
-      "status": "collecting",
+      "status": "ready",
       "date": "2025-07-15",
       "summary": "Signed letters of understanding from BPB Publications (New Delhi) dated 9 July 2025 and 15 July 2025, engaging you as technical reviewer for two books; BPB agrees to credit you as reviewer in the published materials.",
-      "impact": "The letters show the engagement, not completion. Add the published books' reviewer credit pages (or a completion letter from BPB) and mark this Ready.",
+      "impact": "Your folder holds the completed technical review files for 'Mastering Advanced Cloud Computing' (your comments on Chapters 7 and 8 and the Section 2 case study, plus the reviewer questionnaire), which shows the review was done. They are kept private because they contain BPB's unpublished manuscript. Add the published book's reviewer credit page when available.",
       "links": [],
       "tags": [
         "book review",
@@ -1241,6 +1241,163 @@
         "Knowledge Center",
         "Elastic Beanstalk",
         "article"
+      ],
+      "files": []
+    },
+    {
+      "id": "ismac-2025-ieee-paper",
+      "title": "IEEE I-SMAC 2025 paper: 'DevOps-Enabled Cloud-Native Architectures for Scalable and Resilient IoT Applications: A Kubernetes-Based Approach'",
+      "criterion": "authorship",
+      "status": "ready",
+      "date": "2025-10-08",
+      "summary": "First author (with Nikhil Karra and co-authors), published in the Proceedings of the 9th International Conference on I-SMAC (IoT in Social, Mobile, Analytics and Cloud), IEEE, ISBN 979-8-3315-7472-7. Presented 8 October 2025 (Parallel Session 2, Tribhuvan University, Purwanchal Campus, Nepal); Certificate of Presentation signed by the conference chairs. Full text is not posted here because the publisher holds the copyright; the first page and DOI identify it.",
+      "impact": "Peer-reviewed IEEE conference paper. Strengthen with the IEEE Xplore link and citation count once indexed.",
+      "links": [],
+      "tags": [
+        "IEEE",
+        "conference paper",
+        "Kubernetes",
+        "IoT"
+      ],
+      "files": [
+        {
+          "name": "ISMAC-2025-IEEE-Paper-First-Page.jpg",
+          "type": "image/jpeg",
+          "size": 260965,
+          "path": "evidence/authorship/ISMAC-2025-IEEE-Paper-First-Page.jpg"
+        },
+        {
+          "name": "ISMAC-2025-Presentation-Certificate.jpg",
+          "type": "image/jpeg",
+          "size": 1402933,
+          "path": "evidence/authorship/ISMAC-2025-Presentation-Certificate.jpg"
+        },
+        {
+          "name": "ISMAC-2025-Session-Schedule.png",
+          "type": "image/png",
+          "size": 376299,
+          "path": "evidence/authorship/ISMAC-2025-Session-Schedule.png"
+        }
+      ]
+    },
+    {
+      "id": "iipem-2025-ieee-paper",
+      "title": "IEEE IIPEM 2025 paper: 'Priority-Aware Heuristic Load Balancing Framework for IoT Applications in Fog-Cloud Environments'",
+      "criterion": "authorship",
+      "status": "ready",
+      "date": "2025-01-01",
+      "summary": "Published in the 2025 2nd International Conference on Intelligent & Innovative Practices in Engineering & Management (IIPEM), IEEE. DOI 10.1109/IIPEM65914.2025.11548242. Full text is not posted here because the publisher holds the copyright; the first page and DOI identify it.",
+      "impact": "Peer-reviewed IEEE conference paper indexed in IEEE Xplore.",
+      "links": [
+        "https://doi.org/10.1109/IIPEM65914.2025.11548242"
+      ],
+      "tags": [
+        "IEEE",
+        "conference paper",
+        "fog computing",
+        "load balancing"
+      ],
+      "files": [
+        {
+          "name": "IIPEM-2025-IEEE-Paper-First-Page.jpg",
+          "type": "image/jpeg",
+          "size": 415310,
+          "path": "evidence/authorship/IIPEM-2025-IEEE-Paper-First-Page.jpg"
+        }
+      ]
+    },
+    {
+      "id": "iccetm-2025-ieee-paper",
+      "title": "IEEE ICCETM 2025 paper: 'Multi-Agent Reinforcement Learning with Policy-Driven Shift-Left Integration and Resource Allocation in Cloud Environments'",
+      "criterion": "authorship",
+      "status": "ready",
+      "date": "2025-01-01",
+      "summary": "Co-author (with Venkata Sai Nageen Kanikanti, Ankur Tiwari, Prayas Lohalekar and Jennifer D), published in the 2025 International Conference on Computational Engineering, Sensing Technology and Management (ICCETM), IEEE. DOI 10.1109/ICCETM66557.2025.11558058. Full text is not posted here because the publisher holds the copyright; the first page and DOI identify it.",
+      "impact": "Peer-reviewed IEEE paper. You are 5th of 5 authors, so describe your specific contribution in the petition.",
+      "links": [
+        "https://doi.org/10.1109/ICCETM66557.2025.11558058"
+      ],
+      "tags": [
+        "IEEE",
+        "conference paper",
+        "reinforcement learning",
+        "cloud"
+      ],
+      "files": [
+        {
+          "name": "ICCETM-2025-IEEE-Paper-First-Page.jpg",
+          "type": "image/jpeg",
+          "size": 349592,
+          "path": "evidence/authorship/ICCETM-2025-IEEE-Paper-First-Page.jpg"
+        }
+      ]
+    },
+    {
+      "id": "southeastcon-2026-ieee-paper",
+      "title": "IEEE SoutheastCon 2026 paper: 'Quantum-Enhanced Transactional Cloud Operations Using Agentic AI'",
+      "criterion": "authorship",
+      "status": "ready",
+      "date": "2026-03-15",
+      "summary": "First author (with Milankumar Rana and Shalini Sudarsan), IEEE SoutheastCon 2026 (virtual 6-9 March, in person 13-15 March 2026). Certificate of Appreciation recognizes your contribution as an author. Full text is not posted here because the publisher holds the copyright; the first page and DOI identify it.",
+      "impact": "IEEE SoutheastCon is IEEE Region 3's flagship annual conference, a solid venue. Add the IEEE Xplore link once indexed.",
+      "links": [],
+      "tags": [
+        "IEEE",
+        "conference paper",
+        "agentic AI",
+        "quantum"
+      ],
+      "files": [
+        {
+          "name": "SoutheastCon-2026-IEEE-Paper-First-Page.jpg",
+          "type": "image/jpeg",
+          "size": 381073,
+          "path": "evidence/authorship/SoutheastCon-2026-IEEE-Paper-First-Page.jpg"
+        },
+        {
+          "name": "SoutheastCon-2026-Author-Certificate.pdf",
+          "type": "application/pdf",
+          "size": 195846,
+          "path": "evidence/authorship/SoutheastCon-2026-Author-Certificate.pdf"
+        }
+      ]
+    },
+    {
+      "id": "springer-trustworthy-ai-chapter-2026",
+      "title": "Springer book chapter: 'The Future of Trustworthy AI: Trends and Predictions' (Chapter 15, Trustworthy AI Systems, 2026)",
+      "criterion": "authorship",
+      "status": "ready",
+      "date": "2026-01-01",
+      "summary": "Co-author with Shalini Sudarsan of Chapter 15 (pp. 247-261) in the Springer Nature book 'Trustworthy AI Systems' (2026). Full text is not posted here because the publisher holds the copyright; the first page and DOI identify it.",
+      "impact": "A chapter in a Springer Nature scholarly book counts toward Scholarly articles. Add the SpringerLink URL/DOI and the book's ISBN.",
+      "links": [],
+      "tags": [
+        "Springer Nature",
+        "book chapter",
+        "trustworthy AI"
+      ],
+      "files": [
+        {
+          "name": "Springer-Trustworthy-AI-Systems-Ch15-First-Page.jpg",
+          "type": "image/jpeg",
+          "size": 150261,
+          "path": "evidence/authorship/Springer-Trustworthy-AI-Systems-Ch15-First-Page.jpg"
+        }
+      ]
+    },
+    {
+      "id": "hackernoon-writer-kubestronaut",
+      "title": "Technology writer on HackerNoon (@Kubestronaut): #5 Top Writer in Cloud, trending stories",
+      "criterion": "authorship",
+      "status": "idea",
+      "date": "2025-06-07",
+      "summary": "Your HackerNoon account @Kubestronaut received 'You're the #5 Top Writer in cloud' and had stories trending at #12 and #15 on HackerNoon's Daily Tech Beat (June 2025).",
+      "impact": "HackerNoon is an open publishing platform, so USCIS will likely not treat it as a professional journal or major media for Scholarly articles. Keep it as supporting evidence of influence; add story URLs and read counts.",
+      "links": [],
+      "tags": [
+        "HackerNoon",
+        "blog",
+        "writing"
       ],
       "files": []
     }
