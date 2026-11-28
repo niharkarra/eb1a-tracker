@@ -359,6 +359,96 @@
           "path": "evidence/other/IEEE-PES-SYP-Mentor-Selection-2025-07-04-redacted.jpg"
         }
       ]
+    },
+    {
+      "id": "ic3i-2025-reviewer",
+      "title": "Reviewer, 8th International Conference on Contemporary Computing and Informatics (IC3I 2025): 6 papers",
+      "criterion": "judging",
+      "status": "ready",
+      "date": "2025-06-05",
+      "summary": "Invited by the IC3I 2025 organizers via Microsoft CMT on 1 June 2025 to serve as a reviewer (contact: Amity University, Greater Noida). The CMT Reviewer Console shows 6 papers assigned for review: #253 RAGing Machines (skin disease diagnosis), #254 Decentralized SIEM with blockchain, #256 patient-centric EHR management on Hyperledger Fabric, #257 CNN-based dermatological diagnosis, #259 AI and blockchain for healthcare data, #283 Intelligent IoT networks.",
+      "impact": "Judging the work of others: peer review of 6 submitted papers for an international conference. To strengthen: a reviewer certificate or thank-you letter from the chairs, and the conference's publisher/indexing (IC3I proceedings are typically published by IEEE).",
+      "links": [],
+      "tags": [
+        "peer-review",
+        "conference",
+        "IC3I",
+        "CMT"
+      ],
+      "files": [
+        {
+          "name": "IC3I-2025-Reviewer-Invitation-2025-06-01.png",
+          "type": "image/png",
+          "size": 152546,
+          "path": "evidence/judging/IC3I-2025-Reviewer-Invitation-2025-06-01.png"
+        },
+        {
+          "name": "IC3I-2025-Reviewer-Invitation-2025-06-01.pdf",
+          "type": "application/pdf",
+          "size": 161557,
+          "path": "evidence/judging/IC3I-2025-Reviewer-Invitation-2025-06-01.pdf"
+        },
+        {
+          "name": "IC3I-2025-Reviewer-Console-6-Papers-2025-06-05.png",
+          "type": "image/png",
+          "size": 203411,
+          "path": "evidence/judging/IC3I-2025-Reviewer-Console-6-Papers-2025-06-05.png"
+        }
+      ]
+    },
+    {
+      "id": "claro-awards-2025-silver-ai",
+      "title": "Claro Awards 2025: Silver Winner, AI category",
+      "criterion": "awards",
+      "status": "collecting",
+      "date": "2025-08-08",
+      "summary": "Listed on the official 2025 Claro Awards Winners page as a Silver Winner in the AI category (Nihar Reddy Karra, Amazon). The page notes winners are sorted by judges' scores.",
+      "impact": "This is your only external, judged award so far, so it is the best candidate for the Awards criterion. USCIS looks hard at awards with paid or self-nominations, so gather: the award's judging criteria and judge panel, number of nominees vs. winners per tier, whether entry required a fee, and any press coverage. That decides whether it counts as nationally or internationally recognized.",
+      "links": [],
+      "tags": [
+        "award",
+        "AI",
+        "Claro Awards",
+        "external"
+      ],
+      "files": [
+        {
+          "name": "Claro-Awards-2025-Silver-Winner-AI.png",
+          "type": "image/png",
+          "size": 580491,
+          "path": "evidence/awards/Claro-Awards-2025-Silver-Winner-AI.png"
+        }
+      ]
+    },
+    {
+      "id": "aws-eb-sme-2025",
+      "title": "AWS Support Engineering: Elastic Beanstalk Subject Matter Expert (with SME Medal)",
+      "criterion": "awards",
+      "status": "idea",
+      "date": "2025-05-08",
+      "summary": "Credly badge issued by AWS Support Engineering on 8 May 2025 (Advanced level). Earning criteria: complete the 300-level service learning path, clear a work-evidence review establishing a proven track record, and pass the SME assessment. Also attached: the AWS SME Medal page acknowledging the accreditation.",
+      "impact": "Caution: an internal company accreditation, not a nationally recognized award. Best used to support Original contributions or Leading/critical role (e.g. how your Elastic Beanstalk expertise resolved high-impact customer issues).",
+      "links": [],
+      "tags": [
+        "AWS",
+        "internal award",
+        "SME",
+        "Elastic Beanstalk"
+      ],
+      "files": [
+        {
+          "name": "AWS-Elastic-Beanstalk-SME-Badge-2025-05-08.png",
+          "type": "image/png",
+          "size": 376765,
+          "path": "evidence/awards/AWS-Elastic-Beanstalk-SME-Badge-2025-05-08.png"
+        },
+        {
+          "name": "AWS-SME-Medal-Accreditation-2025.png",
+          "type": "image/png",
+          "size": 511528,
+          "path": "evidence/awards/AWS-SME-Medal-Accreditation-2025.png"
+        }
+      ]
     }
   ],
   "invites": []
