@@ -46,6 +46,29 @@
           "path": "evidence/membership/IAENG-Membership-Letter-2025-06-18.pdf"
         }
       ]
+    },
+    {
+      "id": "ieee-authorship-oa-symposium-2025",
+      "title": "Participant, IEEE Authorship and Open Access Symposium (IEEE Editors' tips for getting published)",
+      "criterion": "other",
+      "status": "idea",
+      "date": "2025-08-03",
+      "summary": "IEEE Certificate of Participation for the 90-minute IEEE Authorship and Open Access Symposium: Tips and Best Practices to Get Published from IEEE Editors, 3 August 2025. Signed by Rachel Berrington, Director, IEEE Client Services.",
+      "impact": "Caution: this certifies attendance only. It does not satisfy the Scholarly articles criterion, which needs articles you authored. Keep as background, or use it in a personal statement to show engagement with the publishing community.",
+      "links": [],
+      "tags": [
+        "IEEE",
+        "participation",
+        "certificate"
+      ],
+      "files": [
+        {
+          "name": "IEEE-Authorship-and-Open-Access-Symposium-2025-08-03.pdf",
+          "type": "application/pdf",
+          "size": 346448,
+          "path": "evidence/other/IEEE-Authorship-and-Open-Access-Symposium-2025-08-03.pdf"
+        }
+      ]
     }
   ],
   "invites": []
