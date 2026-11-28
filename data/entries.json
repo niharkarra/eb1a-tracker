@@ -449,6 +449,55 @@
           "path": "evidence/awards/AWS-SME-Medal-Accreditation-2025.png"
         }
       ]
+    },
+    {
+      "id": "etncc-2025-reviewer",
+      "title": "Reviewer, 2025 International Conference on Emerging Trends in Networks and Computer Communications (ETNCC 2025): 2 papers",
+      "criterion": "judging",
+      "status": "ready",
+      "date": "2025-08-05",
+      "summary": "Invited as a reviewer via Microsoft CMT on 1 July 2025. Certificate of Appreciation confirms service as Reviewer for ETNCC 2025 (5-7 August 2025), signed by Prof Dharm Singh Jat (Program Chair; UNESCO Chairholder, Secure High-Performance Computing for Higher Education and Research) and Prof Fungai Bhunu Shava (General Chair; Acting Executive Dean, Faculty of Computing and Informatics). Wrote detailed reviews (strengths, weaknesses, suggestions) for: Paper 320, 'Increase efficiency in shipment tracking system that utilizes mobile connectivity of GPS over OCR'; Paper 628, 'Generative AI and its impact on climate risk modeling in the fields of insurance and banking'.",
+      "impact": "Strong judging evidence: invitation, your written reviews, and a certificate signed by the conference chairs. To strengthen: note the proceedings publisher/indexing (e.g. IEEE Xplore) and the conference acceptance rate. The submitted manuscripts themselves are kept out of this public repo; keep them in your private files for the petition.",
+      "links": [],
+      "tags": [
+        "peer-review",
+        "conference",
+        "ETNCC",
+        "CMT",
+        "certificate"
+      ],
+      "files": [
+        {
+          "name": "ETNCC-2025-Reviewer-Certificate.jpg",
+          "type": "image/jpeg",
+          "size": 278043,
+          "path": "evidence/judging/ETNCC-2025-Reviewer-Certificate.jpg"
+        },
+        {
+          "name": "ETNCC-2025-Reviewer-Certificate.pdf",
+          "type": "application/pdf",
+          "size": 2046128,
+          "path": "evidence/judging/ETNCC-2025-Reviewer-Certificate.pdf"
+        },
+        {
+          "name": "ETNCC-2025-Reviewer-Invitation-2025-07-01.pdf",
+          "type": "application/pdf",
+          "size": 162559,
+          "path": "evidence/judging/ETNCC-2025-Reviewer-Invitation-2025-07-01.pdf"
+        },
+        {
+          "name": "ETNCC-2025-Review-Paper-320.pdf",
+          "type": "application/pdf",
+          "size": 56485,
+          "path": "evidence/judging/ETNCC-2025-Review-Paper-320.pdf"
+        },
+        {
+          "name": "ETNCC-2025-Review-Paper-628.pdf",
+          "type": "application/pdf",
+          "size": 57275,
+          "path": "evidence/judging/ETNCC-2025-Review-Paper-628.pdf"
+        }
+      ]
     }
   ],
   "invites": []
