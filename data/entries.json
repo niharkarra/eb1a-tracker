@@ -69,6 +69,99 @@
           "path": "evidence/other/IEEE-Authorship-and-Open-Access-Symposium-2025-08-03.pdf"
         }
       ]
+    },
+    {
+      "id": "ieee-senior-member-review-panel-2025",
+      "title": "IEEE Senior Member Application Virtual Review Panel (3 Aug 2025), panelist registration",
+      "criterion": "judging",
+      "status": "collecting",
+      "date": "2025-08-03",
+      "summary": "Registration screen for the IEEE Senior Member Application Virtual Review Panel, held virtually 3 August 2025, 8:30 AM to 5:00 PM EDT. Panelists evaluate applicants' merit for elevation to Senior Member based on experience, achievements and references' endorsements, and each application passes through at least two reviewers.",
+      "impact": "Needs confirmation: the screenshot shows registration step 4 of 5, not completed participation. Add the registration confirmation or a thank-you email from IEEE showing you served as a panelist, ideally with the number of applications reviewed. If confirmed, this is judging the work of others.",
+      "links": [],
+      "tags": [
+        "IEEE",
+        "panel",
+        "judging",
+        "senior-member"
+      ],
+      "files": [
+        {
+          "name": "IEEE-Senior-Member-Review-Panel-Registration-2025-07-17.png",
+          "type": "image/png",
+          "size": 358647,
+          "path": "evidence/judging/IEEE-Senior-Member-Review-Panel-Registration-2025-07-17.png"
+        }
+      ]
+    },
+    {
+      "id": "ieee-membership-101379488",
+      "title": "Member, IEEE (No. 101379488), Dallas Section, Region 5",
+      "criterion": "membership",
+      "status": "collecting",
+      "date": "",
+      "summary": "IEEE membership profile screenshot (captured 28 May 2025): member number 101379488, grade Member, status Active, Region 5 (Southwestern USA), Dallas Section.",
+      "impact": "Caution: the Member grade is open to anyone who joins, so it does not meet the EB-1A membership criterion on its own. Senior Member (IEEE's elevated grade, which needs experience and endorsements) is the stronger target and ties in with the review-panel work.",
+      "links": [],
+      "tags": [
+        "IEEE",
+        "membership"
+      ],
+      "files": [
+        {
+          "name": "IEEE-Membership-Profile-101379488.png",
+          "type": "image/png",
+          "size": 78506,
+          "path": "evidence/membership/IEEE-Membership-Profile-101379488.png"
+        }
+      ]
+    },
+    {
+      "id": "ieee-tcse-membership-2025",
+      "title": "Member, IEEE Computer Society Technical Council on Software Engineering (TCSE)",
+      "criterion": "other",
+      "status": "idea",
+      "date": "",
+      "summary": "Welcome email from the TCSE Committee Chairs (IEEE Computer Society) confirming enrollment in the Technical Council on Software Engineering, which cosponsors the International Conference on Software Engineering and develops proposals for IEEE software engineering standards.",
+      "impact": "Caution: joining a technical council is open enrollment, so this is background only, not selective-membership evidence.",
+      "links": [],
+      "tags": [
+        "IEEE",
+        "TCSE",
+        "membership",
+        "email"
+      ],
+      "files": [
+        {
+          "name": "IEEE-TCSE-Welcome-Email-2025.png",
+          "type": "image/png",
+          "size": 245186,
+          "path": "evidence/other/IEEE-TCSE-Welcome-Email-2025.png"
+        }
+      ]
+    },
+    {
+      "id": "ieee-day-2025-ambassador",
+      "title": "IEEE Day 2025 Ambassador (ID IEEEDay25473), Region 5, Dallas Section",
+      "criterion": "other",
+      "status": "collecting",
+      "date": "",
+      "summary": "Listed on the official IEEE Day Ambassadors 2025 page as a volunteer selected as an IEEE Day Ambassador: Nihar Reddy Karra, Ambassador ID IEEEDay25473, IEEE Region 5, Dallas Section.",
+      "impact": "A volunteer selection by IEEE. To strengthen: the ambassador acceptance email, how many ambassadors were selected, and any events or outreach you led. On its own it is unlikely to count as a leading or critical role.",
+      "links": [],
+      "tags": [
+        "IEEE",
+        "volunteer",
+        "ambassador"
+      ],
+      "files": [
+        {
+          "name": "IEEE-Day-2025-Ambassador-Listing.png",
+          "type": "image/png",
+          "size": 1072127,
+          "path": "evidence/other/IEEE-Day-2025-Ambassador-Listing.png"
+        }
+      ]
     }
   ],
   "invites": []
