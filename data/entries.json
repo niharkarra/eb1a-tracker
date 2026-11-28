@@ -198,6 +198,167 @@
           "path": "evidence/other/IEEEXtreme-19-Proctor-Certificate-2025-10-25.pdf"
         }
       ]
+    },
+    {
+      "id": "aa-special-recognition-2017",
+      "title": "American Airlines Special Recognition: contributions to Enterprise DevOps Services",
+      "criterion": "awards",
+      "status": "idea",
+      "date": "2017-10-26",
+      "summary": "Special Recognition certificate from American Airlines for contributions to Enterprise DevOps Services, signed by David Bell, Managing Director, Enterprise Infrastructure.",
+      "impact": "Caution: this is an internal company award. The EB-1A Awards criterion needs nationally or internationally recognized prizes for excellence in the field, so it will not count there on its own. Use it to support the Original contributions or Leading/critical role criteria, ideally with a letter describing the work and its impact.",
+      "links": [],
+      "tags": [
+        "American Airlines",
+        "internal award",
+        "DevOps"
+      ],
+      "files": [
+        {
+          "name": "American-Airlines-Special-Recognition-2017-10-26.jpeg",
+          "type": "image/jpeg",
+          "size": 53690,
+          "path": "evidence/awards/American-Airlines-Special-Recognition-2017-10-26.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "aa-special-recognition-2019",
+      "title": "American Airlines Special Recognition: Enterprise DevOps Toolchain Artifactory migration",
+      "criterion": "awards",
+      "status": "idea",
+      "date": "2019-04-30",
+      "summary": "Special Recognition certificate from American Airlines thanking you for making the Enterprise DevOps Toolchain Artifactory migration a success, signed by Steven Graves, VP, Enterprise Technology Services.",
+      "impact": "Caution: this is an internal company award. The EB-1A Awards criterion needs nationally or internationally recognized prizes for excellence in the field, so it will not count there on its own. Use it to support the Original contributions or Leading/critical role criteria, ideally with a letter describing the work and its impact. A VP-level award for a specific migration is a good anchor for an Original contributions write-up (scale, teams affected, outcome).",
+      "links": [],
+      "tags": [
+        "American Airlines",
+        "internal award",
+        "DevOps",
+        "Artifactory"
+      ],
+      "files": [
+        {
+          "name": "American-Airlines-Special-Recognition-2019-04-30.png",
+          "type": "image/png",
+          "size": 416447,
+          "path": "evidence/awards/American-Airlines-Special-Recognition-2019-04-30.png"
+        }
+      ]
+    },
+    {
+      "id": "aws-wise-guru-award-2023",
+      "title": "AWS Support Engineering Wise Guru Award",
+      "criterion": "awards",
+      "status": "idea",
+      "date": "2023-08-11",
+      "summary": "Wise Guru Award issued by AWS Support Engineering (Credly badge, 11 Aug 2023), for engineers who are pivotal in the team's mentoring and training efforts. Earning criteria: dependable mentors, exceptional trainers, boosting new hires' ramp-up.",
+      "impact": "Caution: this is an internal company award. The EB-1A Awards criterion needs nationally or internationally recognized prizes for excellence in the field, so it will not count there on its own. Use it to support the Original contributions or Leading/critical role criteria, ideally with a letter describing the work and its impact.",
+      "links": [],
+      "tags": [
+        "AWS",
+        "internal award",
+        "mentoring"
+      ],
+      "files": [
+        {
+          "name": "AWS-Support-Engineering-Wise-Guru-Award-2023-08-11.png",
+          "type": "image/png",
+          "size": 228607,
+          "path": "evidence/awards/AWS-Support-Engineering-Wise-Guru-Award-2023-08-11.png"
+        }
+      ]
+    },
+    {
+      "id": "aws-devops-pro-2023",
+      "title": "AWS Certified DevOps Engineer - Professional",
+      "criterion": "other",
+      "status": "idea",
+      "date": "2023-07-11",
+      "summary": "Credly badge issued by Amazon Web Services Training and Certification, 11 July 2023 (expires 11 July 2026).",
+      "impact": "Caution: professional certifications show competence but are not one of the 10 EB-1A criteria. Keep as background for the final-merits review.",
+      "links": [],
+      "tags": [
+        "AWS",
+        "certification"
+      ],
+      "files": [
+        {
+          "name": "AWS-Certified-DevOps-Engineer-Professional-2023-07-11.png",
+          "type": "image/png",
+          "size": 305430,
+          "path": "evidence/other/AWS-Certified-DevOps-Engineer-Professional-2023-07-11.png"
+        }
+      ]
+    },
+    {
+      "id": "cka-2023",
+      "title": "CKA: Certified Kubernetes Administrator",
+      "criterion": "other",
+      "status": "idea",
+      "date": "2023-04-18",
+      "summary": "Credly badge issued by The Linux Foundation, 18 April 2023 (expires 18 April 2026). Performance-based, proctored command-line exam.",
+      "impact": "Caution: professional certifications show competence but are not one of the 10 EB-1A criteria. Keep as background for the final-merits review.",
+      "links": [],
+      "tags": [
+        "Kubernetes",
+        "Linux Foundation",
+        "certification"
+      ],
+      "files": [
+        {
+          "name": "CKA-Certified-Kubernetes-Administrator-2023-04-18.png",
+          "type": "image/png",
+          "size": 392637,
+          "path": "evidence/other/CKA-Certified-Kubernetes-Administrator-2023-04-18.png"
+        }
+      ]
+    },
+    {
+      "id": "ckad-2023",
+      "title": "CKAD: Certified Kubernetes Application Developer",
+      "criterion": "other",
+      "status": "idea",
+      "date": "2023-06-11",
+      "summary": "Credly badge issued by The Linux Foundation, 11 June 2023 (expires 11 June 2026).",
+      "impact": "Caution: professional certifications show competence but are not one of the 10 EB-1A criteria. Keep as background for the final-merits review.",
+      "links": [],
+      "tags": [
+        "Kubernetes",
+        "Linux Foundation",
+        "certification"
+      ],
+      "files": [
+        {
+          "name": "CKAD-Certified-Kubernetes-Application-Developer-2023-06-11.png",
+          "type": "image/png",
+          "size": 352613,
+          "path": "evidence/other/CKAD-Certified-Kubernetes-Application-Developer-2023-06-11.png"
+        }
+      ]
+    },
+    {
+      "id": "ieee-pes-syp-mentor-2025",
+      "title": "Mentor, IEEE PES SYP Global Mentoring Initiative",
+      "criterion": "other",
+      "status": "idea",
+      "date": "2025-07-04",
+      "summary": "Email from the IEEE PES SYP Mentoring Team (4 July 2025) confirming a mentee selected you as their mentor in the IEEE Power & Energy Society Students & Young Professionals Global Mentoring Initiative. Mentee's name, email and resume link are redacted for their privacy.",
+      "impact": "Mentoring is service, not one of the 10 criteria. Supporting evidence of standing in the IEEE community; stronger if you can show how many mentees and any recognition from PES.",
+      "links": [],
+      "tags": [
+        "IEEE",
+        "PES",
+        "mentoring"
+      ],
+      "files": [
+        {
+          "name": "IEEE-PES-SYP-Mentor-Selection-2025-07-04-redacted.jpg",
+          "type": "image/jpeg",
+          "size": 678634,
+          "path": "evidence/other/IEEE-PES-SYP-Mentor-Selection-2025-07-04-redacted.jpg"
+        }
+      ]
     }
   ],
   "invites": []
