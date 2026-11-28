@@ -23,6 +23,29 @@
           "path": "evidence/judging/ICAITech-2026-Reviewer-Certificate.jpg"
         }
       ]
+    },
+    {
+      "id": "iaeng-membership-520918",
+      "title": "Member, International Association of Engineers (IAENG), No. 520918",
+      "criterion": "membership",
+      "status": "collecting",
+      "date": "2025-06-18",
+      "summary": "Official IAENG membership letter dated 18 June 2025 certifying Nihar Reddy Karra as a member (no. 520918, member since 18 June 2025). IAENG is a non-profit international association of engineers and computer scientists.",
+      "impact": "Caution: IAENG membership is open to applicants generally. The EB-1A membership criterion requires an association that demands outstanding achievement, judged by recognized experts. Treat this as supporting evidence and look for selective memberships (e.g. IEEE Senior Member, ACM Distinguished/Senior Member).",
+      "links": [],
+      "tags": [
+        "membership",
+        "IAENG",
+        "letter"
+      ],
+      "files": [
+        {
+          "name": "IAENG-Membership-Letter-2025-06-18.pdf",
+          "type": "application/pdf",
+          "size": 208899,
+          "path": "evidence/membership/IAENG-Membership-Letter-2025-06-18.pdf"
+        }
+      ]
     }
   ],
   "invites": []
