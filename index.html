@@ -51,6 +51,8 @@
   .profiles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .profiles a { color: #fff; text-decoration: none; font-size: .85rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: rgb(255 255 255 / .14); border: 1px solid rgb(255 255 255 / .28); transition: background .15s; }
   .profiles a:hover { background: rgb(255 255 255 / .26); }
+  .profiles a { display: inline-flex; align-items: center; gap: 7px; }
+  .profiles img { width: 16px; height: 16px; border-radius: 4px; background: #fff; padding: 1px; flex: none; }
   @media print { .profiles a { color: #000; border-color: #999; background: none; } }
   .hero .toolbar .hero-link { display: inline-flex; align-items: center; background: rgb(255 255 255 / .14); color: #fff; border: 1px solid rgb(255 255 255 / .28); text-decoration: none; }
   .hero .toolbar .hero-link:hover { background: rgb(255 255 255 / .24); }
@@ -285,7 +287,7 @@
       <h1>Nihar Reddy Karra</h1>
       <div class="sub">Cloud Support Engineer II, Amazon Web Services · Dallas–Fort Worth, Texas</div>
       <div class="sub small">A portfolio of Nihar's judging, publications, awards and contributions, organized by the EB-1A criteria. Select a criterion to see each item and its supporting documents.</div>
-      <nav class="profiles" aria-label="Profiles"><a href="https://www.linkedin.com/in/niharkarra/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://scholar.google.com/citations?user=xuB6H7AAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a><a href="https://orcid.org/0009-0006-6051-7142" target="_blank" rel="noopener noreferrer">ORCID ↗</a><a href="https://www.researchgate.net/profile/Nihar-Karra/research" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a><a href="https://www.webofscience.com/wos/author/record/NOE-6170-2025" target="_blank" rel="noopener noreferrer">Web of Science ↗</a><a href="https://portablegeneratorsreview.academia.edu/NIHARKARRA" target="_blank" rel="noopener noreferrer">Academia ↗</a><a href="https://scholarprofiles.com/0000-9502-8441" target="_blank" rel="noopener noreferrer">ScholarProfiles ↗</a><a href="https://www.credly.com/users/nihar-karra" target="_blank" rel="noopener noreferrer">Credly ↗</a></nav>
+      <nav class="profiles" aria-label="Profiles"><a href="https://www.linkedin.com/in/niharkarra/" target="_blank" rel="noopener noreferrer"><img src="assets/icons/linkedin.png" alt="" width="16" height="16">LinkedIn ↗</a><a href="https://scholar.google.com/citations?user=xuB6H7AAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><img src="assets/icons/scholar.png" alt="" width="16" height="16">Google Scholar ↗</a><a href="https://orcid.org/0009-0006-6051-7142" target="_blank" rel="noopener noreferrer"><img src="assets/icons/orcid.png" alt="" width="16" height="16">ORCID ↗</a><a href="https://www.researchgate.net/profile/Nihar-Karra/research" target="_blank" rel="noopener noreferrer"><img src="assets/icons/researchgate.png" alt="" width="16" height="16">ResearchGate ↗</a><a href="https://www.webofscience.com/wos/author/record/NOE-6170-2025" target="_blank" rel="noopener noreferrer"><img src="assets/icons/wos.png" alt="" width="16" height="16">Web of Science ↗</a><a href="https://portablegeneratorsreview.academia.edu/NIHARKARRA" target="_blank" rel="noopener noreferrer"><img src="assets/icons/academia.png" alt="" width="16" height="16">Academia ↗</a><a href="https://scholarprofiles.com/0000-9502-8441" target="_blank" rel="noopener noreferrer"><img src="assets/icons/scholarprofiles.png" alt="" width="16" height="16">ScholarProfiles ↗</a><a href="https://www.credly.com/users/nihar-karra" target="_blank" rel="noopener noreferrer"><img src="assets/icons/credly.png" alt="" width="16" height="16">Credly ↗</a></nav>
     </div>
     <div class="toolbar">
       <button type="button" class="primary owner-only" id="btn-add">+ Add entry</button>
@@ -594,9 +596,19 @@ async function loadRepoData() {
     repoInvites = mk(d.invites, cleanInvite);
   } catch { /* offline or opened from a file: only local entries are shown */ }
 }
+// The published repo data is the portfolio. Browser-only entries appear only in ?edit mode, and never
+// when they repeat a published entry (same title, or one title contained in the other).
+const normTitle = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+function withoutRepoDups(local, repo) {
+  const titles = repo.map(r => normTitle(r.title)).filter(Boolean);
+  return local.filter(l => { const t = normTitle(l.title); return t && !titles.some(r => r === t || r.includes(t) || t.includes(r)); });
+}
 async function refresh() {
-  items = [...await getAll('items'), ...repoItems];
-  invites = [...await getAll('invites'), ...repoInvites];
+  const localItems = await getAll('items'), localInvites = await getAll('invites');
+  const published = repoItems.length > 0;
+  const keepLocal = (local, repo) => !published ? local : OWNER ? withoutRepoDups(local, repo) : [];
+  items = [...keepLocal(localItems, repoItems), ...repoItems];
+  invites = [...keepLocal(localInvites, [...repoInvites, ...repoItems]), ...repoInvites];
   render();
 }
 function render() { renderStats(); renderCriteria(); renderInvites(); updateStorage(); }
