@@ -48,6 +48,8 @@
   .toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
   .hero .toolbar button { background: rgb(255 255 255 / .14); color: #fff; border-color: rgb(255 255 255 / .28); backdrop-filter: blur(6px); }
   .hero .toolbar button:hover { background: rgb(255 255 255 / .24); }
+  .hero .toolbar .hero-link { display: inline-flex; align-items: center; background: rgb(255 255 255 / .14); color: #fff; border: 1px solid rgb(255 255 255 / .28); text-decoration: none; }
+  .hero .toolbar .hero-link:hover { background: rgb(255 255 255 / .24); }
   .hero .toolbar button.primary { background: #fff; color: #312e81; border-color: #fff; }
   .stats { max-width: 1180px; margin: -60px auto 0; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; position: relative; }
   .stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow-md); }
@@ -240,6 +242,7 @@
       <button type="button" class="primary owner-only" id="btn-add">+ Add entry</button>
       <button type="button" class="owner-only" id="btn-export">Export backup</button>
       <button type="button" class="owner-only" id="btn-import">Import backup</button>
+      <a class="btn hero-link" href="https://www.linkedin.com/in/niharkarra/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       <button type="button" id="btn-print">Print or save as PDF</button>
       <input type="file" id="import-input" accept="application/json,.json" hidden>
     </div>
