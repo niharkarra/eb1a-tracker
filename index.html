@@ -64,6 +64,7 @@
   .hero .toolbar .hero-action { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; padding: 8px 14px; font-weight: 650; font-size: .92rem; backdrop-filter: none;
     background: rgb(255 255 255 / .1); color: #fff; border: 1.5px solid rgb(255 255 255 / .75); }
   .hero .toolbar .hero-action:hover { background: rgb(255 255 255 / .2); }
+  .hero .toolbar a.hero-action { text-decoration: none; }
   .hero .toolbar .hero-action.solid { background: #fff; color: #312e81; border-color: #fff; box-shadow: 0 2px 8px rgb(0 0 0 / .15); }
   .hero .toolbar .hero-action.solid:hover { background: #eef2ff; }
   .hero .toolbar .hero-action:disabled { opacity: .75; cursor: progress; }
@@ -315,6 +316,15 @@
   #toast { position: fixed; bottom: 20px; left: 50%; transform: translate(-50%, 12px); background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 999px; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; box-shadow: var(--shadow-md); }
   #toast.show { opacity: 1; transform: translate(-50%, 0); }
   footer { padding: 32px 20px 48px; font-size: .85rem; }
+  .site-footer { margin-top: 40px; border-top: 1px solid var(--border); color: var(--text); }
+  .site-footer h2 { margin-top: 8px; }
+  .contact-list { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: .95rem; }
+  .contact-list li { display: inline-flex; align-items: center; gap: 8px; }
+  .contact-list img { border-radius: 3px; }
+  .notice { color: var(--muted); font-size: .82rem; max-width: 960px; }
+  .notice p { margin: 0 0 8px; }
+  .notice strong { color: var(--text); }
+  .notice .copy { margin-top: 12px; color: var(--text); font-weight: 600; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   @keyframes rise { from { transform: translateY(8px); } to { transform: none; } }
 
@@ -329,7 +339,7 @@
     *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
   @media print {
-    .no-print, .toolbar, .filters, footer, #toast, .tabs, .stats { display: none !important; }
+    .no-print, .toolbar, .filters, #toast, .tabs, .stats, footer .owner-only { display: none !important; }
     .hero { background: none; color: #000; padding: 0 0 12px; }
     body { background: #fff; color: #000; }
     .card, .crit { break-inside: avoid; border-color: #999; box-shadow: none !important; transform: none !important; animation: none !important; }
@@ -408,6 +418,7 @@
       <button type="button" class="primary owner-only" id="btn-add">+ Add entry</button>
       <button type="button" class="owner-only" id="btn-export">Export backup</button>
       <button type="button" class="owner-only" id="btn-import">Import backup</button>
+      <a class="hero-action hero-resume" href="assets/Nihar-Reddy-Karra-Resume.pdf" target="_blank" rel="noopener"><span aria-hidden="true">📄</span> Resume (PDF)</a>
       <button type="button" id="btn-print" class="hero-action"><span aria-hidden="true">🖨️</span> Print or save as PDF</button>
       <button type="button" id="btn-zip" class="hero-action solid" title="Download every evidence file, organized in a folder per criterion"><span aria-hidden="true">⬇️</span> Download all evidence (ZIP)</button>
       <input type="file" id="import-input" accept="application/json,.json" hidden>
@@ -570,8 +581,21 @@
   </section>
 </main>
 
-<footer class="muted">
-  <p>Prepared by Nihar Reddy Karra. Documents shown are copies; originals and confidential records (employment, compensation, reviewed manuscripts) are available on request.</p>
+<footer class="site-footer">
+  <section class="contact" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Contact</h2>
+    <ul class="contact-list">
+      <li><span aria-hidden="true">✉️</span><a href="mailto:Niharreddyk9@gmail.com">Niharreddyk9@gmail.com</a></li>
+      <li><img src="assets/icons/linkedin.png" alt="" width="16" height="16"><a href="https://www.linkedin.com/in/niharkarra/" target="_blank" rel="noopener noreferrer">linkedin.com/in/niharkarra</a></li>
+      <li><span aria-hidden="true">📍</span>Dallas–Fort Worth, Texas, USA</li>
+      <li><span aria-hidden="true">📄</span><a href="assets/Nihar-Reddy-Karra-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+    </ul>
+  </section>
+  <div class="notice">
+    <p><strong>Use and transfer notice.</strong> This portfolio and its documents are shared to support the review of Nihar Reddy Karra's professional record, including by immigration attorneys and reviewers he has authorized. Copies of certificates, letters and other records are provided for that purpose only. Please do not republish, sell, or transfer them to third parties, or use them for any other purpose, without his written permission. Originals and confidential records (employment, compensation, reviewed manuscripts) are available on request.</p>
+    <p>Third-party names, logos and documents belong to their respective owners and appear only as evidence of Nihar's work; their inclusion does not imply endorsement.</p>
+    <p class="copy">© <span id="copy-year">2026</span> Nihar Reddy Karra. All rights reserved.</p>
+  </div>
   <p class="owner-only" id="storage"></p>
   <p class="owner-only">Owner mode: items added here are stored only in this browser. Back up with <strong>Export backup</strong>.</p>
 </footer>
@@ -1488,6 +1512,8 @@ async function downloadZip(btn) {
       out.push({ name: `${dir}/index.txt`, data: enc.encode(idx) });
       readme += `\n${no} ${c.name}: ${list.length} item(s)`;
     });
+    jobs.unshift({ name: `${root}/Nihar-Reddy-Karra-Resume.pdf`, path: 'assets/Nihar-Reddy-Karra-Resume.pdf' });
+    readme += '\n\nNihar-Reddy-Karra-Resume.pdf: two-page resume.\nThese documents are shared to support the review of Nihar Reddy Karra\'s professional record. Please do not republish or transfer them to third parties without his written permission.';
     out.unshift({ name: `${root}/README.txt`, data: enc.encode(readme + '\n') });
     let done = 0;
     const fetchOne = async j => {
@@ -1568,6 +1594,7 @@ function renderOverview() {
   const critN = new Set(core.map(i => i.criterion)).size;
   $('#ov-total').textContent = `${core.length} evidence items across ${critN} criteria` + (extra ? `, plus ${extra} supporting items (certifications, talks, training and community work).` : '.');
 }
+document.getElementById('copy-year').textContent = new Date().getFullYear();
 const OWNER = new URLSearchParams(location.search).has('edit');
 async function init() {
   document.body.classList.toggle('owner', OWNER);
