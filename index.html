@@ -610,8 +610,8 @@ const look = id => CRIT_LOOK[id] || CRIT_LOOK.other;
 const NCRIT = () => CRITERIA.filter(c => c.id !== 'other').length;
 // Display order of sub-groups inside a criterion; unknown groups follow, ungrouped entries go last.
 const GROUP_ORDER = ['Conference papers', 'Journal articles', 'Book chapters', 'Preprints and self-published', 'Online technical writing',
-  'Journal peer review', 'Conference and workshop peer review', 'Book manuscript review', 'Professional panels', 'Industry awards judging',
-  'Hackathon and competition judging', 'External awards', 'American Airlines Special Recognition', 'Amazon / AWS awards', 'Professional memberships', 'Certifications',
+  'Journal reviewer', 'Conference and workshop reviewer', 'Book manuscript reviewer', 'Review panelist', 'Industry awards judge',
+  'Hackathon and competition judge', 'External awards', 'American Airlines Special Recognition', 'Amazon / AWS awards', 'Professional memberships', 'Certifications',
   'Training badges and courses', 'Talks and media', 'Community and volunteering', 'Articles about you', 'Published technical content'];
 function groupedList(list, c) {
   const groups = new Map();
@@ -629,7 +629,7 @@ const STATUSES = [
   { id: 'ready', label: 'Documented' }
 ];
 const INVITE_TYPES = [
-  { id: 'journal-review', label: 'Journal peer review' },
+  { id: 'journal-review', label: 'Journal reviewer' },
   { id: 'conference-review', label: 'Conference paper review' },
   { id: 'program-committee', label: 'Program committee' },
   { id: 'award-judge', label: 'Award / competition judge' },
