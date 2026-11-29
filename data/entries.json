@@ -44,7 +44,8 @@
           "name": "IAENG-Membership-Letter-2025-06-18.pdf",
           "type": "application/pdf",
           "size": 208899,
-          "path": "evidence/membership/IAENG-Membership-Letter-2025-06-18.pdf"
+          "path": "evidence/membership/IAENG-Membership-Letter-2025-06-18.pdf",
+          "preview": "evidence/membership/previews/IAENG-Membership-Letter-2025-06-18.jpg"
         }
       ],
       "group": "Professional memberships"
@@ -93,7 +94,8 @@
           "name": "IEEE-Senior-Member-Review-Panel-Thank-You-Letter-2025-08-03.pdf",
           "type": "application/pdf",
           "size": 107624,
-          "path": "evidence/judging/IEEE-Senior-Member-Review-Panel-Thank-You-Letter-2025-08-03.pdf"
+          "path": "evidence/judging/IEEE-Senior-Member-Review-Panel-Thank-You-Letter-2025-08-03.pdf",
+          "preview": "evidence/judging/previews/IEEE-Senior-Member-Review-Panel-Thank-You-Letter-2025-08-03.jpg"
         },
         {
           "name": "IEEE-Senior-Member-Review-Panel-Registration-2025-07-17.png",
@@ -183,7 +185,8 @@
           "name": "IEEE-Day-2025-Ambassador-Certificate.pdf",
           "type": "application/pdf",
           "size": 230017,
-          "path": "evidence/other/IEEE-Day-2025-Ambassador-Certificate.pdf"
+          "path": "evidence/other/IEEE-Day-2025-Ambassador-Certificate.pdf",
+          "preview": "evidence/other/previews/IEEE-Day-2025-Ambassador-Certificate.jpg"
         },
         {
           "name": "IEEE-Day-2025-Ambassador-Listing-704-Total.png",
@@ -220,7 +223,8 @@
           "name": "IEEEXtreme-19-Proctor-Certificate-2025-10-25.pdf",
           "type": "application/pdf",
           "size": 393462,
-          "path": "evidence/other/IEEEXtreme-19-Proctor-Certificate-2025-10-25.pdf"
+          "path": "evidence/other/IEEEXtreme-19-Proctor-Certificate-2025-10-25.pdf",
+          "preview": "evidence/other/previews/IEEEXtreme-19-Proctor-Certificate-2025-10-25.jpg"
         }
       ],
       "group": "Community and volunteering"
@@ -634,7 +638,8 @@
           "name": "AI-and-Ethics-Reviewer-Certificate-2026-11-13.pdf",
           "type": "application/pdf",
           "size": 1429763,
-          "path": "evidence/judging/AI-and-Ethics-Reviewer-Certificate-2026-11-13.pdf"
+          "path": "evidence/judging/AI-and-Ethics-Reviewer-Certificate-2026-11-13.pdf",
+          "preview": "evidence/judging/previews/AI-and-Ethics-Reviewer-Certificate-2026-11-13.jpg"
         },
         {
           "name": "AI-and-Ethics-Review-Report-MARIA.pdf",
@@ -684,7 +689,8 @@
           "name": "ETNCC-2026-Reviewer-Certificate.pdf",
           "type": "application/pdf",
           "size": 785304,
-          "path": "evidence/judging/ETNCC-2026-Reviewer-Certificate.pdf"
+          "path": "evidence/judging/ETNCC-2026-Reviewer-Certificate.pdf",
+          "preview": "evidence/judging/previews/ETNCC-2026-Reviewer-Certificate.jpg"
         },
         {
           "name": "ETNCC-2026-Paper-Assignment-2026-05-20.pdf",
@@ -714,7 +720,8 @@
           "name": "ETNCC-2026-Thank-You-2026-06-24.pdf",
           "type": "application/pdf",
           "size": 97669,
-          "path": "evidence/judging/ETNCC-2026-Thank-You-2026-06-24.pdf"
+          "path": "evidence/judging/ETNCC-2026-Thank-You-2026-06-24.pdf",
+          "preview": "evidence/judging/previews/ETNCC-2026-Thank-You-2026-06-24.jpg"
         }
       ],
       "group": "Conference and workshop peer review"
@@ -739,7 +746,8 @@
           "name": "KDD-2025-Agentic-GenAI-Eval-Reviewer-Thank-You.pdf",
           "type": "application/pdf",
           "size": 42651,
-          "path": "evidence/judging/KDD-2025-Agentic-GenAI-Eval-Reviewer-Thank-You.pdf"
+          "path": "evidence/judging/KDD-2025-Agentic-GenAI-Eval-Reviewer-Thank-You.pdf",
+          "preview": "evidence/judging/previews/KDD-2025-Agentic-GenAI-Eval-Reviewer-Thank-You.jpg"
         }
       ],
       "group": "Conference and workshop peer review"
@@ -763,7 +771,8 @@
           "name": "Manning-Kubernetes-Workout-Reviewer-Certificate-2025-07-22.pdf",
           "type": "application/pdf",
           "size": 121177,
-          "path": "evidence/judging/Manning-Kubernetes-Workout-Reviewer-Certificate-2025-07-22.pdf"
+          "path": "evidence/judging/Manning-Kubernetes-Workout-Reviewer-Certificate-2025-07-22.pdf",
+          "preview": "evidence/judging/previews/Manning-Kubernetes-Workout-Reviewer-Certificate-2025-07-22.jpg"
         }
       ],
       "group": "Book manuscript review"
@@ -787,13 +796,15 @@
           "name": "BPB-Mastering-Advanced-Cloud-Computing-Reviewer-LoU-2025-07-09.pdf",
           "type": "application/pdf",
           "size": 118507,
-          "path": "evidence/judging/BPB-Mastering-Advanced-Cloud-Computing-Reviewer-LoU-2025-07-09.pdf"
+          "path": "evidence/judging/BPB-Mastering-Advanced-Cloud-Computing-Reviewer-LoU-2025-07-09.pdf",
+          "preview": "evidence/judging/previews/BPB-Mastering-Advanced-Cloud-Computing-Reviewer-LoU-2025-07-09.jpg"
         },
         {
           "name": "BPB-CKS-Exam-Guide-Reviewer-LoU-2025-07-15.pdf",
           "type": "application/pdf",
           "size": 117811,
-          "path": "evidence/judging/BPB-CKS-Exam-Guide-Reviewer-LoU-2025-07-15.pdf"
+          "path": "evidence/judging/BPB-CKS-Exam-Guide-Reviewer-LoU-2025-07-15.pdf",
+          "preview": "evidence/judging/previews/BPB-CKS-Exam-Guide-Reviewer-LoU-2025-07-15.jpg"
         }
       ],
       "group": "Book manuscript review"
@@ -817,7 +828,8 @@
           "name": "RSIS-Reviewer-Certificate-2025-08.pdf",
           "type": "application/pdf",
           "size": 766929,
-          "path": "evidence/judging/RSIS-Reviewer-Certificate-2025-08.pdf"
+          "path": "evidence/judging/RSIS-Reviewer-Certificate-2025-08.pdf",
+          "preview": "evidence/judging/previews/RSIS-Reviewer-Certificate-2025-08.jpg"
         }
       ],
       "group": "Journal peer review"
@@ -926,7 +938,8 @@
           "name": "Solaris-2025-Hackathon-Judge-Certificate-2025-10-11.pdf",
           "type": "application/pdf",
           "size": 149314,
-          "path": "evidence/judging/Solaris-2025-Hackathon-Judge-Certificate-2025-10-11.pdf"
+          "path": "evidence/judging/Solaris-2025-Hackathon-Judge-Certificate-2025-10-11.pdf",
+          "preview": "evidence/judging/previews/Solaris-2025-Hackathon-Judge-Certificate-2025-10-11.jpg"
         },
         {
           "name": "Solaris-2025-Hackathon-DoraHacks-Page.pdf",
@@ -998,7 +1011,8 @@
           "name": "Eurekathon-2025-Judge-Support-Letter-2025-11-16.pdf",
           "type": "application/pdf",
           "size": 163488,
-          "path": "evidence/judging/Eurekathon-2025-Judge-Support-Letter-2025-11-16.pdf"
+          "path": "evidence/judging/Eurekathon-2025-Judge-Support-Letter-2025-11-16.pdf",
+          "preview": "evidence/judging/previews/Eurekathon-2025-Judge-Support-Letter-2025-11-16.jpg"
         }
       ],
       "group": "Hackathon and competition judging"
@@ -1022,7 +1036,8 @@
           "name": "BIG-Stratus-2025-Judge-Letter-2025-09-23.pdf",
           "type": "application/pdf",
           "size": 91112,
-          "path": "evidence/judging/BIG-Stratus-2025-Judge-Letter-2025-09-23.pdf"
+          "path": "evidence/judging/BIG-Stratus-2025-Judge-Letter-2025-09-23.pdf",
+          "preview": "evidence/judging/previews/BIG-Stratus-2025-Judge-Letter-2025-09-23.jpg"
         },
         {
           "name": "BIG-Stratus-2025-Judge-Certificate.png",
@@ -1058,7 +1073,8 @@
           "name": "Globee-2025-Technology-Judge-Certificate.pdf",
           "type": "application/pdf",
           "size": 25483,
-          "path": "evidence/judging/Globee-2025-Technology-Judge-Certificate.pdf"
+          "path": "evidence/judging/Globee-2025-Technology-Judge-Certificate.pdf",
+          "preview": "evidence/judging/previews/Globee-2025-Technology-Judge-Certificate.jpg"
         },
         {
           "name": "Globee-2025-Judge-Access-Granted-2025-06-11.pdf",
@@ -1070,13 +1086,15 @@
           "name": "Globee-2025-Judge-Credential-2025-06-23.pdf",
           "type": "application/pdf",
           "size": 134910,
-          "path": "evidence/judging/Globee-2025-Judge-Credential-2025-06-23.pdf"
+          "path": "evidence/judging/Globee-2025-Judge-Credential-2025-06-23.pdf",
+          "preview": "evidence/judging/previews/Globee-2025-Judge-Credential-2025-06-23.jpg"
         },
         {
           "name": "Globee-2025-Thank-You-for-Judging-2025-06-23.pdf",
           "type": "application/pdf",
           "size": 69058,
-          "path": "evidence/judging/Globee-2025-Thank-You-for-Judging-2025-06-23.pdf"
+          "path": "evidence/judging/Globee-2025-Thank-You-for-Judging-2025-06-23.pdf",
+          "preview": "evidence/judging/previews/Globee-2025-Thank-You-for-Judging-2025-06-23.jpg"
         },
         {
           "name": "Globee-2025-Leadership-Judge-Application.pdf",
@@ -1106,7 +1124,8 @@
           "name": "Technovation-Girls-2025-Gold-Judge-Certificate.pdf",
           "type": "application/pdf",
           "size": 952905,
-          "path": "evidence/judging/Technovation-Girls-2025-Gold-Judge-Certificate.pdf"
+          "path": "evidence/judging/Technovation-Girls-2025-Gold-Judge-Certificate.pdf",
+          "preview": "evidence/judging/previews/Technovation-Girls-2025-Gold-Judge-Certificate.jpg"
         }
       ],
       "group": "Hackathon and competition judging"
@@ -1146,7 +1165,8 @@
           "name": "BDAA-2025-IPC-Approval-2025-06-27.pdf",
           "type": "application/pdf",
           "size": 48367,
-          "path": "evidence/judging/BDAA-2025-IPC-Approval-2025-06-27.pdf"
+          "path": "evidence/judging/BDAA-2025-IPC-Approval-2025-06-27.pdf",
+          "preview": "evidence/judging/previews/BDAA-2025-IPC-Approval-2025-06-27.jpg"
         },
         {
           "name": "BDAA-2025-Call-for-Papers.pdf",
@@ -1229,7 +1249,8 @@
           "name": "Amazon-AWSome-Builder-Award.pdf",
           "type": "application/pdf",
           "size": 556565,
-          "path": "evidence/awards/Amazon-AWSome-Builder-Award.pdf"
+          "path": "evidence/awards/Amazon-AWSome-Builder-Award.pdf",
+          "preview": "evidence/awards/previews/Amazon-AWSome-Builder-Award.jpg"
         }
       ],
       "group": "Amazon / AWS awards"
@@ -1456,7 +1477,8 @@
           "name": "SoutheastCon-2026-Author-Certificate.pdf",
           "type": "application/pdf",
           "size": 195846,
-          "path": "evidence/authorship/SoutheastCon-2026-Author-Certificate.pdf"
+          "path": "evidence/authorship/SoutheastCon-2026-Author-Certificate.pdf",
+          "preview": "evidence/authorship/previews/SoutheastCon-2026-Author-Certificate.jpg"
         }
       ],
       "group": "Conference papers"
@@ -1546,7 +1568,8 @@
           "name": "freeCodeCamp-Author-Approval-2025-07-01.pdf",
           "type": "application/pdf",
           "size": 45206,
-          "path": "evidence/authorship/freeCodeCamp-Author-Approval-2025-07-01.pdf"
+          "path": "evidence/authorship/freeCodeCamp-Author-Approval-2025-07-01.pdf",
+          "preview": "evidence/authorship/previews/freeCodeCamp-Author-Approval-2025-07-01.jpg"
         }
       ],
       "group": "Online technical writing"
