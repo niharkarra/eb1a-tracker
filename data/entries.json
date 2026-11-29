@@ -1826,6 +1826,154 @@
         "DevOpsDays"
       ],
       "files": []
+    },
+    {
+      "id": "repost-kiro-account-level-idc",
+      "title": "re:Post article: 'How to Configure Kiro with an Account-Level IAM Identity Center When an Organization-Level Instance Exists'",
+      "criterion": "contributions",
+      "group": "Published technical content",
+      "status": "collecting",
+      "date": "",
+      "summary": "Explains how to bind a Kiro profile to a member account's IAM Identity Center when Kiro auto-selects the organization-level instance with no toggle: delete the existing profile, recreate it using an account-level Identity Center user, then verify the instance ID. 3-minute read. Author name, publish date and view count were not readable from the page text; add a screenshot.",
+      "impact": "re:Post articles show you sharing original solutions that AWS customers rely on. They support Original contributions best when you can show reach: add a screenshot of the article showing you as author, its view count and votes, and any customer or AWS feedback. Note: re:Post is AWS's community platform, so it is unlikely to count as a professional journal for Scholarly articles.",
+      "links": [
+        "https://repost.aws/articles/ARnoDSUFAgQkCRquMNCrRGvw/how-to-configure-kiro-with-an-account-level-iam-identity-center-when-an-organization-level-instance-exists"
+      ],
+      "tags": [
+        "re:Post",
+        "AWS",
+        "Kiro",
+        "IAM Identity Center"
+      ],
+      "files": []
+    },
+    {
+      "id": "repost-kiro-redirect-q-developer",
+      "title": "re:Post article: 'How to resolve Kiro web app redirecting to Q Developer page'",
+      "criterion": "contributions",
+      "group": "Published technical content",
+      "status": "collecting",
+      "date": "",
+      "summary": "Diagnoses why app.kiro.dev sign-in through IAM Identity Center redirects to the Q Developer page (the Kiro Sign-In application requires assignments but has none, or a customer-managed KMS key blocks access) and gives two fixes plus verification steps. 4-minute read. Author name, publish date and view count were not readable from the page text; add a screenshot.",
+      "impact": "re:Post articles show you sharing original solutions that AWS customers rely on. They support Original contributions best when you can show reach: add a screenshot of the article showing you as author, its view count and votes, and any customer or AWS feedback. Note: re:Post is AWS's community platform, so it is unlikely to count as a professional journal for Scholarly articles.",
+      "links": [
+        "https://repost.aws/articles/AR8rAx-pcOS2O5OkB0s_4uaw/how-to-resolve-kiro-web-app-redirecting-to-q-developer-page"
+      ],
+      "tags": [
+        "re:Post",
+        "AWS",
+        "Kiro",
+        "IAM Identity Center",
+        "troubleshooting"
+      ],
+      "files": []
+    },
+    {
+      "id": "repost-cancel-q-developer-pro",
+      "title": "re:Post article: 'How to Cancel (Unsubscribe) Your Amazon Q Developer Pro Subscription'",
+      "criterion": "contributions",
+      "group": "Published technical content",
+      "status": "collecting",
+      "date": "",
+      "summary": "Shows why the Unsubscribe option is missing from the Q Developer console (no Kiro profile in the subscription's region) and walks through creating one and cancelling, with billing-cycle notes. 3-minute read. Author name, publish date and view count were not readable from the page text; add a screenshot.",
+      "impact": "re:Post articles show you sharing original solutions that AWS customers rely on. They support Original contributions best when you can show reach: add a screenshot of the article showing you as author, its view count and votes, and any customer or AWS feedback. Note: re:Post is AWS's community platform, so it is unlikely to count as a professional journal for Scholarly articles.",
+      "links": [
+        "https://repost.aws/articles/ARW81Qt3yARRu5QRUAp-G8oQ/how-to-cancel-unsubscribe-your-amazon-q-developer-pro-subscription"
+      ],
+      "tags": [
+        "re:Post",
+        "AWS",
+        "Amazon Q Developer",
+        "Kiro",
+        "billing"
+      ],
+      "files": []
+    },
+    {
+      "id": "repost-kiro-enterprise-cross-account",
+      "title": "re:Post article: 'How do I set up AWS Kiro Enterprise subscription when using a cross-account IAM AssumeRole architecture?'",
+      "criterion": "contributions",
+      "group": "Published technical content",
+      "status": "collecting",
+      "date": "",
+      "summary": "Guides enterprises that log in to a central identity account and assume roles into resource accounts on onboarding Kiro Enterprise from the management or a member account, and explains why their AssumeRole workflow is unaffected. 3-minute read. Author name, publish date and view count were not readable from the page text; add a screenshot.",
+      "impact": "re:Post articles show you sharing original solutions that AWS customers rely on. They support Original contributions best when you can show reach: add a screenshot of the article showing you as author, its view count and votes, and any customer or AWS feedback. Note: re:Post is AWS's community platform, so it is unlikely to count as a professional journal for Scholarly articles.",
+      "links": [
+        "https://repost.aws/articles/AR275kg6NETeqZ0Ju445zpfw/how-do-i-set-up-aws-kiro-enterprise-subscription-when-using-a-cross-account-iam-assumerole-architecture"
+      ],
+      "tags": [
+        "re:Post",
+        "AWS",
+        "Kiro",
+        "enterprise",
+        "IAM"
+      ],
+      "files": []
+    },
+    {
+      "id": "repost-codebuild-buildkit",
+      "title": "re:Post article: 'Enabling Docker BuildKit in AWS CodeBuild: Performance, Security, and Secret Management'",
+      "criterion": "contributions",
+      "group": "Published technical content",
+      "status": "collecting",
+      "date": "",
+      "summary": "Guide to enabling BuildKit in CodeBuild (buildspec settings, supported images), secure secret mounting with Secrets Manager/Parameter Store, and troubleshooting. 4-minute read. Author name, publish date and view count were not readable from the page text; add a screenshot.",
+      "impact": "re:Post articles show you sharing original solutions that AWS customers rely on. They support Original contributions best when you can show reach: add a screenshot of the article showing you as author, its view count and votes, and any customer or AWS feedback. Note: re:Post is AWS's community platform, so it is unlikely to count as a professional journal for Scholarly articles.",
+      "links": [
+        "https://repost.aws/articles/ARbcOKQdE8QhGbwy_9cge2ig/enabling-docker-buildkit-in-aws-codebuild-performance-security-and-secret-management"
+      ],
+      "tags": [
+        "re:Post",
+        "AWS",
+        "CodeBuild",
+        "Docker",
+        "CI/CD",
+        "security"
+      ],
+      "files": []
+    },
+    {
+      "id": "repost-s3-vectors",
+      "title": "re:Post article: 'Amazon S3 Vectors: Revolutionizing AI Data Storage with Use Cases'",
+      "criterion": "contributions",
+      "group": "Published technical content",
+      "status": "collecting",
+      "date": "",
+      "summary": "Introduces Amazon S3 Vectors (launched July 2025): vector buckets and indexes, cost comparison with vector databases, Bedrock/OpenSearch integration, and use cases such as semantic search and RAG. Author name, publish date and view count were not readable from the page text; add a screenshot.",
+      "impact": "re:Post articles show you sharing original solutions that AWS customers rely on. They support Original contributions best when you can show reach: add a screenshot of the article showing you as author, its view count and votes, and any customer or AWS feedback. Note: re:Post is AWS's community platform, so it is unlikely to count as a professional journal for Scholarly articles.",
+      "links": [
+        "https://repost.aws/articles/ARY9EKiGFISfisAyvigDX3lQ/amazon-s3-vectors-revolutionizing-ai-data-storage-with-use-cases"
+      ],
+      "tags": [
+        "re:Post",
+        "AWS",
+        "S3 Vectors",
+        "AI",
+        "RAG"
+      ],
+      "files": []
+    },
+    {
+      "id": "repost-eks-mcp-server",
+      "title": "re:Post article: 'Managing EKS Clusters with Amazon Q and the EKS MCP Server in Your IDE'",
+      "criterion": "contributions",
+      "group": "Published technical content",
+      "status": "collecting",
+      "date": "",
+      "summary": "Step-by-step setup of the open-source Amazon EKS MCP Server with Amazon Q Developer in the IDE for conversational cluster management, including least-privilege IAM policies for read-only and write modes. 6-minute read. Author name, publish date and view count were not readable from the page text; add a screenshot.",
+      "impact": "re:Post articles show you sharing original solutions that AWS customers rely on. They support Original contributions best when you can show reach: add a screenshot of the article showing you as author, its view count and votes, and any customer or AWS feedback. Note: re:Post is AWS's community platform, so it is unlikely to count as a professional journal for Scholarly articles.",
+      "links": [
+        "https://repost.aws/articles/AR8_eCUcF6QHK8BZrzK4zxHw/managing-eks-clusters-with-amazon-q-and-the-eks-mcp-server-in-your-ide"
+      ],
+      "tags": [
+        "re:Post",
+        "AWS",
+        "EKS",
+        "MCP",
+        "Amazon Q Developer",
+        "Kubernetes"
+      ],
+      "files": []
     }
   ],
   "invites": []
