@@ -1339,7 +1339,7 @@
       "criterion": "contributions",
       "status": "collecting",
       "date": "",
-      "summary": "Author of the official AWS Knowledge Center article 'Why is my AWS Elastic Beanstalk environment in a non-operational state?' (repost.aws/knowledge-center/elastic-beanstalk-invalid-state). The article gives AWS customers a recovery procedure for each failed CloudFormation stack state (CREATE_FAILED, UPDATE_ROLLBACK_FAILED, DELETE_FAILED). Nihar also took part in the companion video recording (October 2025).",
+      "summary": "Author of this official AWS Knowledge Center article (repost.aws/knowledge-center/elastic-beanstalk-invalid-state). The article gives AWS customers a recovery procedure for each failed CloudFormation stack state (CREATE_FAILED, UPDATE_ROLLBACK_FAILED, DELETE_FAILED). Nihar also took part in the companion video recording (October 2025).",
       "impact": "Official AWS guidance used by customers worldwide to recover failed Elastic Beanstalk environments.",
       "links": [
         "https://repost.aws/knowledge-center/elastic-beanstalk-invalid-state"
@@ -1360,7 +1360,7 @@
       "criterion": "authorship",
       "status": "ready",
       "date": "2025-10-08",
-      "summary": "'DevOps-Enabled Cloud-Native Architectures for Scalable and Resilient IoT Applications: A Kubernetes-Based Approach'. Nihar is first author. Published in the Proceedings of the 9th International Conference on I-SMAC (IoT in Social, Mobile, Analytics and Cloud), IEEE, ISBN 979-8-3315-7472-7, and presented on 8 October 2025. Certificate of Presentation signed by the conference chairs. Cited by 1 (Google Scholar, Nov 2026).",
+      "summary": "Nihar is first author. Published in the Proceedings of the 9th International Conference on I-SMAC (IoT in Social, Mobile, Analytics and Cloud), IEEE, ISBN 979-8-3315-7472-7, and presented on 8 October 2025. Certificate of Presentation signed by the conference chairs. Cited by 1 (Google Scholar, Nov 2026).",
       "impact": "Peer-reviewed IEEE conference paper on Kubernetes-based architectures for scalable IoT systems.",
       "links": [
         "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xuB6H7AAAAAJ&citation_for_view=xuB6H7AAAAAJ:R3hNpaxXUhUC"
@@ -1399,7 +1399,7 @@
       "criterion": "authorship",
       "status": "ready",
       "date": "2025-01-01",
-      "summary": "'Priority-Aware Heuristic Load Balancing Framework for IoT Applications in Fog-Cloud Environments', published in the 2025 2nd International Conference on Intelligent & Innovative Practices in Engineering & Management (IIPEM), IEEE. DOI 10.1109/IIPEM65914.2025.11548242. Cited by 2 (Google Scholar, Nov 2026).",
+      "summary": "Published in the 2025 2nd International Conference on Intelligent & Innovative Practices in Engineering & Management (IIPEM), IEEE. DOI 10.1109/IIPEM65914.2025.11548242. Cited by 2 (Google Scholar, Nov 2026).",
       "impact": "Peer-reviewed IEEE conference paper, indexed in IEEE Xplore.",
       "links": [
         "https://doi.org/10.1109/IIPEM65914.2025.11548242",
@@ -1427,7 +1427,7 @@
       "criterion": "authorship",
       "status": "ready",
       "date": "2025-01-01",
-      "summary": "'Multi-Agent Reinforcement Learning with Policy-Driven Shift-Left Integration and Resource Allocation in Cloud Environments', co-authored with Venkata Sai Nageen Kanikanti, Ankur Tiwari, Prayas Lohalekar and Jennifer D. Published in the 2025 International Conference on Computational Engineering, Sensing Technology and Management (ICCETM), IEEE. DOI 10.1109/ICCETM66557.2025.11558058. Cited by 10 (Google Scholar, Nov 2026).",
+      "summary": "Co-authored with Venkata Sai Nageen Kanikanti, Ankur Tiwari, Prayas Lohalekar and Jennifer D. Published in the 2025 International Conference on Computational Engineering, Sensing Technology and Management (ICCETM), IEEE. DOI 10.1109/ICCETM66557.2025.11558058. Cited by 10 (Google Scholar, Nov 2026).",
       "impact": "Peer-reviewed IEEE paper and one of Nihar's most-cited works.",
       "links": [
         "https://doi.org/10.1109/ICCETM66557.2025.11558058",
@@ -1455,7 +1455,7 @@
       "criterion": "authorship",
       "status": "ready",
       "date": "2026-03-15",
-      "summary": "'Quantum-Enhanced Transactional Cloud Operations Using Agentic AI', co-authored with Shalini Sudarsan, Milankumar Rana and Manan Agrawal, presented at IEEE SoutheastCon 2026 (March 2026). Certificate of Appreciation from IEEE SoutheastCon recognizing his contribution as an author.",
+      "summary": "Co-authored with Shalini Sudarsan, Milankumar Rana and Manan Agrawal, presented at IEEE SoutheastCon 2026 (March 2026). Certificate of Appreciation from IEEE SoutheastCon recognizing his contribution as an author.",
       "impact": "IEEE SoutheastCon is the flagship annual conference of IEEE Region 3.",
       "links": [
         "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xuB6H7AAAAAJ&citation_for_view=xuB6H7AAAAAJ:Zph67rFs4hoC"
@@ -1489,7 +1489,7 @@
       "criterion": "authorship",
       "status": "ready",
       "date": "2026-01-01",
-      "summary": "Chapter 15, 'The Future of Trustworthy AI: Trends and Predictions' (pp. 247-261), co-authored with Shalini Sudarsan, in the Springer Nature book 'Trustworthy AI Systems: Engineering Secure, Scalable, and Responsible Intelligence for Real Applications' (2026). The book is cited by 4 (Google Scholar, Nov 2026).",
+      "summary": "Chapter 15 (pp. 247-261), co-authored with Shalini Sudarsan, in the Springer Nature book 'Trustworthy AI Systems: Engineering Secure, Scalable, and Responsible Intelligence for Real Applications' (2026). The book is cited by 4 (Google Scholar, Nov 2026).",
       "impact": "A chapter in a scholarly book from Springer Nature, a major academic publisher.",
       "links": [
         "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xuB6H7AAAAAJ&citation_for_view=xuB6H7AAAAAJ:MXK_kJrjxJIC"
@@ -1604,7 +1604,7 @@
       "criterion": "authorship",
       "status": "collecting",
       "date": "2025-01-01",
-      "summary": "'AI-Driven Cloud Computing: Predictive vs. Conventional Resource Management', first author, with RK Agrawal and WMA Tambe. Euro Vantage Journals of Artificial Intelligence (EVJAI) 2(1), 76-94, 2025. Cited by 10 (Google Scholar, Nov 2026).",
+      "summary": "First author, with RK Agrawal and WMA Tambe. Euro Vantage Journals of Artificial Intelligence (EVJAI) 2(1), 76-94, 2025. Cited by 10 (Google Scholar, Nov 2026).",
       "impact": "Journal article on AI-based cloud resource management, cited by other researchers.",
       "links": [
         "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xuB6H7AAAAAJ&citation_for_view=xuB6H7AAAAAJ:mB3voiENLucC"
@@ -1624,7 +1624,7 @@
       "criterion": "authorship",
       "status": "collecting",
       "date": "2026-01-01",
-      "summary": "'Agentic AI for DevOps: A Structured Evidence Map of Verification and Operational Authority in CI/CD, Incident Response, and Infrastructure Management', first author, with RK Agrawal, WMA Tambe and A Husain. Journal of Intelligent Decision Making and Information Science 3(15s), 2026.",
+      "summary": "First author, with RK Agrawal, WMA Tambe and A Husain. Journal of Intelligent Decision Making and Information Science 3(15s), 2026.",
       "impact": "Journal article mapping how agentic AI is being applied to DevOps operations.",
       "links": [
         "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xuB6H7AAAAAJ&citation_for_view=xuB6H7AAAAAJ:abG-DnoFyZgC"
@@ -1643,7 +1643,7 @@
       "criterion": "authorship",
       "status": "idea",
       "date": "2025-01-01",
-      "summary": "'The Impact of DevOps Practices on Software Development Efficiency: A Systematic Review' (2025), sole author. Cited by 2 (Google Scholar, Nov 2026).",
+      "summary": "Sole author, 2025. Cited by 2 (Google Scholar, Nov 2026).",
       "impact": "A systematic review of research on DevOps practices, cited by other authors.",
       "links": [
         "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xuB6H7AAAAAJ&citation_for_view=xuB6H7AAAAAJ:WF5omc3nYNoC"
@@ -1860,7 +1860,7 @@
       "group": "Published technical content",
       "status": "collecting",
       "date": "2026-11-22",
-      "summary": "Author of the re:Post article 'How to Configure Kiro with an Account-Level IAM Identity Center When an Organization-Level Instance Exists' (published November 2026; 83 views in its first week). It explains how to attach a Kiro profile to a member account's Identity Center when Kiro selects the organization-level instance by default.",
+      "summary": "Author of this re:Post article (published November 2026; 83 views in its first week). It explains how to attach a Kiro profile to a member account's Identity Center when Kiro selects the organization-level instance by default.",
       "impact": "Original solution for a Kiro identity-configuration problem that the product console does not address.",
       "links": [
         "https://repost.aws/articles/ARnoDSUFAgQkCRquMNCrRGvw/how-to-configure-kiro-with-an-account-level-iam-identity-center-when-an-organization-level-instance-exists"
@@ -1888,7 +1888,7 @@
       "group": "Published technical content",
       "status": "collecting",
       "date": "",
-      "summary": "Author of the re:Post article 'How to resolve Kiro web app redirecting to Q Developer page'. It identifies the cause of a sign-in redirect loop (an Identity Center application that requires assignments but has none, or a restrictive customer-managed KMS key) and gives two verified fixes.",
+      "summary": "Author of this re:Post article. It identifies the cause of a sign-in redirect loop (an Identity Center application that requires assignments but has none, or a restrictive customer-managed KMS key) and gives two verified fixes.",
       "impact": "Root-cause analysis and fix for a sign-in failure affecting Kiro enterprise customers.",
       "links": [
         "https://repost.aws/articles/AR8rAx-pcOS2O5OkB0s_4uaw/how-to-resolve-kiro-web-app-redirecting-to-q-developer-page"
@@ -1910,7 +1910,7 @@
       "group": "Published technical content",
       "status": "collecting",
       "date": "",
-      "summary": "Author of the re:Post article 'How to Cancel (Unsubscribe) Your Amazon Q Developer Pro Subscription'. It explains why the unsubscribe option is hidden (no Kiro profile in the subscription's region) and walks customers through cancelling to stop billing.",
+      "summary": "Author of this re:Post article. It explains why the unsubscribe option is hidden (no Kiro profile in the subscription's region) and walks customers through cancelling to stop billing.",
       "impact": "Practical guidance that resolves a common billing problem for Amazon Q Developer customers.",
       "links": [
         "https://repost.aws/articles/ARW81Qt3yARRu5QRUAp-G8oQ/how-to-cancel-unsubscribe-your-amazon-q-developer-pro-subscription"
@@ -1932,7 +1932,7 @@
       "group": "Published technical content",
       "status": "collecting",
       "date": "",
-      "summary": "Author of the re:Post article 'How do I set up AWS Kiro Enterprise subscription when using a cross-account IAM AssumeRole architecture?'. It covers onboarding Kiro Enterprise from the management or a member account and explains why existing AssumeRole workflows are unaffected.",
+      "summary": "Author of this re:Post article. It covers onboarding Kiro Enterprise from the management or a member account and explains why existing AssumeRole workflows are unaffected.",
       "impact": "Architecture guidance for enterprises adopting Kiro across multiple AWS accounts.",
       "links": [
         "https://repost.aws/articles/AR275kg6NETeqZ0Ju445zpfw/how-do-i-set-up-aws-kiro-enterprise-subscription-when-using-a-cross-account-iam-assumerole-architecture"
@@ -1954,7 +1954,7 @@
       "group": "Published technical content",
       "status": "collecting",
       "date": "",
-      "summary": "Author of the re:Post article 'Enabling Docker BuildKit in AWS CodeBuild: Performance, Security, and Secret Management'. It covers enabling BuildKit, supported images, secure secret mounting with Secrets Manager and Parameter Store, and troubleshooting.",
+      "summary": "Author of this re:Post article. It covers enabling BuildKit, supported images, secure secret mounting with Secrets Manager and Parameter Store, and troubleshooting.",
       "impact": "Guidance on secure, faster container builds in AWS CI/CD pipelines.",
       "links": [
         "https://repost.aws/articles/ARbcOKQdE8QhGbwy_9cge2ig/enabling-docker-buildkit-in-aws-codebuild-performance-security-and-secret-management"
@@ -1977,7 +1977,7 @@
       "group": "Published technical content",
       "status": "collecting",
       "date": "",
-      "summary": "Author of the re:Post article 'Amazon S3 Vectors: Revolutionizing AI Data Storage with Use Cases'. It introduces S3 Vectors (launched July 2025), compares its cost with dedicated vector databases, and walks through semantic search, RAG and media-search use cases.",
+      "summary": "Author of this re:Post article. It introduces S3 Vectors (launched July 2025), compares its cost with dedicated vector databases, and walks through semantic search, RAG and media-search use cases.",
       "impact": "Early explanatory content on a newly launched AWS service for AI workloads.",
       "links": [
         "https://repost.aws/articles/ARY9EKiGFISfisAyvigDX3lQ/amazon-s3-vectors-revolutionizing-ai-data-storage-with-use-cases"
@@ -1999,7 +1999,7 @@
       "group": "Published technical content",
       "status": "collecting",
       "date": "",
-      "summary": "Author of the re:Post article 'Managing EKS Clusters with Amazon Q and the EKS MCP Server in Your IDE'. It gives step-by-step setup of the open-source Amazon EKS MCP Server with Amazon Q Developer for conversational cluster management, including least-privilege IAM policies.",
+      "summary": "Author of this re:Post article. It gives step-by-step setup of the open-source Amazon EKS MCP Server with Amazon Q Developer for conversational cluster management, including least-privilege IAM policies.",
       "impact": "Hands-on guidance for using AI assistants to operate Kubernetes on AWS.",
       "links": [
         "https://repost.aws/articles/AR8_eCUcF6QHK8BZrzK4zxHw/managing-eks-clusters-with-amazon-q-and-the-eks-mcp-server-in-your-ide"

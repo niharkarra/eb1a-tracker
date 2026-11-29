@@ -790,13 +790,17 @@ function renderStats() {
     return rows.length ? h('ul', { class: 'stat-break' }, rows.map(([k, v]) => h('li', {}, h('span', {}, k), h('b', {}, String(v))))) : null;
   };
   const critName = i => critById(i.criterion).name;
+  // Short labels so each breakdown line fits on one row.
+  const SHORT_GROUP = { 'Conference and workshop reviewer': 'Conference reviews', 'Hackathon and competition judge': 'Hackathon judging',
+    'Industry awards judge': 'Awards judging', 'Book manuscript reviewer': 'Book reviews', 'Journal reviewer': 'Journal reviews', 'Review panelist': 'Review panels',
+    'Preprints and self-published': 'Preprints', 'Online technical writing': 'Online technical writing' };
   const judging = items.filter(i => i.criterion === 'judging'), pubs = items.filter(i => i.criterion === 'authorship');
   $('#stats').replaceChildren(
     stat(`${n}`, n >= 3 ? `Criteria documented (3 required)` : `Criteria documented, of 3 required`, meter, 'goal'),
     stat(String(items.length), 'Evidence items', breakdown(items, critName)),
     stat(String(ready.length), 'Fully documented'),
-    stat(String(judging.length + visibleInvites().length), 'Judging & reviews'),
-    stat(String(pubs.length), 'Publications'));
+    stat(String(judging.length + visibleInvites().length), 'Judging & reviews', breakdown(judging, i => SHORT_GROUP[i.group] || i.group || 'Other')),
+    stat(String(pubs.length), 'Publications', breakdown(pubs, i => SHORT_GROUP[i.group] || i.group || 'Other')));
 }
 // Browser-only invitations, minus any whose title already appears in a repo entry (avoids showing the same review twice).
 const norm = s => (s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
