@@ -809,7 +809,8 @@ const SORTERS = {
   docs: (a, b) => (b.files || []).length - (a.files || []).length || byDateDesc(a, b, 'date'),
 };
 // First sentence of the summary, shown under the title of a collapsed row.
-const snippet = t => { const m = String(t || '').match(/^.*?[.!?](\s|$)/); return (m ? m[0] : String(t || '')).trim(); };
+// Ends at the first full stop followed by a capital letter, so 'vs.' or 'e.g.' inside a title does not cut it short.
+const snippet = t => { const x = String(t || ''); const m = x.match(/^.*?[^\s.]{3,}[.!?](?=\s+[A-Z0-9'"(]|\s*$)/); return (m ? m[0] : x).trim(); };
 const openItems = new Set();
 const isImg = f => /\.(png|jpe?g|gif|webp)$/i.test(f.path || f.name || '');
 
