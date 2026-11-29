@@ -215,7 +215,7 @@
     #list, #inv-list, .mini-list { grid-template-columns: 1fr; }
     .filters { position: static; }
     .filters input[type=search] { min-width: 0; width: 100%; }
-    .crit-head { grid-template-columns: auto 1fr; }
+    .crit-head { break-inside: avoid; grid-template-columns: auto 1fr; }
     .crit-stats { grid-column: 1 / -1; flex-direction: row; align-items: center; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -230,6 +230,46 @@
     .crit-panel, .ev-panel { display: block !important; }
     .clamp { -webkit-line-clamp: unset; }
     #list, #inv-list { grid-template-columns: 1fr; }
+
+    /* Print layout: one column, nothing clipped, compact images */
+    @page { size: letter; margin: 0.6in 0.55in; }
+    html, body { font-size: 10.5pt; line-height: 1.45; }
+    main { max-width: none; padding: 0; }
+    * { animation: none !important; transition: none !important; }
+    .hero-inner { display: block; max-width: none; }
+    .hero .sub, .hero .sub.small, .eyebrow { color: #333; }
+    .profiles { gap: 4px 6px; }
+    .profiles a { font-size: 8.5pt; padding: 1px 8px; }
+    h2 { margin: 18px 0 8px; }
+    .progress, .legend, .chev, .crit-bar { display: none !important; }
+    .criteria { display: block; }
+    .crit { display: block; margin: 0 0 14px; overflow: visible; break-inside: auto; border: 1px solid #bbb; border-radius: 8px; }
+    .crit::before { display: none; }
+    .crit + .crit { break-before: page; }
+    .crit-head { break-inside: avoid; grid-template-columns: auto 1fr auto; padding: 8px 12px; break-after: avoid; background: #f4f5f8 !important; border-bottom: 1px solid #ddd; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .crit-desc { -webkit-line-clamp: unset; display: block; overflow: visible; color: #444; }
+    .crit-icon { width: 32px; height: 32px; font-size: 1.1rem; }
+    .crit-count { font-size: 1.1rem; }
+    .crit-body { border-top: none; padding: 2px 12px 10px; }
+    .crit-inner, .ev-inner { overflow: visible; }
+    .grp { margin-top: 10px; }
+    /* WebKit ignores break-after on headings; reserve space below them so they move with their first item */
+    .grp-title { break-after: avoid; break-inside: avoid; padding-bottom: 290px; margin-bottom: -282px; }
+    .grp-title::after { align-self: flex-start; margin-top: .6em; }
+    .mini-list { display: block; margin: 0; }
+    .mini-list > li { margin: 0 0 8px; }
+    .ev { overflow: visible; break-inside: avoid; background: #fff !important; border-color: #ccc; border-radius: 6px; }
+    .ev-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 6px 10px 2px; }
+    .ev-title { flex: 1 1 60%; font-size: 10.5pt; }
+    .ev-meta { font-size: 8.5pt; }
+    .ev-body { padding: 2px 10px 8px; gap: 6px; }
+    .ev-body p { font-size: 9.5pt; }
+    .why { padding: 4px 10px; font-size: 9pt; }
+    .gallery { gap: 6px; }
+    .gallery a { break-inside: avoid; border-radius: 4px; }
+    .gallery img { height: 110px; max-width: 170px; }
+    .chip, .tag, .badge { font-size: 7.5pt; padding: 1px 7px; }
+    .chip { white-space: normal; overflow: visible; }
   }
 </style>
 </head>
