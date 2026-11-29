@@ -1,0 +1,9 @@
+# Turn off CodeRabbit automatic reviews and replies for this repo (owner request).
+reviews:
+  auto_review:
+    enabled: false
+  high_level_summary: false
+  poem: false
+  review_status: false
+chat:
+  auto_reply: false
