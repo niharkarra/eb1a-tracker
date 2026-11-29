@@ -1398,7 +1398,7 @@
       "title": "Priority-Aware Heuristic Load Balancing Framework for IoT Applications in Fog-Cloud Environments",
       "criterion": "authorship",
       "status": "ready",
-      "date": "2025-01-01",
+      "date": "2025",
       "summary": "Published in the 2025 2nd International Conference on Intelligent & Innovative Practices in Engineering & Management (IIPEM), IEEE. DOI 10.1109/IIPEM65914.2025.11548242. Cited by 2 (Google Scholar, Nov 2026).",
       "impact": "Peer-reviewed IEEE conference paper, indexed in IEEE Xplore.",
       "links": [
@@ -1426,7 +1426,7 @@
       "title": "Multi-Agent Reinforcement Learning with Policy-Driven Shift-Left Integration and Resource Allocation in Cloud Environments",
       "criterion": "authorship",
       "status": "ready",
-      "date": "2025-01-01",
+      "date": "2025",
       "summary": "Co-authored with Venkata Sai Nageen Kanikanti, Ankur Tiwari, Prayas Lohalekar and Jennifer D. Published in the 2025 International Conference on Computational Engineering, Sensing Technology and Management (ICCETM), IEEE. DOI 10.1109/ICCETM66557.2025.11558058. Cited by 10 (Google Scholar, Nov 2026).",
       "impact": "Peer-reviewed IEEE paper and one of Nihar's most-cited works.",
       "links": [
@@ -1488,7 +1488,7 @@
       "title": "The Future of Trustworthy AI: Trends and Predictions",
       "criterion": "authorship",
       "status": "ready",
-      "date": "2026-01-01",
+      "date": "2026",
       "summary": "Chapter 15 (pp. 247-261), co-authored with Shalini Sudarsan, in the Springer Nature book 'Trustworthy AI Systems: Engineering Secure, Scalable, and Responsible Intelligence for Real Applications' (2026). The book is cited by 4 (Google Scholar, Nov 2026).",
       "impact": "A chapter in a scholarly book from Springer Nature, a major academic publisher.",
       "links": [
@@ -1603,7 +1603,7 @@
       "title": "AI-Driven Cloud Computing: Predictive vs. Conventional Resource Management",
       "criterion": "authorship",
       "status": "collecting",
-      "date": "2025-01-01",
+      "date": "2025",
       "summary": "First author, with RK Agrawal and WMA Tambe. Euro Vantage Journals of Artificial Intelligence (EVJAI) 2(1), 76-94, 2025. Cited by 10 (Google Scholar, Nov 2026).",
       "impact": "Journal article on AI-based cloud resource management, cited by other researchers.",
       "links": [
@@ -1623,7 +1623,7 @@
       "title": "Agentic AI for DevOps: A Structured Evidence Map of Verification and Operational Authority in CI/CD, Incident Response, and Infrastructure Management",
       "criterion": "authorship",
       "status": "collecting",
-      "date": "2026-01-01",
+      "date": "2026",
       "summary": "First author, with RK Agrawal, WMA Tambe and A Husain. Journal of Intelligent Decision Making and Information Science 3(15s), 2026.",
       "impact": "Journal article mapping how agentic AI is being applied to DevOps operations.",
       "links": [
@@ -1642,7 +1642,7 @@
       "title": "The Impact of DevOps Practices on Software Development Efficiency: A Systematic Review",
       "criterion": "authorship",
       "status": "idea",
-      "date": "2025-01-01",
+      "date": "2025",
       "summary": "Sole author, 2025. Cited by 2 (Google Scholar, Nov 2026).",
       "impact": "A systematic review of research on DevOps practices, cited by other authors.",
       "links": [
@@ -1838,7 +1838,7 @@
       "id": "digital-journal-devopsdays-2025",
       "title": "At DevOpsDays Dallas 2025, Nihar Karra's talk cut through the noise: Why infrastructure is only half the battle",
       "criterion": "press",
-      "group": "Articles about you",
+      "group": "Articles about Nihar",
       "status": "collecting",
       "date": "2025-12-01",
       "summary": "Feature article in Digital Journal on Nihar's DevOpsDays Dallas 2025 main-stage talk. It summarizes his three real-world Infrastructure as Code case studies (ownership confusion, knowledge silos, governance gaps) and his adoption framework, and notes his work supporting 500+ companies with CloudFormation and earlier modernization work at American Airlines and Walmart.",
@@ -1953,7 +1953,7 @@
       "criterion": "contributions",
       "group": "Published technical content",
       "status": "collecting",
-      "date": "",
+      "date": "2025-08-19",
       "summary": "Author of this re:Post article. It covers enabling BuildKit, supported images, secure secret mounting with Secrets Manager and Parameter Store, and troubleshooting.",
       "impact": "Guidance on secure, faster container builds in AWS CI/CD pipelines.",
       "links": [
@@ -1976,7 +1976,7 @@
       "criterion": "contributions",
       "group": "Published technical content",
       "status": "collecting",
-      "date": "",
+      "date": "2025-07-20",
       "summary": "Author of this re:Post article. It introduces S3 Vectors (launched July 2025), compares its cost with dedicated vector databases, and walks through semantic search, RAG and media-search use cases.",
       "impact": "Early explanatory content on a newly launched AWS service for AI workloads.",
       "links": [
@@ -1998,7 +1998,7 @@
       "criterion": "contributions",
       "group": "Published technical content",
       "status": "collecting",
-      "date": "",
+      "date": "2025-06-28",
       "summary": "Author of this re:Post article. It gives step-by-step setup of the open-source Amazon EKS MCP Server with Amazon Q Developer for conversational cluster management, including least-privilege IAM policies.",
       "impact": "Hands-on guidance for using AI assistants to operate Kubernetes on AWS.",
       "links": [
@@ -2021,7 +2021,7 @@
       "criterion": "contributions",
       "group": "Published technical content",
       "status": "collecting",
-      "date": "",
+      "date": "2024-11-19",
       "summary": "Author of the official AWS Knowledge Center article on resolving the PHP fatal error 'Call to undefined function sqlsrv_connect()' on Elastic Beanstalk PHP platforms that connect to Microsoft SQL Server. The article provides an .ebextensions script that installs the Microsoft ODBC driver and the SQLSRV/PDO_SQLSRV extensions on Amazon Linux.",
       "impact": "Official AWS guidance that lets customers connect PHP applications on Elastic Beanstalk to SQL Server.",
       "links": [
