@@ -136,11 +136,20 @@
   .ev-sec .card-foot { padding-top: 0; }
   .crit.hidden-by-filter { display: none; }
   .about { margin-top: 8px; }
+  .about-sec + .about-sec { border-top: 1px solid var(--border); }
+  .about-sec > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 12px 2px; border-radius: 8px; }
+  .about-sec > summary::-webkit-details-marker { display: none; }
+  .about-sec > summary .about-sub { margin: 0; flex: 1; }
+  .about-sec > summary:hover .about-sub { color: var(--text); }
+  .about-hint { font-size: .82rem; color: var(--muted); }
+  .about-sec[open] > summary .chev { transform: rotate(-135deg); }
+  .about-sec[open] > summary { margin-bottom: 4px; }
+  .about-sec > :last-child { margin-bottom: 12px; }
+  .about-card { padding-top: 6px; padding-bottom: 6px; }
   .about-intro { margin: 0 0 14px; max-width: 900px; font-size: 1.02rem; line-height: 1.65; }
   .about-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 14px; }
   .about-card { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow-sm); }
   .about-sub { font-size: .78rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
-  .about-sub:not(:first-child) { margin-top: 18px; }
   .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
   .tl-item { --c: var(--accent); display: grid; grid-template-columns: 44px 1fr; gap: 14px; position: relative; }
   .tl-item:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 48px; bottom: -14px; width: 2px; background: var(--border); }
@@ -316,6 +325,7 @@
     .about-card { box-shadow: none; border-color: #bbb; padding: 10px 12px; break-inside: avoid; }
     .tl-logo { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .about { break-after: page; }
+    .about-sec > summary .chev, .about-hint { display: none !important; }
   }
 </style>
 </head>
@@ -346,7 +356,8 @@
     <p class="about-intro">Nihar Reddy Karra is a Cloud Support Engineer II at Amazon Web Services in Dallas–Fort Worth, Texas, with more than ten years of experience in DevOps, cloud infrastructure and security at Amazon Web Services, American Airlines and Walmart. His work centers on CI/CD pipelines, Kubernetes and infrastructure as code, and he is an AWS Elastic Beanstalk Subject Matter Expert. Beyond his role, he publishes research on cloud computing and agentic AI with IEEE and Springer, reviews papers for international journals and conferences, judges industry awards and hackathons, and is an IEEE Senior Member.</p>
     <div class="about-grid">
       <div class="about-card">
-        <h3 class="about-sub">Professional experience</h3>
+        <details class="about-sec">
+          <summary><span class="about-sub">Professional experience</span><span class="about-hint">6 roles</span><span class="chev" aria-hidden="true"></span></summary>
         <ol class="timeline">
           <li class="tl-item" style="--c:#ff9900">
             <span class="tl-logo has-img" aria-hidden="true"><img src="assets/logos/aws.png" alt=""></span>
@@ -365,7 +376,7 @@
             </div>
           </li>
           <li class="tl-item" style="--c:#475569">
-            <span class="tl-logo" aria-hidden="true">X</span>
+            <span class="tl-logo has-img" aria-hidden="true"><img src="assets/logos/xylo.png" alt=""></span>
             <div>
               <div class="tl-role">Information Security Systems Analyst</div>
               <div class="tl-org">Xylo Consulting LLC</div>
@@ -397,15 +408,19 @@
             </div>
           </li>
         </ol>
-        <h3 class="about-sub">Education</h3>
+        </details>
+        <details class="about-sec">
+          <summary><span class="about-sub">Education</span><span class="about-hint">3 degrees</span><span class="chev" aria-hidden="true"></span></summary>
         <ul class="cert-list">
           <li><strong>Master of Science, Information Systems Security</strong><span>2019 · Kentucky, USA</span></li>
           <li><strong>Master of Science, Electrical and Electronics Engineering</strong><span>2015 · California, USA</span></li>
           <li><strong>Bachelor of Technology, Electrical and Electronics Engineering</strong><span>2013 · Hyderabad, India</span></li>
         </ul>
+        </details>
       </div>
       <div class="about-card">
-        <h3 class="about-sub">Certifications</h3>
+        <details class="about-sec">
+          <summary><span class="about-sub">Certifications</span><span class="about-hint">5 certifications</span><span class="chev" aria-hidden="true"></span></summary>
         <ul class="cert-list">
           <li class="has-logo"><img src="assets/logos/aws.png" alt=""><div><strong>AWS Certified DevOps Engineer – Professional</strong><span>Amazon Web Services · 2023</span></div></li>
           <li class="has-logo"><img src="assets/logos/linuxfoundation.png" alt=""><div><strong>Certified Kubernetes Administrator (CKA)</strong><span>The Linux Foundation · 2023</span></div></li>
@@ -413,10 +428,15 @@
           <li class="has-logo"><img src="assets/logos/aws.png" alt=""><div><strong>Elastic Beanstalk Subject Matter Expert</strong><span>AWS Support Engineering · 2025</span></div></li>
           <li class="has-logo"><img src="assets/logos/redhat.png" alt=""><div><strong>Red Hat Certified Specialist in Ansible Automation</strong><span>Linux Academy</span></div></li>
         </ul>
-        <h3 class="about-sub">Memberships</h3>
+        </details>
+        <details class="about-sec">
+          <summary><span class="about-sub">Memberships</span><span class="chev" aria-hidden="true"></span></summary>
         <p class="about-p">IEEE Senior Member (Dallas Section, Region 5) · IAENG member · IEEE Computer Society TCSE</p>
-        <h3 class="about-sub">Languages</h3>
+        </details>
+        <details class="about-sec">
+          <summary><span class="about-sub">Languages</span><span class="chev" aria-hidden="true"></span></summary>
         <p class="about-p">English, Hindi, Telugu</p>
+        </details>
       </div>
     </div>
   </section>
@@ -1307,6 +1327,10 @@ async function importBackup(e) {
 
 // ---------- Init ----------
 // Owner tools (add, import, export, edit) appear only when the page is opened with ?edit.
+// Print every About subsection expanded, then restore what the reader had open.
+let aboutOpenBeforePrint = null;
+addEventListener('beforeprint', () => { const d = [...document.querySelectorAll('.about-sec')]; aboutOpenBeforePrint = d.map(x => x.open); d.forEach(x => { x.open = true; }); });
+addEventListener('afterprint', () => { if (!aboutOpenBeforePrint) return; document.querySelectorAll('.about-sec').forEach((x, k) => { x.open = aboutOpenBeforePrint[k]; }); aboutOpenBeforePrint = null; });
 const OWNER = new URLSearchParams(location.search).has('edit');
 async function init() {
   document.body.classList.toggle('owner', OWNER);
