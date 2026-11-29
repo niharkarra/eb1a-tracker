@@ -22,7 +22,8 @@
           "size": 240426,
           "path": "evidence/judging/ICAITech-2026-Reviewer-Certificate.jpg"
         }
-      ]
+      ],
+      "group": "Conference and workshop peer review"
     },
     {
       "id": "iaeng-membership-520918",
@@ -45,7 +46,8 @@
           "size": 208899,
           "path": "evidence/membership/IAENG-Membership-Letter-2025-06-18.pdf"
         }
-      ]
+      ],
+      "group": "Professional memberships"
     },
     {
       "id": "ieee-authorship-oa-symposium-2025",
@@ -68,7 +70,8 @@
           "size": 346448,
           "path": "evidence/other/IEEE-Authorship-and-Open-Access-Symposium-2025-08-03.pdf"
         }
-      ]
+      ],
+      "group": "Training badges and courses"
     },
     {
       "id": "ieee-senior-member-review-panel-2025",
@@ -98,7 +101,8 @@
           "size": 358647,
           "path": "evidence/judging/IEEE-Senior-Member-Review-Panel-Registration-2025-07-17.png"
         }
-      ]
+      ],
+      "group": "Professional panels"
     },
     {
       "id": "ieee-membership-101379488",
@@ -120,7 +124,8 @@
           "size": 78506,
           "path": "evidence/membership/IEEE-Membership-Profile-101379488.png"
         }
-      ]
+      ],
+      "group": "Professional memberships"
     },
     {
       "id": "ieee-tcse-membership-2025",
@@ -144,7 +149,8 @@
           "size": 245186,
           "path": "evidence/other/IEEE-TCSE-Welcome-Email-2025.png"
         }
-      ]
+      ],
+      "group": "Community and volunteering"
     },
     {
       "id": "ieee-day-2025-ambassador",
@@ -191,7 +197,8 @@
           "size": 1017181,
           "path": "evidence/other/IEEE-Day-2025-Ambassador-Program-Selection-Stats.png"
         }
-      ]
+      ],
+      "group": "Community and volunteering"
     },
     {
       "id": "ieeextreme-19-proctor-2025",
@@ -215,7 +222,8 @@
           "size": 393462,
           "path": "evidence/other/IEEEXtreme-19-Proctor-Certificate-2025-10-25.pdf"
         }
-      ]
+      ],
+      "group": "Community and volunteering"
     },
     {
       "id": "aa-special-recognition-2017",
@@ -238,7 +246,8 @@
           "size": 53690,
           "path": "evidence/awards/American-Airlines-Special-Recognition-2017-10-26.jpeg"
         }
-      ]
+      ],
+      "group": "American Airlines Special Recognition"
     },
     {
       "id": "aa-special-recognition-2019",
@@ -262,7 +271,8 @@
           "size": 416447,
           "path": "evidence/awards/American-Airlines-Special-Recognition-2019-04-30.png"
         }
-      ]
+      ],
+      "group": "American Airlines Special Recognition"
     },
     {
       "id": "aws-wise-guru-award-2023",
@@ -294,7 +304,8 @@
           "size": 35752,
           "path": "evidence/other/credly/2024-04-30-Wise-Guru-Award.png"
         }
-      ]
+      ],
+      "group": "Amazon / AWS awards"
     },
     {
       "id": "aws-devops-pro-2023",
@@ -324,7 +335,8 @@
           "size": 44226,
           "path": "evidence/other/credly/2023-07-11-AWS-Certified-DevOps-Engineer-Professional.png"
         }
-      ]
+      ],
+      "group": "Certifications"
     },
     {
       "id": "cka-2023",
@@ -355,7 +367,8 @@
           "size": 76540,
           "path": "evidence/other/credly/2023-04-18-CKA-Certified-Kubernetes-Administrator.png"
         }
-      ]
+      ],
+      "group": "Certifications"
     },
     {
       "id": "ckad-2023",
@@ -386,7 +399,8 @@
           "size": 115243,
           "path": "evidence/other/credly/2023-06-11-CKAD-Certified-Kubernetes-Application-Developer.png"
         }
-      ]
+      ],
+      "group": "Certifications"
     },
     {
       "id": "ieee-pes-syp-mentor-2025",
@@ -409,7 +423,8 @@
           "size": 678634,
           "path": "evidence/other/IEEE-PES-SYP-Mentor-Selection-2025-07-04-redacted.jpg"
         }
-      ]
+      ],
+      "group": "Community and volunteering"
     },
     {
       "id": "ic3i-2025-reviewer",
@@ -481,7 +496,8 @@
           "size": 55058,
           "path": "evidence/judging/IC3I-2025-Review-Paper-283.pdf"
         }
-      ]
+      ],
+      "group": "Conference and workshop peer review"
     },
     {
       "id": "claro-awards-2025-silver-ai",
@@ -505,7 +521,8 @@
           "size": 580491,
           "path": "evidence/awards/Claro-Awards-2025-Silver-Winner-AI.png"
         }
-      ]
+      ],
+      "group": "External awards"
     },
     {
       "id": "aws-eb-sme-2025",
@@ -543,7 +560,8 @@
           "size": 82214,
           "path": "evidence/other/credly/2025-05-08-Elastic-Beanstalk-Subject-Matter-Expert.png"
         }
-      ]
+      ],
+      "group": "Amazon / AWS awards"
     },
     {
       "id": "etncc-2025-reviewer",
@@ -592,7 +610,8 @@
           "size": 57275,
           "path": "evidence/judging/ETNCC-2025-Review-Paper-628.pdf"
         }
-      ]
+      ],
+      "group": "Conference and workshop peer review"
     },
     {
       "id": "ai-and-ethics-review-2026",
@@ -641,7 +660,8 @@
           "size": 317944,
           "path": "evidence/judging/AI-and-Ethics-Thank-You-Email-2026-11-13.png"
         }
-      ]
+      ],
+      "group": "Journal peer review"
     },
     {
       "id": "etncc-2026-reviewer",
@@ -696,7 +716,8 @@
           "size": 97669,
           "path": "evidence/judging/ETNCC-2026-Thank-You-2026-06-24.pdf"
         }
-      ]
+      ],
+      "group": "Conference and workshop peer review"
     },
     {
       "id": "kdd-2025-agentic-genai-eval-reviewer",
@@ -720,7 +741,8 @@
           "size": 42651,
           "path": "evidence/judging/KDD-2025-Agentic-GenAI-Eval-Reviewer-Thank-You.pdf"
         }
-      ]
+      ],
+      "group": "Conference and workshop peer review"
     },
     {
       "id": "manning-kubernetes-workout-review",
@@ -743,7 +765,8 @@
           "size": 121177,
           "path": "evidence/judging/Manning-Kubernetes-Workout-Reviewer-Certificate-2025-07-22.pdf"
         }
-      ]
+      ],
+      "group": "Book manuscript review"
     },
     {
       "id": "bpb-technical-reviewer-2025",
@@ -772,7 +795,8 @@
           "size": 117811,
           "path": "evidence/judging/BPB-CKS-Exam-Guide-Reviewer-LoU-2025-07-15.pdf"
         }
-      ]
+      ],
+      "group": "Book manuscript review"
     },
     {
       "id": "rsis-reviewer-2025",
@@ -795,7 +819,8 @@
           "size": 766929,
           "path": "evidence/judging/RSIS-Reviewer-Certificate-2025-08.pdf"
         }
-      ]
+      ],
+      "group": "Journal peer review"
     },
     {
       "id": "digital-health-awards-2025-judge",
@@ -818,7 +843,8 @@
           "size": 553267,
           "path": "evidence/judging/Digital-Health-Awards-2025-Judging-Assignments.jpg"
         }
-      ]
+      ],
+      "group": "Industry awards judging"
     },
     {
       "id": "ieee-ccae-saes-2026-reviewer",
@@ -841,7 +867,8 @@
           "size": 528081,
           "path": "evidence/judging/IEEE-CCAE-SAES-2026-Reviewer-Console.jpg"
         }
-      ]
+      ],
+      "group": "Conference and workshop peer review"
     },
     {
       "id": "cmt-2026-reviewer-invitations",
@@ -877,7 +904,8 @@
           "size": 105510,
           "path": "evidence/judging/ICCMN-2026-Reviewer-Invitation-2026-09-02.pdf"
         }
-      ]
+      ],
+      "group": "Conference and workshop peer review"
     },
     {
       "id": "solaris-2025-hackathon-judge",
@@ -906,7 +934,8 @@
           "size": 3101242,
           "path": "evidence/judging/Solaris-2025-Hackathon-DoraHacks-Page.pdf"
         }
-      ]
+      ],
+      "group": "Hackathon and competition judging"
     },
     {
       "id": "codekong-2025-hackathon-judge",
@@ -941,7 +970,8 @@
           "size": 596832,
           "path": "evidence/judging/CodeKong-2025-Devpost-Page.jpg"
         }
-      ]
+      ],
+      "group": "Hackathon and competition judging"
     },
     {
       "id": "eurekathon-2025-judge",
@@ -970,7 +1000,8 @@
           "size": 163488,
           "path": "evidence/judging/Eurekathon-2025-Judge-Support-Letter-2025-11-16.pdf"
         }
-      ]
+      ],
+      "group": "Hackathon and competition judging"
     },
     {
       "id": "big-stratus-2025-judge",
@@ -1005,7 +1036,8 @@
           "size": 212156,
           "path": "evidence/judging/BIG-Stratus-2025-Judge-Badge.png"
         }
-      ]
+      ],
+      "group": "Industry awards judging"
     },
     {
       "id": "globee-2025-technology-judge",
@@ -1052,7 +1084,8 @@
           "size": 155648,
           "path": "evidence/judging/Globee-2025-Leadership-Judge-Application.pdf"
         }
-      ]
+      ],
+      "group": "Industry awards judging"
     },
     {
       "id": "technovation-girls-2025-gold-judge",
@@ -1075,7 +1108,8 @@
           "size": 952905,
           "path": "evidence/judging/Technovation-Girls-2025-Gold-Judge-Certificate.pdf"
         }
-      ]
+      ],
+      "group": "Hackathon and competition judging"
     },
     {
       "id": "claro-awards-2025-judge",
@@ -1090,7 +1124,8 @@
         "awards judge",
         "Claro Awards"
       ],
-      "files": []
+      "files": [],
+      "group": "Industry awards judging"
     },
     {
       "id": "bdaa-2025-ipc-member",
@@ -1119,7 +1154,8 @@
           "size": 2024408,
           "path": "evidence/judging/BDAA-2025-Call-for-Papers.pdf"
         }
-      ]
+      ],
+      "group": "Conference and workshop peer review"
     },
     {
       "id": "nature-focus-on-peer-review-2025",
@@ -1142,7 +1178,8 @@
           "size": 437823,
           "path": "evidence/judging/Nature-Masterclasses-Focus-on-Peer-Review-2025-09-15.pdf"
         }
-      ]
+      ],
+      "group": "Training badges and courses"
     },
     {
       "id": "public-customer-praise",
@@ -1171,7 +1208,8 @@
           "size": 91061,
           "path": "evidence/other/Customer-Praise-Tweet-2022-01-18.png"
         }
-      ]
+      ],
+      "group": "Talks and media"
     },
     {
       "id": "amazon-awsome-builder-award",
@@ -1193,7 +1231,8 @@
           "size": 556565,
           "path": "evidence/awards/Amazon-AWSome-Builder-Award.pdf"
         }
-      ]
+      ],
+      "group": "Amazon / AWS awards"
     },
     {
       "id": "devopsdays-dfw-2025-talk",
@@ -1231,7 +1270,8 @@
           "size": 471131,
           "path": "evidence/other/DevOpsDays-DFW-2025-Talk-Slides.pdf"
         }
-      ]
+      ],
+      "group": "Talks and media"
     },
     {
       "id": "times-square-billboard",
@@ -1266,7 +1306,8 @@
           "size": 264717,
           "path": "evidence/other/Times-Square-Billboard-3.jpg"
         }
-      ]
+      ],
+      "group": "Talks and media"
     },
     {
       "id": "aws-knowledge-center-beanstalk-article",
@@ -1321,7 +1362,8 @@
           "size": 376299,
           "path": "evidence/authorship/ISMAC-2025-Session-Schedule.png"
         }
-      ]
+      ],
+      "group": "Conference papers"
     },
     {
       "id": "iipem-2025-ieee-paper",
@@ -1348,7 +1390,8 @@
           "size": 415310,
           "path": "evidence/authorship/IIPEM-2025-IEEE-Paper-First-Page.jpg"
         }
-      ]
+      ],
+      "group": "Conference papers"
     },
     {
       "id": "iccetm-2025-ieee-paper",
@@ -1375,7 +1418,8 @@
           "size": 349592,
           "path": "evidence/authorship/ICCETM-2025-IEEE-Paper-First-Page.jpg"
         }
-      ]
+      ],
+      "group": "Conference papers"
     },
     {
       "id": "southeastcon-2026-ieee-paper",
@@ -1407,7 +1451,8 @@
           "size": 195846,
           "path": "evidence/authorship/SoutheastCon-2026-Author-Certificate.pdf"
         }
-      ]
+      ],
+      "group": "Conference papers"
     },
     {
       "id": "springer-trustworthy-ai-chapter-2026",
@@ -1432,7 +1477,8 @@
           "size": 150261,
           "path": "evidence/authorship/Springer-Trustworthy-AI-Systems-Ch15-First-Page.jpg"
         }
-      ]
+      ],
+      "group": "Book chapters"
     },
     {
       "id": "hackernoon-writer-kubestronaut",
@@ -1448,7 +1494,8 @@
         "blog",
         "writing"
       ],
-      "files": []
+      "files": [],
+      "group": "Online technical writing"
     },
     {
       "id": "aws-associate-speaker-cert-2025",
@@ -1471,7 +1518,8 @@
           "size": 17732,
           "path": "evidence/other/AWS-Associate-Speaker-Certification-2025-06-15.pdf"
         }
-      ]
+      ],
+      "group": "Training badges and courses"
     },
     {
       "id": "freecodecamp-author-2025",
@@ -1493,7 +1541,8 @@
           "size": 45206,
           "path": "evidence/authorship/freeCodeCamp-Author-Approval-2025-07-01.pdf"
         }
-      ]
+      ],
+      "group": "Online technical writing"
     },
     {
       "id": "one-to-world-volunteer-2025",
@@ -1516,7 +1565,8 @@
           "size": 69513,
           "path": "evidence/other/One-to-World-Volunteer-Shift-2025-05-30.pdf"
         }
-      ]
+      ],
+      "group": "Community and volunteering"
     },
     {
       "id": "evjai-2025-ai-driven-cloud",
@@ -1535,7 +1585,8 @@
         "AI",
         "citations"
       ],
-      "files": []
+      "files": [],
+      "group": "Journal articles"
     },
     {
       "id": "jidmis-2026-agentic-ai-devops",
@@ -1553,7 +1604,8 @@
         "agentic AI",
         "DevOps"
       ],
-      "files": []
+      "files": [],
+      "group": "Journal articles"
     },
     {
       "id": "impact-of-devops-practices-2025",
@@ -1571,7 +1623,8 @@
         "DevOps",
         "systematic review"
       ],
-      "files": []
+      "files": [],
+      "group": "Preprints and self-published"
     },
     {
       "id": "aws-employment-evl",
@@ -1613,7 +1666,8 @@
           "size": 44876,
           "path": "evidence/other/credly/2020-08-08-AWS-Certified-Cloud-Practitioner.png"
         }
-      ]
+      ],
+      "group": "Certifications"
     },
     {
       "id": "aws-training-govcloud-2024",
@@ -1639,7 +1693,8 @@
           "size": 56190,
           "path": "evidence/other/credly/2024-12-04-AWS-Partner-AWS-GovCloud-US-Essentials-Training-Badge.png"
         }
-      ]
+      ],
+      "group": "Training badges and courses"
     },
     {
       "id": "aws-training-technical-accredited-2024",
@@ -1665,7 +1720,8 @@
           "size": 51479,
           "path": "evidence/other/credly/2024-12-07-AWS-Partner-Technical-Accredited-Training-Badge.png"
         }
-      ]
+      ],
+      "group": "Training badges and courses"
     },
     {
       "id": "aws-training-genai-essentials-2025",
@@ -1691,7 +1747,8 @@
           "size": 54072,
           "path": "evidence/other/credly/2025-03-27-AWS-Partner-Generative-AI-Essentials-Training-Badge.png"
         }
-      ]
+      ],
+      "group": "Training badges and courses"
     },
     {
       "id": "aws-training-eks-2025",
@@ -1717,7 +1774,8 @@
           "size": 25453,
           "path": "evidence/other/credly/2025-06-14-AWS-Knowledge-Amazon-EKS-Training-Badge.png"
         }
-      ]
+      ],
+      "group": "Training badges and courses"
     },
     {
       "id": "aws-training-genai-technical-2025",
@@ -1743,7 +1801,8 @@
           "size": 52336,
           "path": "evidence/other/credly/2025-06-17-AWS-Partner-Generative-AI-Technical-Training-Badge.png"
         }
-      ]
+      ],
+      "group": "Training badges and courses"
     }
   ],
   "invites": []
