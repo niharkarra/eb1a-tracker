@@ -131,6 +131,8 @@
   .gallery a { display: block; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface-2); }
   .gallery img { display: block; height: 170px; max-width: 280px; object-fit: cover; object-position: top; transition: transform .2s; }
   .gallery a:hover img { transform: scale(1.03); }
+  .gallery a.pdf-thumb { position: relative; background: #fff; }
+  .pdf-tag { position: absolute; top: 6px; right: 6px; background: #b42318; color: #fff; font-size: .68rem; font-weight: 750; letter-spacing: .04em; padding: 1px 6px; border-radius: 4px; }
   .ev-sec { border-top: 1px dashed var(--border); padding-top: 10px; display: grid; gap: 8px; }
   .ev-sec-title { display: flex; align-items: center; gap: 8px; font-size: .74rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--c); }
   .ev-sec .card-foot { padding-top: 0; }
@@ -728,7 +730,7 @@ const safePath = p => typeof p === 'string' && /^evidence\/[\w .()+,&@=-]+(\/[\w
 function repoFiles(files, ownerId) {
   return (Array.isArray(files) ? files : []).filter(f => f && safePath(f.path)).map((f, n) => ({
     id: ownerId + '-f' + n, itemId: ownerId, name: str(f.name, 500) || f.path.split('/').pop(),
-    type: str(f.type, 200), size: Number(f.size) || 0, path: f.path
+    type: str(f.type, 200), size: Number(f.size) || 0, path: f.path, preview: safePath(f.preview) ? f.preview : ''
   }));
 }
 async function loadRepoData() {
@@ -818,6 +820,12 @@ const JUDGE_SECTIONS = [
   ['work', null, /review-paper|assigned-papers|paper-assignment|review-report|console|dashboard|judging-assignments/i],
   ['cert', 'Certificate and acknowledgment', /certificate|thank-you|letter|lou|credential|badge/i],
 ];
+// Thumbnail for an image, or for a PDF that has a first-page preview; links to the original file.
+const hasThumb = f => f.path && (isImg(f) || f.preview);
+function thumbLink(f) {
+  return h('a', { href: f.path, target: '_blank', rel: 'noopener', title: f.preview ? `${f.name} (PDF, opens in a new tab)` : f.name, class: f.preview ? 'pdf-thumb' : null },
+    h('img', { src: f.preview || f.path, alt: `Preview of ${f.name}`, loading: 'lazy' }), f.preview ? h('span', { class: 'pdf-tag' }, 'PDF') : null);
+}
 function fileChip(f) {
   return h('button', { type: 'button', class: 'chip', title: `${f.name} (${fmtSize(f.size)})`, onclick: () => openFile(f, false) },
     (/pdf$/i.test(f.name) ? '📄 ' : isImg(f) ? '🖼 ' : '📎 ') + f.name);
@@ -831,11 +839,10 @@ function judgingSections(i) {
   const workLabel = /review/i.test(i.group || '') ? 'Review papers' : 'Judging assignments';
   const labels = { invite: 'Invitation', work: workLabel, cert: 'Certificate and acknowledgment', other: 'Other documents' };
   return ['invite', 'work', 'cert', 'other'].filter(k => buckets[k].length).map(k => {
-    const imgs = buckets[k].filter(f => f.path && isImg(f));
+    const imgs = buckets[k].filter(hasThumb);
     return h('div', { class: 'ev-sec' },
       h('div', { class: 'ev-sec-title' }, labels[k], h('span', { class: 'grp-count' }, String(buckets[k].length))),
-      imgs.length ? h('div', { class: 'gallery' }, imgs.map(f => h('a', { href: f.path, target: '_blank', rel: 'noopener', title: f.name },
-        h('img', { src: f.path, alt: `Preview of ${f.name}`, loading: 'lazy' })))) : null,
+      imgs.length ? h('div', { class: 'gallery' }, imgs.map(thumbLink)) : null,
       h('div', { class: 'card-foot' }, ...buckets[k].map(fileChip)));
   });
 }
@@ -854,11 +861,10 @@ function evidenceDetail(i) {
         h('button', { type: 'button', onclick: () => openForm(i) }, 'Edit'),
         h('button', { type: 'button', class: 'danger', onclick: () => removeItem(i) }, 'Delete')));
   }
-  const imgs = (i.files || []).filter(f => f.path && isImg(f));
-  const docs = (i.files || []).filter(f => !imgs.includes(f));
+  const imgs = (i.files || []).filter(hasThumb);
+  const docs = (i.files || []).filter(f => !(f.path && isImg(f)));
   return h('div', { class: 'ev-body' },
-    imgs.length ? h('div', { class: 'gallery' }, imgs.map(f => h('a', { href: f.path, target: '_blank', rel: 'noopener', title: f.name },
-      h('img', { src: f.path, alt: `Preview of ${f.name}`, loading: 'lazy' })))) : null,
+    imgs.length ? h('div', { class: 'gallery' }, imgs.map(thumbLink)) : null,
     i.summary ? h('p', {}, i.summary) : null,
     i.impact ? h('div', { class: 'why' }, h('strong', {}, 'Significance'), i.impact) : null,
     docs.length || (i.links || []).length ? h('div', { class: 'card-foot' },
