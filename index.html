@@ -135,6 +135,35 @@
   .ev-sec-title { display: flex; align-items: center; gap: 8px; font-size: .74rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--c); }
   .ev-sec .card-foot { padding-top: 0; }
   .crit.hidden-by-filter { display: none; }
+  .about { margin-top: 8px; }
+  .about-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 14px; }
+  .about-card { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow-sm); }
+  .about-sub { font-size: .78rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+  .about-sub:not(:first-child) { margin-top: 18px; }
+  .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .tl-item { --c: var(--accent); display: grid; grid-template-columns: 44px 1fr; gap: 14px; position: relative; }
+  .tl-item:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 48px; bottom: -14px; width: 2px; background: var(--border); }
+  .tl-logo { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; font-size: .85rem; color: #fff; background: var(--c); }
+  .tl-role { font-weight: 700; font-size: 1rem; }
+  .tl-org { font-size: .9rem; }
+  .tl-when { font-size: .82rem; color: var(--muted); margin-top: 1px; }
+  .tl-points { margin: 6px 0 0; padding-left: 18px; font-size: .9rem; color: var(--text); }
+  .tl-points li { margin: 2px 0; }
+  .cert-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .cert-list li { display: flex; flex-direction: column; padding: 8px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: .9rem; }
+  .cert-list span { font-size: .8rem; color: var(--muted); }
+  .about-p { margin: 0; font-size: .9rem; }
+  @media (max-width: 820px) { .about-grid { grid-template-columns: 1fr; } }
+  .crit-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+  .nav-pill { --c: var(--accent); display: inline-flex; align-items: center; gap: 7px; font-size: .86rem; font-weight: 600; padding: 6px 8px 6px 12px; border-color: color-mix(in srgb, var(--c) 30%, var(--border)); }
+  .nav-pill:hover { background: color-mix(in srgb, var(--c) 10%, var(--surface)); }
+  .nav-pill.met { border-color: color-mix(in srgb, var(--c) 60%, var(--border)); }
+  .nav-n { min-width: 22px; text-align: center; border-radius: 999px; padding: 0 7px; font-size: .76rem; background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); }
+  .ev-snip { display: block; margin-top: 2px; font-weight: 400; font-size: .84rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ev.open .ev-snip { display: none; }
+  .crit { scroll-margin-top: 90px; }
+  main .filters.no-print { position: sticky; top: 8px; z-index: 5; background: var(--surface); box-shadow: var(--shadow-md); backdrop-filter: none; }
+  .crit { scroll-margin-top: 150px; }
   body:not(.owner) .owner-only { display: none !important; }
   .grp { margin-top: 16px; }
   .grp-title { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: .78rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--c); }
@@ -276,6 +305,11 @@
     .chip, .tag, .badge { font-size: 7.5pt; padding: 1px 7px; }
     .chip { white-space: normal; overflow: visible; }
     .ev-sec { padding-top: 6px; gap: 4px; break-inside: avoid; }
+    .ev-snip { display: none !important; }
+    .about-grid { grid-template-columns: 1.5fr 1fr; gap: 10px; }
+    .about-card { box-shadow: none; border-color: #bbb; padding: 10px 12px; break-inside: avoid; }
+    .tl-logo { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .about { break-after: page; }
   }
 </style>
 </head>
@@ -301,6 +335,63 @@
 <div class="stats" id="stats" aria-label="Summary"></div>
 
 <main>
+  <section class="about" aria-labelledby="about-heading">
+    <h2 id="about-heading">About Nihar</h2>
+    <div class="about-grid">
+      <div class="about-card">
+        <h3 class="about-sub">Professional experience</h3>
+        <ol class="timeline">
+          <li class="tl-item" style="--c:#ff9900">
+            <span class="tl-logo" aria-hidden="true">aws</span>
+            <div>
+              <div class="tl-role">Cloud Support Engineer II</div>
+              <div class="tl-org">Amazon Web Services · Dallas–Fort Worth, Texas</div>
+              <div class="tl-when">July 2020 – present (6+ years)</div>
+              <ul class="tl-points">
+                <li>Supports AWS customers on deployment and infrastructure-as-code services; has supported more than 500 companies with AWS CloudFormation.</li>
+                <li>AWS Elastic Beanstalk Subject Matter Expert (May 2025); Wise Guru award for mentoring and training engineers (2023, 2024).</li>
+                <li>Author of AWS re:Post and Knowledge Center articles on EKS, CodeBuild, S3 Vectors and Elastic Beanstalk.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="tl-item" style="--c:#0078d2">
+            <span class="tl-logo" aria-hidden="true">AA</span>
+            <div>
+              <div class="tl-role">American Airlines</div>
+              <div class="tl-org">Enterprise DevOps Services</div>
+              <div class="tl-when">Recognized October 2017 and April 2019</div>
+              <ul class="tl-points">
+                <li>Special Recognition from a Managing Director for contributions to Enterprise DevOps Services (2017).</li>
+                <li>Special Recognition from a Vice President for the Enterprise DevOps Toolchain Artifactory migration (2019).</li>
+              </ul>
+            </div>
+          </li>
+          <li class="tl-item" style="--c:#0071ce">
+            <span class="tl-logo" aria-hidden="true">W</span>
+            <div>
+              <div class="tl-role">Walmart</div>
+              <div class="tl-org">Application modernization</div>
+              <ul class="tl-points"><li>Earlier modernization work, noted in Digital Journal's coverage of his DevOpsDays Dallas 2025 talk.</li></ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="about-card">
+        <h3 class="about-sub">Certifications</h3>
+        <ul class="cert-list">
+          <li><strong>AWS Certified DevOps Engineer – Professional</strong><span>Amazon Web Services · 2023</span></li>
+          <li><strong>Certified Kubernetes Administrator (CKA)</strong><span>The Linux Foundation · 2023</span></li>
+          <li><strong>Certified Kubernetes Application Developer (CKAD)</strong><span>The Linux Foundation · 2023</span></li>
+          <li><strong>Elastic Beanstalk Subject Matter Expert</strong><span>AWS Support Engineering · 2025</span></li>
+          <li><strong>Red Hat Certified Specialist in Ansible Automation</strong><span>Linux Academy</span></li>
+        </ul>
+        <h3 class="about-sub">Memberships</h3>
+        <p class="about-p">IEEE Senior Member (Dallas Section, Region 5) · IAENG member · IEEE Computer Society TCSE</p>
+        <h3 class="about-sub">Languages</h3>
+        <p class="about-p">English, Hindi, Telugu</p>
+      </div>
+    </div>
+  </section>
   <section aria-labelledby="crit-heading">
     <h2 id="crit-heading">Criteria overview</h2>
     <div class="section-bar">
@@ -311,9 +402,11 @@
       </div>
     </div>
     <div id="progress" class="progress" aria-hidden="true"></div>
+    <nav id="crit-nav" class="crit-nav no-print" aria-label="Jump to a criterion"></nav>
     <div class="filters no-print">
       <label>Search evidence <input type="search" id="f-q" placeholder="Search by title, venue, topic or document…"></label>
       <label>Status <select id="f-status"><option value="">All statuses</option></select></label>
+      <label>Sort entries <select id="f-sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">Title A to Z</option><option value="docs">Most documents</option></select></label>
       <button type="button" id="f-clear">Clear</button>
       <span id="count" class="muted" aria-live="polite"></span>
       <span class="legend" aria-hidden="true"><span><i class="dot ready"></i>Documented</span><span><i class="dot collecting"></i>Documentation in progress</span><span><i class="dot idea"></i>Supporting</span></span>
@@ -508,7 +601,7 @@ let invites = [];
 let editing = null;
 let invEditing = null;
 let removeSet = new Set();
-const filter = { q: '', criterion: '', status: '' };
+const filter = { q: '', criterion: '', status: '', sort: 'new' };
 const invFilter = { q: '', type: '', resp: '' };
 
 // ---------- DOM helper (uses textContent, so user data is never parsed as HTML) ----------
@@ -648,6 +741,14 @@ function toggleCrit(id, el) {
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const byDateDesc = (a, b, k) => (b[k] || '').localeCompare(a[k] || '') || b.updatedAt - a.updatedAt;
 
+const SORTERS = {
+  new: (a, b) => byDateDesc(a, b, 'date'),
+  old: (a, b) => (a.date || '9999').localeCompare(b.date || '9999') || a.title.localeCompare(b.title),
+  az: (a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' }),
+  docs: (a, b) => (b.files || []).length - (a.files || []).length || byDateDesc(a, b, 'date'),
+};
+// First sentence of the summary, shown under the title of a collapsed row.
+const snippet = t => { const m = String(t || '').match(/^.*?[.!?](\s|$)/); return (m ? m[0] : String(t || '')).trim(); };
 const openItems = new Set();
 const isImg = f => /\.(png|jpe?g|gif|webp)$/i.test(f.path || f.name || '');
 
@@ -725,7 +826,7 @@ function miniEntry(i) {
         li.classList.toggle('open', now); e.currentTarget.setAttribute('aria-expanded', String(now)); panel.inert = !now;
       } },
       h('span', { class: 'dot ' + i.status, title: statusLabel(i.status), 'aria-label': statusLabel(i.status), role: 'img' }),
-      h('span', { class: 'ev-title' }, i.title),
+      h('span', { class: 'ev-title' }, i.title, i.summary ? h('span', { class: 'ev-snip' }, snippet(i.summary)) : null),
       h('span', { class: 'ev-meta' },
         i.date ? h('span', {}, fmtDate(i.date)) : null,
         nFiles ? h('span', { title: `${nFiles} file(s)` }, '📎 ' + nFiles) : null,
@@ -754,9 +855,15 @@ function renderCriteria() {
   const match = i => (!filter.status || i.status === filter.status)
     && (!q || [i.title, i.summary, i.impact, (i.tags || []).join(' '), (i.links || []).join(' '), (i.files || []).map(f => f.name).join(' ')].join(' ').toLowerCase().includes(q));
   let shown = 0, tilesShown = 0;
-  for (const c of CRITERIA) {
+  // Strongest criteria first: documented ones, then by documented and total counts; "Other" stays last.
+  const strength = c => { const all = items.filter(i => i.criterion === c.id), r = all.filter(i => i.status === 'ready').length;
+    return [c.id === 'other' ? 1 : 0, r ? 0 : 1, -r, -all.length]; };
+  const cmp = (x, y) => { for (let k = 0; k < x.length; k++) if (x[k] !== y[k]) return x[k] - y[k]; return 0; };
+  const ordered = CRITERIA.map(c => [c, strength(c)]).sort((x, y) => cmp(x[1], y[1])).map(x => x[0]);
+  const nav = [];
+  for (const c of ordered) {
     const all = items.filter(i => i.criterion === c.id);
-    const list = all.filter(match).sort((a, b) => byDateDesc(a, b, 'date'));
+    const list = all.filter(match).sort(SORTERS[filter.sort] || SORTERS.new);
     const judgingInv = c.id === 'judging'
       ? visibleInvites().filter(v => JUDGING_TYPES.has(v.type)).sort((a, b) => byDateDesc(a, b, 'received')) : [];
     const reviews = judgingInv.filter(v => v.response === 'completed').length;
@@ -781,7 +888,10 @@ function renderCriteria() {
 
     const [icon, color] = look(c.id);
     const total = all.length + judgingInv.length;
-    const el = h('div', { class: 'crit' + (isMet ? ' met' : '') + (open ? ' open' : '') + (active && !list.length ? ' hidden-by-filter' : ''), style: `--c:${color}` },
+    if (total) nav.push(h('button', { type: 'button', class: 'nav-pill' + (isMet ? ' met' : ''), style: `--c:${color}`, title: `${c.name}: ${total} entries, ${ready} documented`,
+      onclick: () => { openCrit.add(c.id); renderCriteria(); document.getElementById('crit-' + c.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); } },
+      h('span', { 'aria-hidden': 'true' }, icon), c.name, h('span', { class: 'nav-n' }, String(total))));
+    const el = h('div', { id: 'crit-' + c.id, class: 'crit' + (isMet ? ' met' : '') + (open ? ' open' : '') + (active && !list.length ? ' hidden-by-filter' : ''), style: `--c:${color}` },
       h('button', {
         type: 'button', class: 'crit-head', 'aria-expanded': String(open), 'aria-controls': panelId,
         onclick: () => toggleCrit(c.id, el)
@@ -800,6 +910,7 @@ function renderCriteria() {
     el.querySelector('.crit-panel').inert = !open;
     grid.append(el);
   }
+  $('#crit-nav').replaceChildren(...nav);
   $('#count').textContent = active ? `${shown} matching ${shown === 1 ? 'entry' : 'entries'} in ${tilesShown} ${tilesShown === 1 ? 'criterion' : 'criteria'}` : `${items.length} items · select a criterion, then an item, to view its evidence`;
   // 10 segments; the first 3 mark the regulatory minimum.
   $('#progress').style.gridTemplateColumns = `repeat(${NCRIT()}, 1fr)`;
@@ -1188,9 +1299,10 @@ async function init() {
   $('#btn-collapse-all').addEventListener('click', () => { openCrit.clear(); renderCriteria(); });
   $('#f-q').addEventListener('input', e => { filter.q = e.target.value; renderCriteria(); });
   $('#f-status').addEventListener('change', e => { filter.status = e.target.value; renderCriteria(); });
+  $('#f-sort').addEventListener('change', e => { filter.sort = e.target.value; renderCriteria(); });
   $('#f-clear').addEventListener('click', () => {
-    Object.assign(filter, { q: '', criterion: '', status: '' });
-    $('#f-q').value = ''; $('#f-status').value = '';
+    Object.assign(filter, { q: '', criterion: '', status: '', sort: 'new' });
+    $('#f-q').value = ''; $('#f-status').value = ''; $('#f-sort').value = 'new';
     renderCriteria();
   });
 

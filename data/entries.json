@@ -1240,9 +1240,10 @@
       "criterion": "other",
       "status": "collecting",
       "date": "2025-09-17",
-      "summary": "Main-stage speaker at DevOpsDays Dallas 2025 (Plano Event Center, 17-18 September 2025) with the talk 'I Wrote Perfect CloudFormation... Then Learned Infrastructure is Only Half the Battle'. Photos of the session and the slide deck are attached; the talk was also covered by Digital Journal.",
+      "summary": "Main-stage speaker at DevOpsDays Dallas 2025 (Plano Event Center, 17-18 September 2025) with the talk 'I Wrote Perfect CloudFormation... Then Learned Infrastructure is Only Half the Battle'. The official DevOpsDays DFW recording on YouTube ('Lightning Talks', published 27 September 2025) includes his talk, starting at 24:48. Photos of the session and the slide deck are attached; the talk was also covered by Digital Journal.",
       "impact": "Selected to present to the DevOps community at a curated, community-run conference.",
       "links": [
+        "https://www.youtube.com/watch?v=rzQkjrbrA2Y&t=1488s",
         "https://devopsdays.org/events/2025-dallas/welcome/",
         "https://www.digitaljournal.com/article/at-devopsdays-dallas-2025-nihar-karras-talk-cut-through-the-noise-why-infrastructure-is-only-half-the-battle/"
       ],
@@ -1250,7 +1251,8 @@
         "speaker",
         "conference",
         "DevOpsDays",
-        "CloudFormation"
+        "CloudFormation",
+        "video"
       ],
       "files": [
         {
