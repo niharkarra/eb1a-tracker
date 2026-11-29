@@ -797,9 +797,7 @@ function renderStats() {
     'Preprints and self-published': 'Preprints', 'Online technical writing': 'Online technical writing' };
   const judging = items.filter(i => i.criterion === 'judging'), pubs = items.filter(i => i.criterion === 'authorship');
   $('#stats').replaceChildren(
-    stat(`${n}`, n >= 3 ? `Criteria documented (3 required)` : `Criteria documented, of 3 required`, meter, 'goal'),
     stat(String(items.length), 'Evidence items', breakdown(items, critName)),
-    stat(String(ready.length), 'Fully documented'),
     stat(String(judging.length + visibleInvites().length), 'Judging & reviews', breakdown(judging, i => SHORT_GROUP[i.group] || i.group || 'Other')),
     stat(String(pubs.length), 'Publications', breakdown(pubs, i => SHORT_GROUP[i.group] || i.group || 'Other')));
 }
