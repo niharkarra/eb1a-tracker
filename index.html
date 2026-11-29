@@ -56,6 +56,14 @@
   @media print { .profiles a { color: #000; border-color: #999; background: none; } }
   .hero .toolbar .hero-link { display: inline-flex; align-items: center; background: rgb(255 255 255 / .14); color: #fff; border: 1px solid rgb(255 255 255 / .28); text-decoration: none; }
   .hero .toolbar .hero-link:hover { background: rgb(255 255 255 / .24); }
+  /* Page actions: solid buttons on their own row, visually distinct from the profile-link pills. */
+  .hero-inner > .toolbar { flex-basis: 100%; margin-top: 10px; padding-top: 16px; border-top: 1px solid rgb(255 255 255 / .22); gap: 10px; }
+  .hero .toolbar .hero-action { display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; padding: 9px 16px; font-weight: 650; font-size: .92rem; backdrop-filter: none;
+    background: rgb(255 255 255 / .1); color: #fff; border: 1.5px solid rgb(255 255 255 / .75); }
+  .hero .toolbar .hero-action:hover { background: rgb(255 255 255 / .2); }
+  .hero .toolbar .hero-action.solid { background: #fff; color: #312e81; border-color: #fff; box-shadow: 0 2px 8px rgb(0 0 0 / .15); }
+  .hero .toolbar .hero-action.solid:hover { background: #eef2ff; }
+  .hero .toolbar .hero-action:disabled { opacity: .75; cursor: progress; }
   .hero .toolbar button.primary { background: #fff; color: #312e81; border-color: #fff; }
   .stats { max-width: 1180px; margin: -60px auto 0; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; position: relative; }
   .stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow-md); }
@@ -393,8 +401,8 @@
       <button type="button" class="primary owner-only" id="btn-add">+ Add entry</button>
       <button type="button" class="owner-only" id="btn-export">Export backup</button>
       <button type="button" class="owner-only" id="btn-import">Import backup</button>
-      <button type="button" id="btn-print">Print or save as PDF</button>
-      <button type="button" id="btn-zip" title="Download every evidence file, organized in a folder per criterion">Download all evidence (ZIP)</button>
+      <button type="button" id="btn-print" class="hero-action"><span aria-hidden="true">🖨️</span> Print or save as PDF</button>
+      <button type="button" id="btn-zip" class="hero-action solid" title="Download every evidence file, organized in a folder per criterion"><span aria-hidden="true">⬇️</span> Download all evidence (ZIP)</button>
       <input type="file" id="import-input" accept="application/json,.json" hidden>
     </div>
   </div>
