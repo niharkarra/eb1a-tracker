@@ -2,7 +2,7 @@
   "entries": [
     {
       "id": "icaitech-2026-reviewer",
-      "title": "Reviewer, ICAITech 2026 (2nd Intl. Conference on AI and Technological Solutions, with 14th AWIST)",
+      "title": "ICAITech 2026 (2nd Intl. Conference on AI and Technological Solutions, with 14th AWIST)",
       "criterion": "judging",
       "status": "ready",
       "date": "",
@@ -23,7 +23,7 @@
           "path": "evidence/judging/ICAITech-2026-Reviewer-Certificate.jpg"
         }
       ],
-      "group": "Conference and workshop peer review"
+      "group": "Conference and workshop reviewer"
     },
     {
       "id": "iaeng-membership-520918",
@@ -76,7 +76,7 @@
     },
     {
       "id": "ieee-senior-member-review-panel-2025",
-      "title": "Panelist, IEEE Senior Member Application Review Panel (3 Aug 2025)",
+      "title": "IEEE Senior Member Application Review Panel (3 Aug 2025)",
       "criterion": "judging",
       "status": "ready",
       "date": "2025-08-03",
@@ -104,7 +104,7 @@
           "path": "evidence/judging/IEEE-Senior-Member-Review-Panel-Registration-2025-07-17.png"
         }
       ],
-      "group": "Professional panels"
+      "group": "Review panelist"
     },
     {
       "id": "ieee-membership-101379488",
@@ -432,7 +432,7 @@
     },
     {
       "id": "ic3i-2025-reviewer",
-      "title": "Reviewer, 8th International Conference on Contemporary Computing and Informatics (IC3I 2025): 6 papers",
+      "title": "8th International Conference on Contemporary Computing and Informatics (IC3I 2025): 6 papers",
       "criterion": "judging",
       "status": "ready",
       "date": "2025-06-05",
@@ -501,7 +501,7 @@
           "path": "evidence/judging/IC3I-2025-Review-Paper-283.pdf"
         }
       ],
-      "group": "Conference and workshop peer review"
+      "group": "Conference and workshop reviewer"
     },
     {
       "id": "claro-awards-2025-silver-ai",
@@ -569,7 +569,7 @@
     },
     {
       "id": "etncc-2025-reviewer",
-      "title": "Reviewer, 2025 International Conference on Emerging Trends in Networks and Computer Communications (ETNCC 2025): 2 papers",
+      "title": "2025 International Conference on Emerging Trends in Networks and Computer Communications (ETNCC 2025): 2 papers",
       "criterion": "judging",
       "status": "ready",
       "date": "2025-08-05",
@@ -615,11 +615,11 @@
           "path": "evidence/judging/ETNCC-2025-Review-Paper-628.pdf"
         }
       ],
-      "group": "Conference and workshop peer review"
+      "group": "Conference and workshop reviewer"
     },
     {
       "id": "ai-and-ethics-review-2026",
-      "title": "Peer reviewer, AI and Ethics (Springer Nature journal): MARIA manuscript",
+      "title": "AI and Ethics (Springer Nature journal): MARIA manuscript",
       "criterion": "judging",
       "status": "ready",
       "date": "2026-11-13",
@@ -666,11 +666,11 @@
           "path": "evidence/judging/AI-and-Ethics-Thank-You-Email-2026-11-13.png"
         }
       ],
-      "group": "Journal peer review"
+      "group": "Journal reviewer"
     },
     {
       "id": "etncc-2026-reviewer",
-      "title": "Reviewer, 6th IEEE-sponsored ETNCC 2026 (Emerging Trends in Networks and Computer Communications): 3 papers",
+      "title": "6th IEEE-sponsored ETNCC 2026 (Emerging Trends in Networks and Computer Communications): 3 papers",
       "criterion": "judging",
       "status": "ready",
       "date": "2026-08-04",
@@ -724,11 +724,11 @@
           "preview": "evidence/judging/previews/ETNCC-2026-Thank-You-2026-06-24.jpg"
         }
       ],
-      "group": "Conference and workshop peer review"
+      "group": "Conference and workshop reviewer"
     },
     {
       "id": "kdd-2025-agentic-genai-eval-reviewer",
-      "title": "Reviewer, KDD 2025 Workshop on Evaluating Agentic & Generative AI Systems (Agentic-GenAI-Eval): 10 papers",
+      "title": "KDD 2025 Workshop on Evaluating Agentic & Generative AI Systems (Agentic-GenAI-Eval): 10 papers",
       "criterion": "judging",
       "status": "ready",
       "date": "2025-07-16",
@@ -750,11 +750,11 @@
           "preview": "evidence/judging/previews/KDD-2025-Agentic-GenAI-Eval-Reviewer-Thank-You.jpg"
         }
       ],
-      "group": "Conference and workshop peer review"
+      "group": "Conference and workshop reviewer"
     },
     {
       "id": "manning-kubernetes-workout-review",
-      "title": "Manuscript reviewer, Manning Publications: 'Kubernetes Workout' by Tauseef Ameen",
+      "title": "Manning Publications: 'Kubernetes Workout' by Tauseef Ameen",
       "criterion": "judging",
       "status": "ready",
       "date": "2025-07-22",
@@ -775,11 +775,11 @@
           "preview": "evidence/judging/previews/Manning-Kubernetes-Workout-Reviewer-Certificate-2025-07-22.jpg"
         }
       ],
-      "group": "Book manuscript review"
+      "group": "Book manuscript reviewer"
     },
     {
       "id": "bpb-technical-reviewer-2025",
-      "title": "Technical reviewer, BPB Publications: 'Mastering Advanced Cloud Computing' and 'Certified Kubernetes Security Specialist Exam Guide'",
+      "title": "BPB Publications: 'Mastering Advanced Cloud Computing' and 'Certified Kubernetes Security Specialist Exam Guide'",
       "criterion": "judging",
       "status": "ready",
       "date": "2025-07-15",
@@ -807,11 +807,11 @@
           "preview": "evidence/judging/previews/BPB-CKS-Exam-Guide-Reviewer-LoU-2025-07-15.jpg"
         }
       ],
-      "group": "Book manuscript review"
+      "group": "Book manuscript reviewer"
     },
     {
       "id": "rsis-reviewer-2025",
-      "title": "Reviewer, RSIS International journal: 'The Impact of Cloud Computing in Ghana'",
+      "title": "RSIS International journal: 'The Impact of Cloud Computing in Ghana'",
       "criterion": "judging",
       "status": "collecting",
       "date": "2025-08-01",
@@ -832,11 +832,11 @@
           "preview": "evidence/judging/previews/RSIS-Reviewer-Certificate-2025-08.jpg"
         }
       ],
-      "group": "Journal peer review"
+      "group": "Journal reviewer"
     },
     {
       "id": "digital-health-awards-2025-judge",
-      "title": "Judge, Digital Health Awards 2025 (Digital Health Hub Foundation / hlth): 191 entries assigned",
+      "title": "Digital Health Awards 2025 (Digital Health Hub Foundation / hlth): 191 entries assigned",
       "criterion": "judging",
       "status": "collecting",
       "date": "2025-09-26",
@@ -856,11 +856,11 @@
           "path": "evidence/judging/Digital-Health-Awards-2025-Judging-Assignments.jpg"
         }
       ],
-      "group": "Industry awards judging"
+      "group": "Industry awards judge"
     },
     {
       "id": "ieee-ccae-saes-2026-reviewer",
-      "title": "Reviewer, IEEE/CCAE SAES 2026 (Symposium on Advanced Electrification Systems)",
+      "title": "IEEE/CCAE SAES 2026 (Symposium on Advanced Electrification Systems)",
       "criterion": "judging",
       "status": "collecting",
       "date": "2026-08-27",
@@ -880,11 +880,11 @@
           "path": "evidence/judging/IEEE-CCAE-SAES-2026-Reviewer-Console.jpg"
         }
       ],
-      "group": "Conference and workshop peer review"
+      "group": "Conference and workshop reviewer"
     },
     {
       "id": "cmt-2026-reviewer-invitations",
-      "title": "Reviewer, IEEE ICICAIEECE 2027 (5 papers assigned) and ICCMN 2026 (invited)",
+      "title": "IEEE ICICAIEECE 2027 (5 papers assigned) and ICCMN 2026 (invited)",
       "criterion": "judging",
       "status": "collecting",
       "date": "2026-09-14",
@@ -917,11 +917,11 @@
           "path": "evidence/judging/ICCMN-2026-Reviewer-Invitation-2026-09-02.pdf"
         }
       ],
-      "group": "Conference and workshop peer review"
+      "group": "Conference and workshop reviewer"
     },
     {
       "id": "solaris-2025-hackathon-judge",
-      "title": "Judge, Solaris 2025 Hackathon (DoraHacks)",
+      "title": "Solaris 2025 Hackathon (DoraHacks)",
       "criterion": "judging",
       "status": "ready",
       "date": "2025-10-11",
@@ -948,11 +948,11 @@
           "path": "evidence/judging/Solaris-2025-Hackathon-DoraHacks-Page.pdf"
         }
       ],
-      "group": "Hackathon and competition judging"
+      "group": "Hackathon and competition judge"
     },
     {
       "id": "codekong-2025-hackathon-judge",
-      "title": "Judge, CodeKong 2025 Hackathon (Devpost, 291 participants)",
+      "title": "CodeKong 2025 Hackathon (Devpost, 291 participants)",
       "criterion": "judging",
       "status": "ready",
       "date": "2025-10-04",
@@ -984,11 +984,11 @@
           "path": "evidence/judging/CodeKong-2025-Devpost-Page.jpg"
         }
       ],
-      "group": "Hackathon and competition judging"
+      "group": "Hackathon and competition judge"
     },
     {
       "id": "eurekathon-2025-judge",
-      "title": "Judge, Eurekathon 2025 Global Innovation Challenge (Eureka Institute): 10 projects, 250 participants",
+      "title": "Eurekathon 2025 Global Innovation Challenge (Eureka Institute): 10 projects, 250 participants",
       "criterion": "judging",
       "status": "ready",
       "date": "2025-11-08",
@@ -1015,11 +1015,11 @@
           "preview": "evidence/judging/previews/Eurekathon-2025-Judge-Support-Letter-2025-11-16.jpg"
         }
       ],
-      "group": "Hackathon and competition judging"
+      "group": "Hackathon and competition judge"
     },
     {
       "id": "big-stratus-2025-judge",
-      "title": "Judge, 2025 Stratus Awards for Cloud Computing (Business Intelligence Group)",
+      "title": "2025 Stratus Awards for Cloud Computing (Business Intelligence Group)",
       "criterion": "judging",
       "status": "ready",
       "date": "2025-09-23",
@@ -1052,11 +1052,11 @@
           "path": "evidence/judging/BIG-Stratus-2025-Judge-Badge.png"
         }
       ],
-      "group": "Industry awards judging"
+      "group": "Industry awards judge"
     },
     {
       "id": "globee-2025-technology-judge",
-      "title": "Industry judge, 2025 Globee Awards for Technology",
+      "title": "2025 Globee Awards for Technology",
       "criterion": "judging",
       "status": "ready",
       "date": "2025-06-23",
@@ -1103,11 +1103,11 @@
           "path": "evidence/judging/Globee-2025-Leadership-Judge-Application.pdf"
         }
       ],
-      "group": "Industry awards judging"
+      "group": "Industry awards judge"
     },
     {
       "id": "technovation-girls-2025-gold-judge",
-      "title": "Gold Judge, Technovation Girls 2025 (11+ projects)",
+      "title": "Technovation Girls 2025 (11+ projects) · Gold Judge",
       "criterion": "judging",
       "status": "ready",
       "date": "2025-06-01",
@@ -1128,11 +1128,11 @@
           "preview": "evidence/judging/previews/Technovation-Girls-2025-Gold-Judge-Certificate.jpg"
         }
       ],
-      "group": "Hackathon and competition judging"
+      "group": "Hackathon and competition judge"
     },
     {
       "id": "claro-awards-2025-judge",
-      "title": "Judge, Claro Awards 2025: 20 nominations evaluated",
+      "title": "Claro Awards 2025: 20 nominations evaluated",
       "criterion": "judging",
       "status": "collecting",
       "date": "2025-07-15",
@@ -1144,11 +1144,11 @@
         "Claro Awards"
       ],
       "files": [],
-      "group": "Industry awards judging"
+      "group": "Industry awards judge"
     },
     {
       "id": "bdaa-2025-ipc-member",
-      "title": "International Program Committee member, BDAA' 2025 (Big Data Analytics & Applications, Innsbruck, Austria)",
+      "title": "BDAA' 2025 (Big Data Analytics & Applications, Innsbruck, Austria) · International Program Committee",
       "criterion": "judging",
       "status": "collecting",
       "date": "2025-06-27",
@@ -1175,7 +1175,7 @@
           "path": "evidence/judging/BDAA-2025-Call-for-Papers.pdf"
         }
       ],
-      "group": "Conference and workshop peer review"
+      "group": "Conference and workshop reviewer"
     },
     {
       "id": "nature-focus-on-peer-review-2025",
