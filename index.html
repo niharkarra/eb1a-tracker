@@ -124,6 +124,11 @@
   .gallery img { display: block; height: 170px; max-width: 280px; object-fit: cover; object-position: top; transition: transform .2s; }
   .gallery a:hover img { transform: scale(1.03); }
   .crit.hidden-by-filter { display: none; }
+  .grp { margin-top: 16px; }
+  .grp-title { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: .78rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--c); }
+  .grp-title::after { content: ""; flex: 1; height: 1px; background: color-mix(in srgb, var(--c) 25%, var(--border)); }
+  .grp-count { background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); border-radius: 999px; padding: 0 8px; font-size: .74rem; letter-spacing: 0; }
+  .grp .mini-list { margin: 0; }
   .mini { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); color: var(--text); transition: border-color .15s, background .15s; }
   .mini:hover { border-color: color-mix(in srgb, var(--c) 45%, var(--border)); }
   .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--idea-solid); }
@@ -139,7 +144,7 @@
   .tabs { display: inline-flex; gap: 4px; margin-top: 36px; padding: 4px; background: var(--chip-bg); border-radius: 999px; }
   .tabs [role=tab] { border: none; background: transparent; color: var(--muted); font-weight: 600; }
   .tabs [role=tab][aria-selected=true] { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
-  .filters { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 8px 0 16px; padding: 12px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border: 1px solid var(--border); border-radius: var(--radius); }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 8px 0 16px; padding: 12px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border: 1px solid var(--border); border-radius: var(--radius); }
   .filters label { display: flex; flex-direction: column; font-size: .78rem; color: var(--muted); gap: 3px; font-weight: 600; }
   .filters input[type=search] { min-width: 240px; }
   #tab-invites { margin-top: 40px; }
@@ -395,6 +400,21 @@ const CRIT_LOOK = {
   salary: ['💰', '#65a30d'], commercial: ['🎬', '#e11d48'], other: ['📎', '#64748b']
 };
 const look = id => CRIT_LOOK[id] || CRIT_LOOK.other;
+// Display order of sub-groups inside a criterion; unknown groups follow, ungrouped entries go last.
+const GROUP_ORDER = ['Conference papers', 'Journal articles', 'Book chapters', 'Preprints and self-published', 'Online technical writing',
+  'Journal peer review', 'Conference and workshop peer review', 'Book manuscript review', 'Professional panels', 'Industry awards judging',
+  'Hackathon and competition judging', 'External awards', 'American Airlines Special Recognition', 'Amazon / AWS awards', 'Professional memberships', 'Certifications',
+  'Training badges and courses', 'Talks and media', 'Community and volunteering'];
+function groupedList(list, c) {
+  const groups = new Map();
+  for (const i of list) { const g = i.group || ''; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(i); }
+  const rank = g => g === '' ? 1e9 : (GROUP_ORDER.indexOf(g) + 1 || 1e6);
+  const keys = [...groups.keys()].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+  if (keys.length === 1 && keys[0] === '') return h('ul', { class: 'mini-list', 'aria-label': `${c.name} entries` }, list.map(miniEntry));
+  return keys.map(g => h('div', { class: 'grp' },
+    h('h4', { class: 'grp-title' }, g || 'Other', h('span', { class: 'grp-count' }, String(groups.get(g).length))),
+    h('ul', { class: 'mini-list', 'aria-label': `${c.name}: ${g || 'Other'}` }, groups.get(g).map(miniEntry))));
+}
 const STATUSES = [
   { id: 'idea', label: 'Idea' },
   { id: 'collecting', label: 'Collecting evidence' },
@@ -642,8 +662,7 @@ function renderCriteria() {
     const panelId = 'crit-panel-' + c.id;
 
     const body = h('div', { class: 'crit-body' },
-      h('p', { class: 'muted' }, c.desc),
-      list.length ? h('ul', { class: 'mini-list', 'aria-label': `${c.name} entries` }, list.map(miniEntry))
+      list.length ? groupedList(list, c)
         : h('p', { class: 'crit-empty' }, active ? 'No matching entries.' : 'No entries for this criterion yet.'),
       judgingInv.length ? [
         h('p', { class: 'mini-sub' }, `From Invitations (${reviews} completed count as ready)`),
@@ -976,6 +995,7 @@ function cleanItem(i) {
   return {
     id: i.id,
     title: str(i.title, 300),
+    group: str(i.group, 80),
     criterion: CRITERIA.some(c => c.id === i.criterion) ? i.criterion : 'other',
     status: STATUSES.some(s => s.id === i.status) ? i.status : 'idea',
     date: /^\d{4}-\d{2}-\d{2}$/.test(i.date) ? i.date : '',
