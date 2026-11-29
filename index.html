@@ -387,10 +387,8 @@ const CRITERIA = [
   { id: 'judging', name: 'Judging', desc: 'Judging the work of others, individually or on a panel (peer review, award panels, hackathon judging).' },
   { id: 'contributions', name: 'Original contributions', desc: 'Original scientific, scholarly, artistic, athletic, or business contributions of major significance.' },
   { id: 'authorship', name: 'Scholarly articles', desc: 'Authorship of scholarly articles in professional journals or other major media.' },
-  { id: 'exhibitions', name: 'Exhibitions', desc: 'Display of your work at artistic exhibitions or showcases.' },
   { id: 'leading', name: 'Leading / critical role', desc: 'Leading or critical role for organizations or establishments with a distinguished reputation.' },
   { id: 'salary', name: 'High remuneration', desc: 'High salary or other remuneration significantly above others in the field.' },
-  { id: 'commercial', name: 'Commercial success', desc: 'Commercial success in the performing arts (box office, sales).' },
   { id: 'other', name: 'Other / supporting', desc: 'Recommendation letters, comparable evidence, and final-merits support.' }
 ];
 // Icon and accent color per criterion (used by tiles and cards).
@@ -400,6 +398,7 @@ const CRIT_LOOK = {
   salary: ['💰', '#65a30d'], commercial: ['🎬', '#e11d48'], other: ['📎', '#64748b']
 };
 const look = id => CRIT_LOOK[id] || CRIT_LOOK.other;
+const NCRIT = () => CRITERIA.filter(c => c.id !== 'other').length;
 // Display order of sub-groups inside a criterion; unknown groups follow, ungrouped entries go last.
 const GROUP_ORDER = ['Conference papers', 'Journal articles', 'Book chapters', 'Preprints and self-published', 'Online technical writing',
   'Journal peer review', 'Conference and workshop peer review', 'Book manuscript review', 'Professional panels', 'Industry awards judging',
@@ -561,10 +560,13 @@ function renderStats() {
     stat(`${n}/3`, n >= 3 ? 'Minimum criteria met' : 'Required criteria covered', meter, 'goal'),
     stat(String(items.length), 'Evidence entries'),
     stat(String(ready.length), 'Marked ready'),
-    stat(String(items.filter(i => i.criterion === 'judging').length + invites.length), 'Judging & reviews'),
+    stat(String(items.filter(i => i.criterion === 'judging').length + visibleInvites().length), 'Judging & reviews'),
     stat(String(items.filter(i => i.criterion === 'authorship').length), 'Publications'));
 }
-const completedJudging = () => invites.filter(v => v.response === 'completed' && JUDGING_TYPES.has(v.type)).length;
+// Browser-only invitations, minus any whose title already appears in a repo entry (avoids showing the same review twice).
+const norm = s => (s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const visibleInvites = () => invites.filter(v => { const k = norm(v.title).slice(0, 40); return !k || !items.some(i => i.repo && norm(i.title + ' ' + i.summary).includes(k)); });
+const completedJudging = () => visibleInvites().filter(v => v.response === 'completed' && JUDGING_TYPES.has(v.type)).length;
 
 // Which criteria are expanded; kept across re-renders so saving an entry doesn't collapse the panel.
 const openCrit = new Set();
@@ -651,7 +653,7 @@ function renderCriteria() {
     const all = items.filter(i => i.criterion === c.id);
     const list = all.filter(match).sort((a, b) => byDateDesc(a, b, 'date'));
     const judgingInv = c.id === 'judging'
-      ? invites.filter(v => JUDGING_TYPES.has(v.type)).sort((a, b) => byDateDesc(a, b, 'received')) : [];
+      ? visibleInvites().filter(v => JUDGING_TYPES.has(v.type)).sort((a, b) => byDateDesc(a, b, 'received')) : [];
     const reviews = judgingInv.filter(v => v.response === 'completed').length;
     const ready = all.filter(i => i.status === 'ready').length + reviews;
     const counts = c.id !== 'other';
@@ -665,7 +667,7 @@ function renderCriteria() {
       list.length ? groupedList(list, c)
         : h('p', { class: 'crit-empty' }, active ? 'No matching entries.' : 'No entries for this criterion yet.'),
       judgingInv.length ? [
-        h('p', { class: 'mini-sub' }, `From Invitations (${reviews} completed count as ready)`),
+        h('p', { class: 'mini-sub' }, `Added in this browser (${reviews} completed count as ready)`),
         h('ul', { class: 'mini-list', 'aria-label': 'Judging invitations' }, judgingInv.map(miniInvite))
       ] : null,
       h('div', { class: 'actions no-print' },
@@ -695,10 +697,11 @@ function renderCriteria() {
   }
   $('#count').textContent = active ? `${shown} matching ${shown === 1 ? 'entry' : 'entries'} in ${tilesShown} ${tilesShown === 1 ? 'criterion' : 'criteria'}` : `${items.length} entries · click a criterion, then an entry to see its evidence`;
   // 10 segments; the first 3 mark the regulatory minimum.
-  $('#progress').replaceChildren(...Array.from({ length: 10 }, (_, k) =>
+  $('#progress').style.gridTemplateColumns = `repeat(${NCRIT()}, 1fr)`;
+  $('#progress').replaceChildren(...Array.from({ length: NCRIT() }, (_, k) =>
     h('span', { class: (k < met ? 'on' : '') + (k < 3 ? ' req' : '') })));
   const s = $('#met');
-  s.textContent = `${met} of 10 criteria have evidence marked ready`;
+  s.textContent = `${met} of ${NCRIT()} criteria have evidence marked ready`;
   s.className = 'met-summary' + (met >= 3 ? ' ok' : '');
   $('#met-note').textContent = met >= 3
     ? 'At least 3 criteria covered. Keep strengthening for the final-merits review.'
@@ -856,7 +859,8 @@ function renderInvites() {
   const venues = new Set(invites.map(v => (v.venue || '').trim().toLowerCase()).filter(Boolean)).size;
   $('#inv-tab-count').textContent = invites.length || '';
   // Invitations live in this browser only; hide the section until there is one (Judging has an Add button).
-  $('#tab-invites').hidden = !invites.length;
+  // The standalone Invitations section is retired; invitations appear inside the Judging criterion.
+  $('#tab-invites').hidden = true;
   $('#inv-summary').textContent = `${invites.length} invitations · ${n('completed')} completed · ${n('accepted')} accepted · ${n('pending')} pending · ${n('declined')} declined · ${venues} distinct journals/venues`;
 
   const q = invFilter.q.toLowerCase();
