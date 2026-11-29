@@ -105,7 +105,7 @@
   .acc-tools { display: flex; gap: 8px; }
 
   /* ---------- Criteria tiles (accordion) ---------- */
-  .criteria { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; align-items: start; }
+  .criteria { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; align-items: start; }
   .crit { --c: var(--accent); background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); transition: box-shadow .2s, transform .2s, border-color .2s; position: relative; }
   .crit::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--c); opacity: .9; }
   .crit:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
@@ -227,7 +227,14 @@
   /* Closed tiles share one height; an open tile spans its own full row. */
   .criteria { align-items: stretch; grid-auto-rows: auto; }
   .crit { display: flex; flex-direction: column; }
-  .crit-head { flex: 1; min-height: 140px; }
+  .crit-head { flex: none; }
+  .crit-sum { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 0 18px 16px 18px; }
+  .crit.open .crit-sum { flex: none; padding-bottom: 12px; }
+  .crit.open .crit-sum .ov-key { display: none; }
+  .progress[hidden] { display: none; }
+  .crit.open .crit-sum .ov-all { display: none; }
+  .crit-badge.sup { background: var(--idea-bg); color: var(--idea-text); }
+  .crit-title .ov-cfr { font-size: .68rem; }
   .crit-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
   .nav-pill { --c: var(--accent); display: inline-flex; align-items: center; gap: 7px; font-size: .86rem; font-weight: 600; padding: 6px 8px 6px 12px; border-color: color-mix(in srgb, var(--c) 30%, var(--border)); }
   .nav-pill:hover { background: color-mix(in srgb, var(--c) 10%, var(--surface)); }
@@ -411,7 +418,6 @@
     .contact-card { box-shadow: none; }
     .copy-bar a { display: none; }
     .ov-link { white-space: normal; color: #000; }
-    .overview { break-after: page; }
     .wip { break-before: page; }
     .wip-list li { break-inside: avoid; }
     .about-sec > summary .chev, .about-hint { display: none !important; }
@@ -543,11 +549,7 @@
   <section id="overview" class="overview" aria-labelledby="overview-heading">
     <h2 id="overview-heading">Case overview</h2>
     <p class="ov-total" id="ov-total"></p>
-    <p class="ov-intro">The evidence on this site is organized under the EB-1A criteria in 8 CFR 204.5(h)(3). The criteria marked <strong>Claimed</strong> are fully documented; the others add support for the overall assessment. Select any item to open it with its documents.</p>
-    <div id="ov-grid" class="ov-grid"></div>
-  </section>
-  <section aria-labelledby="crit-heading">
-    <h2 id="crit-heading">Criteria overview</h2>
+    <p class="ov-intro">The evidence is organized under the EB-1A criteria in 8 CFR 204.5(h)(3). Criteria marked <strong>Claimed</strong> are fully documented; the others add support for the overall assessment. Use a key-evidence link to jump to an item, or open a criterion to see every item with its documents.</p>
     <div class="section-bar">
       <p style="margin:0"><span id="met" class="met-summary" role="status"></span> <span id="met-note" class="muted"></span></p>
       <div class="acc-tools no-print">
@@ -555,7 +557,7 @@
         <button type="button" id="btn-collapse-all">Collapse all</button>
       </div>
     </div>
-    <div id="progress" class="progress" aria-hidden="true"></div>
+    <div id="progress" class="progress" aria-hidden="true" hidden></div>
     <nav id="crit-nav" class="crit-nav no-print" aria-label="Jump to a criterion"></nav>
     <div class="filters no-print">
       <label>Search evidence <input type="search" id="f-q" placeholder="Search by title, venue, topic or document…"></label>
@@ -936,7 +938,7 @@ const SORTERS = {
 };
 // First sentence of the summary, shown under the title of a collapsed row.
 // Ends at the first full stop followed by a capital letter, so 'vs.' or 'e.g.' inside a title does not cut it short.
-const snippet = t => { const x = String(t || ''); const m = x.match(/^.*?[^\s.]{3,}[.!?](?=\s+[A-Z0-9'"(]|\s*$)/); return (m ? m[0] : x).trim(); };
+const snippet = t => { const x = String(t || ''); const m = x.match(/^.*?(?:[A-Za-z0-9]{3,}|\))[.!?](?=\s+[A-Z0-9'"(]|\s*$)/); return (m ? m[0] : x).trim(); };
 const openItems = new Set();
 const isImg = f => /\.(png|jpe?g|gif|webp)$/i.test(f.path || f.name || '');
 
@@ -1080,6 +1082,7 @@ function renderCriteria() {
 
     const [icon, color] = look(c.id);
     const total = all.length + judgingInv.length;
+    const summary = active ? null : critSummary(c.id);
     if (total) nav.push(h('button', { type: 'button', class: 'nav-pill' + (isMet ? ' met' : ''), style: `--c:${color}`, title: `${c.name}: ${total} entries, ${ready} documented`,
       onclick: () => { openCrit.add(c.id); renderCriteria(); document.getElementById('crit-' + c.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); } },
       h('span', { 'aria-hidden': 'true' }, icon), c.name, h('span', { class: 'nav-n' }, String(total))));
@@ -1090,13 +1093,15 @@ function renderCriteria() {
       },
         h('span', { class: 'crit-icon', 'aria-hidden': 'true' }, icon),
         h('span', { class: 'crit-title' },
+          CFR[c.id] ? h('span', { class: 'ov-cfr' }, `Criterion ${CFR[c.id]}`) : null,
           h('span', { class: 'crit-name' }, c.name),
-          h('span', { class: 'crit-desc' }, c.desc),
+          summary ? null : h('span', { class: 'crit-desc' }, c.desc),
           h('span', { class: 'crit-bar', 'aria-hidden': 'true' }, h('span', { style: `width:${total ? Math.round(ready / total * 100) : 0}%` }))),
         h('span', { class: 'crit-stats' },
           h('span', { class: 'crit-count' }, String(total), h('small', {}, `${ready} documented`)),
-          isMet ? h('span', { class: 'crit-badge' }, '✓ Documented') : null,
+          isMet ? h('span', { class: 'crit-badge' }, '✓ Claimed') : (summary ? h('span', { class: 'crit-badge sup' }, 'Supporting') : null),
           h('span', { class: 'chev', 'aria-hidden': 'true' }))),
+      summary,
       h('div', { class: 'crit-panel', id: panelId, role: 'region', 'aria-label': `${c.name} details` },
         h('div', { class: 'crit-inner' }, body)));
     el.querySelector('.crit-panel').inert = !open;
@@ -1585,30 +1590,21 @@ function ovBreakdown(list) {
   return h('ul', { class: 'ov-break', 'aria-label': 'Breakdown' }, [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .map(([k, v]) => h('li', {}, k, h('b', {}, String(v)))));
 }
+// Claim, breakdown and key evidence shown on a criterion tile (outside its toggle button).
+function critSummary(id) {
+  const o = OVERVIEW.find(x => x.id === id), list = items.filter(i => i.criterion === id && i.repo);
+  if (!o || !list.length) return null;
+  const keys = o.key.map(k => items.find(i => i.id === 'repo-' + k)).filter(Boolean);
+  return h('div', { class: 'crit-sum' },
+    h('p', { class: 'ov-claim' }, o.claim(list.length, list)),
+    ovBreakdown(list),
+    keys.length ? h('div', { class: 'ov-key' }, h('span', { class: 'ov-key-lbl' }, 'Key evidence'),
+      h('ul', {}, keys.map(i => h('li', {}, h('button', { type: 'button', class: 'ov-link', onclick: () => jumpToEntry(i.id.slice(5)) }, i.title),
+        i.date ? h('span', { class: 'ov-date' }, fmtDate(i.date)) : null)))) : null,
+    h('button', { type: 'button', class: 'ov-all no-print', onclick: e => toggleCrit(id, e.currentTarget.closest('.crit')) }, `See all ${list.length} ${list.length === 1 ? 'item' : 'items'} →`));
+}
 function renderOverview() {
-  const cards = [];
-  for (const o of OVERVIEW) {
-    const c = critById(o.id), list = items.filter(i => i.criterion === o.id && i.repo);
-    if (!list.length) continue;
-    const claimed = list.some(i => i.status === 'ready');
-    const [icon, color] = look(o.id);
-    const keys = o.key.map(k => items.find(i => i.id === 'repo-' + k)).filter(Boolean);
-    cards.push(h('article', { class: 'ov-card' + (claimed ? ' claimed' : ''), style: `--c:${color}` },
-      h('div', { class: 'ov-head' },
-        h('span', { class: 'ov-icon', 'aria-hidden': 'true' }, icon),
-        h('div', { class: 'ov-title' }, h('span', { class: 'ov-cfr' }, `Criterion ${CFR[o.id] || ''}`), h('h3', {}, c.name)),
-        h('span', { class: 'ov-pill' + (claimed ? ' ok' : '') }, claimed ? '✓ Claimed' : 'Supporting')),
-      h('p', { class: 'ov-claim' }, o.claim(list.length, list)),
-      ovBreakdown(list),
-      keys.length ? h('div', { class: 'ov-key' }, h('span', { class: 'ov-key-lbl' }, 'Key evidence'),
-        h('ul', {}, keys.map(i => h('li', {}, h('button', { type: 'button', class: 'ov-link', onclick: () => jumpToEntry(i.id.slice(5)) }, i.title),
-          i.date ? h('span', { class: 'ov-date' }, fmtDate(i.date)) : null)))) : null,
-      h('button', { type: 'button', class: 'ov-all', onclick: () => { openCrit.add(o.id); renderCriteria(); document.getElementById('crit-' + o.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); } },
-        `See all ${list.length} ${list.length === 1 ? 'item' : 'items'} →`)));
-  }
-  // Claimed criteria first, keeping the order above.
-  cards.sort((a, b) => b.classList.contains('claimed') - a.classList.contains('claimed'));
-  $('#ov-grid').replaceChildren(...cards);
+
   const core = items.filter(i => i.repo && i.criterion !== 'other'), extra = items.filter(i => i.repo && i.criterion === 'other').length;
   const critN = new Set(core.map(i => i.criterion)).size;
   $('#ov-total').textContent = `${core.length} evidence items across ${critN} criteria` + (extra ? `, plus ${extra} supporting items (certifications, talks, training and community work).` : '.');
