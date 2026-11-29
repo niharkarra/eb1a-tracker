@@ -1335,7 +1335,7 @@
     },
     {
       "id": "aws-knowledge-center-beanstalk-article",
-      "title": "AWS Knowledge Center article by Nihar Karra: 'Why is my AWS Elastic Beanstalk environment in a non-operational/invalid state?'",
+      "title": "Why is my AWS Elastic Beanstalk environment in a non-operational/invalid state?",
       "criterion": "contributions",
       "status": "collecting",
       "date": "",
@@ -1356,7 +1356,7 @@
     },
     {
       "id": "ismac-2025-ieee-paper",
-      "title": "IEEE I-SMAC 2025 paper: 'DevOps-Enabled Cloud-Native Architectures for Scalable and Resilient IoT Applications: A Kubernetes-Based Approach'",
+      "title": "DevOps-Enabled Cloud-Native Architectures for Scalable and Resilient IoT Applications: A Kubernetes-Based Approach",
       "criterion": "authorship",
       "status": "ready",
       "date": "2025-10-08",
@@ -1395,7 +1395,7 @@
     },
     {
       "id": "iipem-2025-ieee-paper",
-      "title": "IEEE IIPEM 2025 paper: 'Priority-Aware Heuristic Load Balancing Framework for IoT Applications in Fog-Cloud Environments'",
+      "title": "Priority-Aware Heuristic Load Balancing Framework for IoT Applications in Fog-Cloud Environments",
       "criterion": "authorship",
       "status": "ready",
       "date": "2025-01-01",
@@ -1423,7 +1423,7 @@
     },
     {
       "id": "iccetm-2025-ieee-paper",
-      "title": "IEEE ICCETM 2025 paper: 'Multi-Agent Reinforcement Learning with Policy-Driven Shift-Left Integration and Resource Allocation in Cloud Environments'",
+      "title": "Multi-Agent Reinforcement Learning with Policy-Driven Shift-Left Integration and Resource Allocation in Cloud Environments",
       "criterion": "authorship",
       "status": "ready",
       "date": "2025-01-01",
@@ -1451,7 +1451,7 @@
     },
     {
       "id": "southeastcon-2026-ieee-paper",
-      "title": "IEEE SoutheastCon 2026 paper: 'Quantum-Enhanced Transactional Cloud Operations Using Agentic AI'",
+      "title": "Quantum-Enhanced Transactional Cloud Operations Using Agentic AI",
       "criterion": "authorship",
       "status": "ready",
       "date": "2026-03-15",
@@ -1485,7 +1485,7 @@
     },
     {
       "id": "springer-trustworthy-ai-chapter-2026",
-      "title": "Springer book chapter: 'The Future of Trustworthy AI: Trends and Predictions' (Chapter 15, Trustworthy AI Systems, 2026)",
+      "title": "The Future of Trustworthy AI: Trends and Predictions",
       "criterion": "authorship",
       "status": "ready",
       "date": "2026-01-01",
@@ -1600,7 +1600,7 @@
     },
     {
       "id": "evjai-2025-ai-driven-cloud",
-      "title": "Journal article: 'AI-Driven Cloud Computing: Predictive vs. Conventional Resource Management' (EVJAI, 2025)",
+      "title": "AI-Driven Cloud Computing: Predictive vs. Conventional Resource Management",
       "criterion": "authorship",
       "status": "collecting",
       "date": "2025-01-01",
@@ -1620,7 +1620,7 @@
     },
     {
       "id": "jidmis-2026-agentic-ai-devops",
-      "title": "Journal article: 'Agentic AI for DevOps: A Structured Evidence Map of Verification and Operational Authority in CI/CD, Incident Response, and Infrastructure Management' (2026)",
+      "title": "Agentic AI for DevOps: A Structured Evidence Map of Verification and Operational Authority in CI/CD, Incident Response, and Infrastructure Management",
       "criterion": "authorship",
       "status": "collecting",
       "date": "2026-01-01",
@@ -1639,7 +1639,7 @@
     },
     {
       "id": "impact-of-devops-practices-2025",
-      "title": "Article: 'The Impact of DevOps Practices on Software Development Efficiency: A Systematic Review' (2025)",
+      "title": "The Impact of DevOps Practices on Software Development Efficiency: A Systematic Review",
       "criterion": "authorship",
       "status": "idea",
       "date": "2025-01-01",
@@ -1836,7 +1836,7 @@
     },
     {
       "id": "digital-journal-devopsdays-2025",
-      "title": "Digital Journal: 'At DevOpsDays Dallas 2025, Nihar Karra's talk cut through the noise: Why infrastructure is only half the battle'",
+      "title": "At DevOpsDays Dallas 2025, Nihar Karra's talk cut through the noise: Why infrastructure is only half the battle",
       "criterion": "press",
       "group": "Articles about you",
       "status": "collecting",
@@ -1855,7 +1855,7 @@
     },
     {
       "id": "repost-kiro-account-level-idc",
-      "title": "re:Post article by Nihar Karra: 'How to Configure Kiro with an Account-Level IAM Identity Center When an Organization-Level Instance Exists'",
+      "title": "How to Configure Kiro with an Account-Level IAM Identity Center When an Organization-Level Instance Exists",
       "criterion": "contributions",
       "group": "Published technical content",
       "status": "collecting",
@@ -1883,7 +1883,7 @@
     },
     {
       "id": "repost-kiro-redirect-q-developer",
-      "title": "re:Post article by Nihar Karra: 'How to resolve Kiro web app redirecting to Q Developer page'",
+      "title": "How to resolve Kiro web app redirecting to Q Developer page",
       "criterion": "contributions",
       "group": "Published technical content",
       "status": "collecting",
@@ -1905,7 +1905,7 @@
     },
     {
       "id": "repost-cancel-q-developer-pro",
-      "title": "re:Post article by Nihar Karra: 'How to Cancel (Unsubscribe) Your Amazon Q Developer Pro Subscription'",
+      "title": "How to Cancel (Unsubscribe) Your Amazon Q Developer Pro Subscription",
       "criterion": "contributions",
       "group": "Published technical content",
       "status": "collecting",
@@ -1927,7 +1927,7 @@
     },
     {
       "id": "repost-kiro-enterprise-cross-account",
-      "title": "re:Post article by Nihar Karra: 'How do I set up AWS Kiro Enterprise subscription when using a cross-account IAM AssumeRole architecture?'",
+      "title": "How do I set up AWS Kiro Enterprise subscription when using a cross-account IAM AssumeRole architecture?",
       "criterion": "contributions",
       "group": "Published technical content",
       "status": "collecting",
@@ -1949,7 +1949,7 @@
     },
     {
       "id": "repost-codebuild-buildkit",
-      "title": "re:Post article by Nihar Karra: 'Enabling Docker BuildKit in AWS CodeBuild: Performance, Security, and Secret Management'",
+      "title": "Enabling Docker BuildKit in AWS CodeBuild: Performance, Security, and Secret Management",
       "criterion": "contributions",
       "group": "Published technical content",
       "status": "collecting",
@@ -1972,7 +1972,7 @@
     },
     {
       "id": "repost-s3-vectors",
-      "title": "re:Post article by Nihar Karra: 'Amazon S3 Vectors: Revolutionizing AI Data Storage with Use Cases'",
+      "title": "Amazon S3 Vectors: Revolutionizing AI Data Storage with Use Cases",
       "criterion": "contributions",
       "group": "Published technical content",
       "status": "collecting",
@@ -1994,7 +1994,7 @@
     },
     {
       "id": "repost-eks-mcp-server",
-      "title": "re:Post article by Nihar Karra: 'Managing EKS Clusters with Amazon Q and the EKS MCP Server in Your IDE'",
+      "title": "Managing EKS Clusters with Amazon Q and the EKS MCP Server in Your IDE",
       "criterion": "contributions",
       "group": "Published technical content",
       "status": "collecting",
@@ -2017,7 +2017,7 @@
     },
     {
       "id": "aws-kc-beanstalk-php-sqlsrv",
-      "title": "AWS Knowledge Center article by Nihar Karra: 'How do I resolve the PHP fatal error when deploying an application on an Elastic Beanstalk PHP platform that connects to a Microsoft SQL Server database?'",
+      "title": "How do I resolve the PHP fatal error when deploying an application on an Elastic Beanstalk PHP platform that connects to a Microsoft SQL Server database?",
       "criterion": "contributions",
       "group": "Published technical content",
       "status": "collecting",
