@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Nihar Reddy Karra · Resume</title>
+<style>
+  :root { --ink: #111827; --muted: #4b5563; --soft: #6b7280; --line: #e5e7eb; --brand: #4338ca; --brand2: #0ea5e9; --chip: #eef2ff; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; background: #e9ecf3; color: var(--ink); font: 9.3pt/1.4 -apple-system, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .bar { max-width: 8.5in; margin: 18px auto 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 10.5pt; }
+  .bar a, .bar button { font: inherit; text-decoration: none; color: var(--brand); background: #fff; border: 1px solid #c7d2fe; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  .bar .primary { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .page { max-width: 8.5in; margin: 12px auto 30px; background: #fff; box-shadow: 0 10px 30px rgb(15 23 42 / .12); border-radius: 6px; overflow: hidden; }
+  header { background: linear-gradient(120deg, #1e1b4b 0%, #4338ca 55%, #0ea5e9 100%); color: #fff; padding: 22px 28px 18px; display: grid; grid-template-columns: 1fr auto; gap: 10px 24px; align-items: end; }
+  h1 { margin: 0; font-size: 23pt; letter-spacing: -.02em; line-height: 1.05; }
+  .tag { margin-top: 4px; font-size: 10.6pt; color: rgb(255 255 255 / .9); font-weight: 500; }
+  .contact { text-align: right; font-size: 8.6pt; line-height: 1.6; color: rgb(255 255 255 / .92); }
+  .contact a { color: #fff; text-decoration: none; }
+  .stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 8px; }
+  .stat { background: rgb(255 255 255 / .13); border: 1px solid rgb(255 255 255 / .22); border-radius: 8px; padding: 6px 8px; }
+  .stat b { display: block; font-size: 13.5pt; line-height: 1.1; }
+  .stat span { font-size: 7.6pt; color: rgb(255 255 255 / .85); }
+  .body { padding: 14px 28px 20px; display: flow-root; }
+  .body > aside { float: right; width: 2.2in; margin-left: 20px; }
+  .body > main { overflow: hidden; }
+  h2 { display: flex; align-items: center; gap: 8px; font-size: 8.8pt; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); margin: 12px 0 6px; }
+  h2::after { content: ""; flex: 1; height: 1.5px; background: linear-gradient(90deg, #c7d2fe, transparent); }
+  main > h2:first-child, aside > h2:first-child { margin-top: 2px; }
+  p { margin: 0; }
+  .summary { color: #1f2937; }
+  .hl { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+  .hl li { display: grid; grid-template-columns: 18px 1fr; gap: 6px; break-inside: avoid; }
+  .hl i { font-style: normal; }
+  .hl b { color: var(--brand); }
+  .tl { position: relative; margin: 0; padding: 0; list-style: none; }
+  .tl::before { content: ""; position: absolute; left: 13px; top: 4px; bottom: 4px; width: 2px; background: linear-gradient(#c7d2fe, #e0f2fe); }
+  .job { position: relative; display: grid; grid-template-columns: 28px 1fr; gap: 10px; margin-bottom: 9px; }
+  .logo { width: 28px; height: 28px; border-radius: 7px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; overflow: hidden; z-index: 1; font-weight: 800; font-size: 8pt; color: #fff; }
+  .logo img { width: 20px; height: 20px; object-fit: contain; }
+  .job-h { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; break-after: avoid; }
+  .role { font-weight: 700; font-size: 10pt; }
+  .when { font-size: 8.2pt; color: var(--brand); background: var(--chip); border-radius: 999px; padding: 1px 8px; white-space: nowrap; font-weight: 600; }
+  .org { color: var(--muted); font-size: 8.8pt; margin: 1px 0 3px; break-after: avoid; }
+  .job ul { margin: 0; padding-left: 13px; }
+  .job li { margin: 0 0 1.5px; orphans: 1; widows: 1; }
+  .grp { break-after: avoid; }
+  .job li::marker { color: var(--brand2); }
+  .k { font-weight: 650; color: #111827; }
+  aside .box { background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 4px; }
+  .cert, .edu, .grp + .chips { break-inside: avoid; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chips span { font-size: 7.9pt; background: #fff; border: 1px solid #dbe3f4; border-radius: 999px; padding: 1px 7px; color: #1f2937; }
+  .grp { font-size: 7.6pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); margin: 6px 0 3px; }
+  .grp:first-child { margin-top: 0; }
+  .cert { display: grid; grid-template-columns: 18px 1fr; gap: 7px; align-items: center; margin-bottom: 5px; }
+  .cert img { width: 18px; height: 18px; object-fit: contain; }
+  .cert b { display: block; font-size: 8.6pt; line-height: 1.25; }
+  .cert span { font-size: 7.8pt; color: var(--soft); }
+  .edu { margin-bottom: 6px; }
+  .edu b { display: block; font-size: 8.6pt; line-height: 1.25; }
+  .edu span { font-size: 7.8pt; color: var(--soft); }
+  .small { font-size: 7.8pt; color: var(--soft); }
+  footer { padding: 8px 28px 14px; font-size: 7.4pt; color: var(--soft); border-top: 1px solid var(--line); }
+  .job:hover .logo { box-shadow: 0 0 0 3px #e0e7ff; }
+  @media (max-width: 760px) {
+    .body > aside { float: none; width: auto; margin: 0; } header { grid-template-columns: 1fr; } .contact { text-align: left; } .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media print {
+    body { background: #fff; } .bar { display: none; }
+    .page { margin: 0; max-width: none; box-shadow: none; border-radius: 0; }
+    footer { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="bar"><a href="./">← Back to portfolio</a><a class="primary" href="assets/Nihar-Reddy-Karra-Resume.pdf" download>Download PDF</a></div>
+<div class="page">
+<header>
+  <div>
+    <h1>Nihar Reddy Karra</h1>
+    <div class="tag">Cloud Support Engineer II, Amazon Web Services · DevOps, Cloud Infrastructure &amp; Security</div>
+  </div>
+  <div class="contact">Dallas–Fort Worth, Texas<br><a href="mailto:Niharreddyk9@gmail.com">Niharreddyk9@gmail.com</a><br><a href="https://www.linkedin.com/in/niharkarra/">linkedin.com/in/niharkarra</a><br><a href="https://niharkarra.github.io/eb1a-tracker/">niharkarra.github.io/eb1a-tracker</a></div>
+  <div class="stats">
+    <div class="stat"><b>10+</b><span>years in DevOps &amp; cloud</span></div>
+    <div class="stat"><b>1,200+</b><span>AWS customer cases resolved</span></div>
+    <div class="stat"><b>10</b><span>scholarly publications</span></div>
+    <div class="stat"><b>21</b><span>peer reviews &amp; judging roles</span></div>
+    <div class="stat"><b>IEEE</b><span>Senior Member</span></div>
+  </div>
+</header>
+
+<div class="body">
+<aside>
+  <h2>Certifications</h2>
+  <div class="box">
+    <div class="cert"><img src="assets/logos/aws.png" alt=""><div><b>AWS Certified DevOps Engineer – Professional</b><span>2023</span></div></div>
+    <div class="cert"><img src="assets/logos/linuxfoundation.png" alt=""><div><b>Certified Kubernetes Administrator</b><span>CKA · 2023</span></div></div>
+    <div class="cert"><img src="assets/logos/linuxfoundation.png" alt=""><div><b>Certified Kubernetes Application Developer</b><span>CKAD · 2023</span></div></div>
+    <div class="cert"><img src="assets/logos/redhat.png" alt=""><div><b>Red Hat Certified Specialist in Ansible Automation</b><span>Linux Academy</span></div></div>
+    <div class="cert"><img src="assets/logos/aws.png" alt=""><div><b>Elastic Beanstalk Subject Matter Expert</b><span>AWS Support Engineering · 2025</span></div></div>
+    <div class="small">More: credly.com/users/nihar-karra</div>
+  </div>
+
+  <h2>Education</h2>
+  <div class="box">
+    <div class="edu"><b>M.S., Information Systems Security</b><span>2019 · Kentucky, USA</span></div>
+    <div class="edu"><b>M.S., Electrical &amp; Electronics Engineering</b><span>2015 · California, USA</span></div>
+    <div class="edu" style="margin-bottom:0"><b>B.Tech., Electrical &amp; Electronics Engineering</b><span>2013 · Hyderabad, India</span></div>
+  </div>
+
+  <h2>Skills</h2>
+  <div class="box">
+    <div class="grp">Cloud</div><div class="chips"><span>AWS</span><span>EC2 · S3 · VPC</span><span>IAM</span><span>Route 53</span><span>Lambda</span><span>Elastic Beanstalk</span><span>Azure</span></div>
+    <div class="grp">DevOps &amp; CI/CD</div><div class="chips"><span>Jenkins</span><span>AWS Code services</span><span>Azure DevOps</span><span>GitHub</span><span>Nexus</span><span>Artifactory</span><span>SonarQube</span></div>
+    <div class="grp">Containers</div><div class="chips"><span>Docker</span><span>Kubernetes</span><span>Helm</span><span>Amazon EKS</span><span>OpenShift</span></div>
+    <div class="grp">Infrastructure as code</div><div class="chips"><span>CloudFormation</span><span>Terraform</span><span>Ansible</span></div>
+    <div class="grp">Languages</div><div class="chips"><span>Python</span><span>Bash</span><span>Groovy</span><span>Java</span><span>Node.js</span><span>TypeScript</span></div>
+    <div class="grp">Security &amp; observability</div><div class="chips"><span>Vault</span><span>Venafi</span><span>JFrog Xray</span><span>Coverity</span><span>Splunk</span><span>Datadog</span><span>CloudWatch</span></div>
+  </div>
+
+  <h2>Memberships</h2>
+  <div class="box">
+    <div class="cert"><img src="assets/logos/ieee.jpg" alt=""><div><b>IEEE Senior Member</b><span>Dallas Section, Region 5</span></div></div>
+    <div class="cert"><img src="assets/logos/ieee.jpg" alt=""><div><b>IEEE Computer Society TCSE</b><span>Member</span></div></div>
+    <div class="cert" style="margin-bottom:0"><img src="assets/logos/iaeng.png" alt=""><div><b>IAENG</b><span>Member</span></div></div>
+  </div>
+
+  <h2>Languages</h2>
+  <div class="box"><div class="chips"><span>English · professional</span><span>Hindi · professional</span><span>Telugu · native</span></div></div>
+
+</aside>
+
+<main>
+  <h2>Summary</h2>
+  <p class="summary">DevOps and cloud engineer with more than ten years in cloud infrastructure, security, automation and software delivery at <span class="k">Amazon Web Services</span>, <span class="k">American Airlines</span> and <span class="k">Walmart</span>. Specializes in AWS, Kubernetes, CI/CD and infrastructure as code, with a record of large-scale migrations, containerization and mentoring engineers. AWS Elastic Beanstalk Subject Matter Expert, published researcher in cloud computing and agentic AI, and peer reviewer for international journals and conferences.</p>
+
+  <h2>Highlights</h2>
+  <ul class="hl">
+    <li><i>📚</i><span><b>Publications:</b> 4 IEEE conference papers (I-SMAC, IIPEM, ICCETM 2025; IEEE SoutheastCon 2026), 2 journal articles and a chapter in the Springer Nature book <i>Trustworthy AI Systems</i> (2026).</span></li>
+    <li><i>⚖️</i><span><b>Peer review &amp; judging:</b> Springer Nature's <i>AI and Ethics</i>, IEEE and ACM SIGKDD conference workshops, Manning and BPB book reviews, the IEEE Senior Member review panel, and the Globee, Stratus, Claro and Digital Health awards.</span></li>
+    <li><i>🏆</i><span><b>Recognition:</b> Silver Winner, AI category, Claro Awards 2025 · AWS Elastic Beanstalk SME (2025) · AWS Wise Guru (2023, 2024) · Special Recognition from American Airlines leadership (2017, 2019).</span></li>
+    <li><i>🎤</i><span><b>Speaking &amp; writing:</b> Speaker, DevOpsDays Dallas 2025 (covered by Digital Journal) · official AWS Knowledge Center and re:Post articles · IEEE Day 2025 Ambassador.</span></li>
+  </ul>
+
+  <h2>Experience</h2>
+  <ol class="tl">
+    <li class="job"><span class="logo"><img src="assets/logos/aws.png" alt=""></span><div>
+      <div class="job-h"><span class="role">Cloud Support Engineer II</span><span class="when">Jul 2020 – Present</span></div>
+      <div class="org">Amazon Web Services · Dallas–Fort Worth, Texas</div><ul>
+      <li>Leads DevOps engagements for global AWS customers on ECS, EKS, CloudFormation, Elastic Beanstalk and CodePipeline, improving scalability, reliability and security.</li>
+      <li>Resolved <span class="k">1,200+ customer cases</span>, consistently above <span class="k">125%</span> of case-resolution goals.</li>
+      <li>Accredited <span class="k">Elastic Beanstalk SME</span>; mentored three SME candidates to accreditation.</li>
+      <li>Designs CI/CD pipelines, Helm charts and CloudFormation templates; architected Route 53 failover designs for multi-region applications.</li>
+      <li>Authored troubleshooting guides, public AWS articles and the onboarding runbook used to onboard engineers globally; leads trainings and interviews.</li></ul></div></li>
+    <li class="job"><span class="logo"><img src="assets/logos/aa.png" alt=""></span><div>
+      <div class="job-h"><span class="role">Senior DevSecOps Engineer</span><span class="when">Jun 2017 – Jun 2020</span></div>
+      <div class="org">American Airlines · Fort Worth, Texas (via Sapphire Software Solutions)</div><ul>
+      <li>Led the enterprise DevOps toolchain (GitHub, Jenkins, Nexus, Artifactory), onboarding <span class="k">40+ teams</span> and raising deployment frequency <span class="k">50%</span>.</li>
+      <li>Built Groovy shared-library pipelines, cutting build times <span class="k">35%</span>; migrated <span class="k">100+</span> SVN repositories to Git.</li>
+      <li>Ran Kubernetes on Docker UCP with Helm at <span class="k">99.8% uptime</span>; automated 100+ nodes with Ansible and Terraform with Vault, Coverity and JFrog Xray.</li></ul></div></li>
+    <li class="job"><span class="logo"><img src="assets/logos/xylo.png" alt=""></span><div>
+      <div class="job-h"><span class="role">Information Security Systems Analyst</span><span class="when">May – Jun 2017</span></div>
+      <div class="org">Xylo Consulting LLC</div><ul>
+      <li>Risk assessments, log analysis for compromises, security-configuration audits and patch management.</li></ul></div></li>
+    <li class="job"><span class="logo"><img src="assets/logos/walmart.png" alt=""></span><div>
+      <div class="job-h"><span class="role">Technology Lead / Release Manager, DevOps</span><span class="when">Jul 2016 – Apr 2017</span></div>
+      <div class="org">Walmart · Bentonville, Arkansas (via Infosys)</div><ul>
+      <li>Led DevOps and release management; migrated SVN to Bitbucket, reducing merge conflicts <span class="k">40%</span>.</li>
+      <li>Built Groovy CI/CD with SonarQube and Nexus, cutting release cycles <span class="k">30%</span>; containerized monoliths with Docker; automated 100+ servers with Ansible.</li></ul></div></li>
+    <li class="job"><span class="logo"><img src="assets/logos/smartworks.png" alt=""></span><div>
+      <div class="job-h"><span class="role">Programmer Intern</span><span class="when">Feb – Jul 2016</span></div>
+      <div class="org">SmartWorks, LLC</div><ul>
+      <li>In-house software projects in networking, embedded systems and Linux/Windows automation.</li></ul></div></li>
+    <li class="job"><span class="logo" style="background:#0f766e;border-color:#0f766e">NE</span><div>
+      <div class="job-h"><span class="role">Senior Systems Engineer</span><span class="when">May 2013 – Aug 2014</span></div>
+      <div class="org">Network Enhancers India Pvt. Ltd.</div><ul>
+      <li>Administered Linux and DNS/DHCP; Bash automation cut manual work <span class="k">60%</span>; automated releases cut production errors <span class="k">25%</span>.</li></ul></div></li>
+  </ol>
+</main>
+
+</div>
+<footer>Full evidence portfolio with documents: niharkarra.github.io/eb1a-tracker</footer>
+</div>
+</body>
+</html>
