@@ -124,6 +124,7 @@
   .gallery img { display: block; height: 170px; max-width: 280px; object-fit: cover; object-position: top; transition: transform .2s; }
   .gallery a:hover img { transform: scale(1.03); }
   .crit.hidden-by-filter { display: none; }
+  body:not(.owner) .owner-only { display: none !important; }
   .grp { margin-top: 16px; }
   .grp-title { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: .78rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--c); }
   .grp-title::after { content: ""; flex: 1; height: 1px; background: color-mix(in srgb, var(--c) 25%, var(--border)); }
@@ -233,13 +234,13 @@
       <div class="eyebrow">EB-1A Evidence Portfolio</div>
       <h1>Nihar Reddy Karra</h1>
       <div class="sub">Cloud Support Engineer II, Amazon Web Services · Dallas–Fort Worth, Texas</div>
-      <div class="sub small">Nihar's personal record of judging, publications, awards and contributions, organized by the EB-1A criteria.</div>
+      <div class="sub small">A portfolio of Nihar's judging, publications, awards and contributions, organized by the EB-1A criteria. Select a criterion to see each item and its supporting documents.</div>
     </div>
     <div class="toolbar">
-      <button type="button" class="primary" id="btn-add">+ Add entry</button>
-      <button type="button" id="btn-export">Export backup</button>
-      <button type="button" id="btn-import">Import backup</button>
-      <button type="button" id="btn-print">Print summary</button>
+      <button type="button" class="primary owner-only" id="btn-add">+ Add entry</button>
+      <button type="button" class="owner-only" id="btn-export">Export backup</button>
+      <button type="button" class="owner-only" id="btn-import">Import backup</button>
+      <button type="button" id="btn-print">Print or save as PDF</button>
       <input type="file" id="import-input" accept="application/json,.json" hidden>
     </div>
   </div>
@@ -258,11 +259,11 @@
     </div>
     <div id="progress" class="progress" aria-hidden="true"></div>
     <div class="filters no-print">
-      <label>Search evidence <input type="search" id="f-q" placeholder="Title, notes, tags, file names…"></label>
+      <label>Search evidence <input type="search" id="f-q" placeholder="Search by title, venue, topic or document…"></label>
       <label>Status <select id="f-status"><option value="">All statuses</option></select></label>
       <button type="button" id="f-clear">Clear</button>
       <span id="count" class="muted" aria-live="polite"></span>
-      <span class="legend" aria-hidden="true"><span><i class="dot ready"></i>Ready</span><span><i class="dot collecting"></i>Collecting evidence</span><span><i class="dot idea"></i>Idea</span></span>
+      <span class="legend" aria-hidden="true"><span><i class="dot ready"></i>Documented</span><span><i class="dot collecting"></i>Documentation in progress</span><span><i class="dot idea"></i>Supporting</span></span>
     </div>
     <div id="criteria" class="criteria"></div>
   </section>
@@ -270,7 +271,7 @@
   <section id="tab-invites" aria-labelledby="inv-heading">
     <div class="section-head">
       <h2 id="inv-heading">Invitations <span id="inv-tab-count" class="badge"></span></h2>
-      <button type="button" class="primary no-print" id="btn-add-invite">+ Add invitation</button>
+      <button type="button" class="primary no-print owner-only" id="btn-add-invite">+ Add invitation</button>
     </div>
     <p class="muted">Invitations you add in this browser (stored only here). Peer-review, judging, program-committee, panel and speaking invitations. Completed reviews and judging count toward the <strong>Judging</strong> criterion.</p>
     <p id="inv-summary" class="met-summary ok" role="status"></p>
@@ -286,8 +287,9 @@
 </main>
 
 <footer class="muted">
-  <p id="storage"></p>
-  <p>Back up regularly with <strong>Export backup</strong>. Clearing browser data deletes everything stored here. This tool organizes evidence and is not legal advice.</p>
+  <p>Prepared by Nihar Reddy Karra. Documents shown are copies; originals and confidential records (employment, compensation, reviewed manuscripts) are available on request.</p>
+  <p class="owner-only" id="storage"></p>
+  <p class="owner-only">Owner mode: items added here are stored only in this browser. Back up with <strong>Export backup</strong>.</p>
 </footer>
 
 <dialog id="dlg" aria-labelledby="dlg-title">
@@ -382,14 +384,14 @@
 // The 10 EB-1A regulatory criteria (8 CFR 204.5(h)(3)) plus a bucket for supporting material.
 const CRITERIA = [
   { id: 'awards', name: 'Awards', desc: 'Nationally or internationally recognized prizes or awards for excellence in the field.' },
-  { id: 'membership', name: 'Membership', desc: 'Membership in associations that require outstanding achievements, as judged by recognized experts.' },
-  { id: 'press', name: 'Published material about you', desc: 'Professional/major trade publications or major media about you and your work.' },
-  { id: 'judging', name: 'Judging', desc: 'Judging the work of others, individually or on a panel (peer review, award panels, hackathon judging).' },
-  { id: 'contributions', name: 'Original contributions', desc: 'Original scientific, scholarly, artistic, athletic, or business contributions of major significance.' },
-  { id: 'authorship', name: 'Scholarly articles', desc: 'Authorship of scholarly articles in professional journals or other major media.' },
-  { id: 'leading', name: 'Leading / critical role', desc: 'Leading or critical role for organizations or establishments with a distinguished reputation.' },
-  { id: 'salary', name: 'High remuneration', desc: 'High salary or other remuneration significantly above others in the field.' },
-  { id: 'other', name: 'Other / supporting', desc: 'Recommendation letters, comparable evidence, and final-merits support.' }
+  { id: 'membership', name: 'Membership', desc: 'Membership in associations that require outstanding achievements of their members, as judged by recognized experts.' },
+  { id: 'press', name: 'Published material about Nihar', desc: 'Professional or major trade publications or other major media about Nihar and his work.' },
+  { id: 'judging', name: 'Judging', desc: 'Judging the work of others in the field, individually or on a panel: peer review, program committees, awards and competition judging.' },
+  { id: 'contributions', name: 'Original contributions', desc: 'Original scientific, scholarly or business-related contributions of major significance to the field.' },
+  { id: 'authorship', name: 'Scholarly articles', desc: 'Authorship of scholarly articles in professional journals, conference proceedings or other major media.' },
+  { id: 'leading', name: 'Leading / critical role', desc: 'A leading or critical role for organizations or establishments with a distinguished reputation.' },
+  { id: 'salary', name: 'High remuneration', desc: 'A high salary or other significantly high remuneration relative to others in the field.' },
+  { id: 'other', name: 'Other / supporting', desc: 'Certifications, training, talks, media and community service that support the overall record.' }
 ];
 // Icon and accent color per criterion (used by tiles and cards).
 const CRIT_LOOK = {
@@ -415,9 +417,9 @@ function groupedList(list, c) {
     h('ul', { class: 'mini-list', 'aria-label': `${c.name}: ${g || 'Other'}` }, groups.get(g).map(miniEntry))));
 }
 const STATUSES = [
-  { id: 'idea', label: 'Idea' },
-  { id: 'collecting', label: 'Collecting evidence' },
-  { id: 'ready', label: 'Ready' }
+  { id: 'idea', label: 'Supporting' },
+  { id: 'collecting', label: 'Documentation in progress' },
+  { id: 'ready', label: 'Documented' }
 ];
 const INVITE_TYPES = [
   { id: 'journal-review', label: 'Journal peer review' },
@@ -557,9 +559,9 @@ function renderStats() {
   const stat = (num, lbl, extra, cls) => h('div', { class: 'stat' + (cls ? ' ' + cls : '') }, h('div', { class: 'num' }, num), h('div', { class: 'lbl' }, lbl), extra || null);
   const meter = h('div', { class: 'meter', role: 'img', 'aria-label': `${n} of 3 required criteria covered` }, h('span', { style: `width:${pct}%` }));
   $('#stats').replaceChildren(
-    stat(`${n}/3`, n >= 3 ? 'Minimum criteria met' : 'Required criteria covered', meter, 'goal'),
-    stat(String(items.length), 'Evidence entries'),
-    stat(String(ready.length), 'Marked ready'),
+    stat(`${n}`, n >= 3 ? `Criteria documented (3 required)` : `Criteria documented, of 3 required`, meter, 'goal'),
+    stat(String(items.length), 'Evidence items'),
+    stat(String(ready.length), 'Fully documented'),
     stat(String(items.filter(i => i.criterion === 'judging').length + visibleInvites().length), 'Judging & reviews'),
     stat(String(items.filter(i => i.criterion === 'authorship').length), 'Publications'));
 }
@@ -595,13 +597,13 @@ function evidenceDetail(i) {
     imgs.length ? h('div', { class: 'gallery' }, imgs.map(f => h('a', { href: f.path, target: '_blank', rel: 'noopener', title: f.name },
       h('img', { src: f.path, alt: `Preview of ${f.name}`, loading: 'lazy' })))) : null,
     i.summary ? h('p', {}, i.summary) : null,
-    i.impact ? h('div', { class: 'why' }, h('strong', {}, 'Why it matters'), i.impact) : null,
+    i.impact ? h('div', { class: 'why' }, h('strong', {}, 'Significance'), i.impact) : null,
     docs.length || (i.links || []).length ? h('div', { class: 'card-foot' },
       ...docs.map(f => h('button', { type: 'button', class: 'chip', title: `${f.name} (${fmtSize(f.size)})`, onclick: () => openFile(f, false) },
         (/pdf$/i.test(f.name) ? '📄 ' : isImg(f) ? '🖼️ ' : '📎 ') + f.name)),
       ...(i.links || []).map(l => safeUrl(l) ? h('a', { class: 'chip', href: l, target: '_blank', rel: 'noopener noreferrer' }, '🔗 ' + host(l)) : h('span', { class: 'chip' }, l))) : null,
     i.tags && i.tags.length ? h('div', { class: 'tags' }, i.tags.map(t => h('span', { class: 'tag' }, '#' + t))) : null,
-    i.repo ? null : h('div', { class: 'actions no-print' },
+    i.repo ? null : h('div', { class: 'actions no-print owner-only' },
       h('button', { type: 'button', onclick: () => openForm(i) }, 'Edit'),
       h('button', { type: 'button', class: 'danger', onclick: () => removeItem(i) }, 'Delete')));
 }
@@ -671,8 +673,8 @@ function renderCriteria() {
         h('ul', { class: 'mini-list', 'aria-label': 'Judging invitations' }, judgingInv.map(miniInvite))
       ] : null,
       h('div', { class: 'actions no-print' },
-        h('button', { type: 'button', class: 'primary', onclick: () => openForm(null, c.id) }, `+ Add to ${c.name}`),
-        c.id === 'judging' ? h('button', { type: 'button', onclick: () => openInviteForm(null) }, '+ Add invitation') : null));
+        h('button', { type: 'button', class: 'primary owner-only', onclick: () => openForm(null, c.id) }, `+ Add to ${c.name}`),
+        c.id === 'judging' ? h('button', { type: 'button', class: 'owner-only', onclick: () => openInviteForm(null) }, '+ Add invitation') : null));
 
     const [icon, color] = look(c.id);
     const total = all.length + judgingInv.length;
@@ -687,25 +689,25 @@ function renderCriteria() {
           h('span', { class: 'crit-desc' }, c.desc),
           h('span', { class: 'crit-bar', 'aria-hidden': 'true' }, h('span', { style: `width:${total ? Math.round(ready / total * 100) : 0}%` }))),
         h('span', { class: 'crit-stats' },
-          h('span', { class: 'crit-count' }, String(total), h('small', {}, `${ready} ready`)),
-          isMet ? h('span', { class: 'crit-badge' }, '✓ Covered') : null,
+          h('span', { class: 'crit-count' }, String(total), h('small', {}, `${ready} documented`)),
+          isMet ? h('span', { class: 'crit-badge' }, '✓ Documented') : null,
           h('span', { class: 'chev', 'aria-hidden': 'true' }))),
       h('div', { class: 'crit-panel', id: panelId, role: 'region', 'aria-label': `${c.name} details` },
         h('div', { class: 'crit-inner' }, body)));
     el.querySelector('.crit-panel').inert = !open;
     grid.append(el);
   }
-  $('#count').textContent = active ? `${shown} matching ${shown === 1 ? 'entry' : 'entries'} in ${tilesShown} ${tilesShown === 1 ? 'criterion' : 'criteria'}` : `${items.length} entries · click a criterion, then an entry to see its evidence`;
+  $('#count').textContent = active ? `${shown} matching ${shown === 1 ? 'entry' : 'entries'} in ${tilesShown} ${tilesShown === 1 ? 'criterion' : 'criteria'}` : `${items.length} items · select a criterion, then an item, to view its evidence`;
   // 10 segments; the first 3 mark the regulatory minimum.
   $('#progress').style.gridTemplateColumns = `repeat(${NCRIT()}, 1fr)`;
   $('#progress').replaceChildren(...Array.from({ length: NCRIT() }, (_, k) =>
     h('span', { class: (k < met ? 'on' : '') + (k < 3 ? ' req' : '') })));
   const s = $('#met');
-  s.textContent = `${met} of ${NCRIT()} criteria have evidence marked ready`;
+  s.textContent = `Documented evidence for ${met} of ${NCRIT()} criteria`;
   s.className = 'met-summary' + (met >= 3 ? ' ok' : '');
   $('#met-note').textContent = met >= 3
-    ? 'At least 3 criteria covered. Keep strengthening for the final-merits review.'
-    : `EB-1A needs evidence for at least 3 criteria. ${3 - met} more to go.`;
+    ? 'EB-1A requires evidence for at least 3 of the regulatory criteria.'
+    : 'EB-1A requires evidence for at least 3 of the regulatory criteria.';
 }
 
 async function updateStorage() {
@@ -1062,7 +1064,10 @@ async function importBackup(e) {
 }
 
 // ---------- Init ----------
+// Owner tools (add, import, export, edit) appear only when the page is opened with ?edit.
+const OWNER = new URLSearchParams(location.search).has('edit');
 async function init() {
+  document.body.classList.toggle('owner', OWNER);
   const critOpts = CRITERIA.map(c => h('option', { value: c.id }, c.name));
   $('#e-crit').append(...critOpts);
   $('#e-status').append(...STATUSES.map(s => h('option', { value: s.id }, s.label)));
