@@ -1243,7 +1243,8 @@
       "summary": "Talk at DevOpsDays Dallas 2025 (Plano Event Center, 17-18 September 2025). Photos of you presenting on the main stage and your slide deck are attached. The deck introduces you as an AWS Cloud Support Engineer and certified Deployment Services SME who has worked on 500+ CloudFormation cases with 500+ companies.",
       "impact": "Invited or selected conference talks support Original contributions (others adopting your approach) and the final-merits review. Add the acceptance email from the organizers, the published agenda showing your session, and any recording or attendance numbers.",
       "links": [
-        "https://devopsdays.org/events/2025-dallas/welcome/"
+        "https://devopsdays.org/events/2025-dallas/welcome/",
+        "https://www.digitaljournal.com/article/at-devopsdays-dallas-2025-nihar-karras-talk-cut-through-the-noise-why-infrastructure-is-only-half-the-battle/"
       ],
       "tags": [
         "speaker",
@@ -1315,16 +1316,19 @@
       "criterion": "contributions",
       "status": "collecting",
       "date": "",
-      "summary": "You wrote an AWS Knowledge Center (re:Post) article on troubleshooting Elastic Beanstalk environments in a non-operational state, and took part in the related video shoot (Oct 2025). Your usage screenshots come from an internal Amazon dashboard, so they are kept private.",
-      "impact": "Strong candidate for Original contributions if you can show adoption: get public page-view or helpfulness numbers, or a letter from an AWS leader stating views and the reduction in support cases. Add the public article URL here.",
-      "links": [],
+      "summary": "You wrote the AWS Knowledge Center (re:Post) article on troubleshooting Elastic Beanstalk environments in a non-operational state, and took part in the related video shoot (Oct 2025). Your usage screenshots come from an internal Amazon dashboard, so they are kept private. Public URL: repost.aws/knowledge-center/elastic-beanstalk-invalid-state. It covers recovering Elastic Beanstalk environments when the underlying CloudFormation stack is CREATE_FAILED, UPDATE_ROLLBACK_FAILED or DELETE_FAILED.",
+      "impact": "The public page does not show an author name, so you need a letter from your AWS manager or the Knowledge Center team confirming you wrote it, ideally with view counts and how many support cases it deflects. With that, it is a strong Original contributions item (widely used guidance for AWS customers).",
+      "links": [
+        "https://repost.aws/knowledge-center/elastic-beanstalk-invalid-state"
+      ],
       "tags": [
         "AWS",
         "Knowledge Center",
         "Elastic Beanstalk",
         "article"
       ],
-      "files": []
+      "files": [],
+      "group": "Published technical content"
     },
     {
       "id": "ismac-2025-ieee-paper",
@@ -1803,6 +1807,25 @@
         }
       ],
       "group": "Training badges and courses"
+    },
+    {
+      "id": "digital-journal-devopsdays-2025",
+      "title": "Digital Journal: 'At DevOpsDays Dallas 2025, Nihar Karra's talk cut through the noise: Why infrastructure is only half the battle'",
+      "criterion": "press",
+      "group": "Articles about you",
+      "status": "collecting",
+      "date": "2025-12-01",
+      "summary": "Feature article in Digital Journal about your DevOpsDays Dallas 2025 main-stage talk. It describes DevOpsDays Dallas as highly selective, summarizes your three real-world case studies (ownership confusion, knowledge silos, governance gaps) and your framework for Infrastructure as Code adoption, and notes your work supporting 500+ companies on CloudFormation and modernization work at American Airlines and Walmart.",
+      "impact": "Caution: the page carries the line 'Opinions expressed by Digital Journal contributors are their own', which marks contributor (often paid PR) content. USCIS gives little weight to paid or self-arranged coverage, and the criterion needs material about you in major media written by independent staff. Keep it, but look for independent coverage too. Add the publication date and author name.",
+      "links": [
+        "https://www.digitaljournal.com/article/at-devopsdays-dallas-2025-nihar-karras-talk-cut-through-the-noise-why-infrastructure-is-only-half-the-battle/"
+      ],
+      "tags": [
+        "media",
+        "Digital Journal",
+        "DevOpsDays"
+      ],
+      "files": []
     }
   ],
   "invites": []

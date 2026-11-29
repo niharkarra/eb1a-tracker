@@ -404,7 +404,7 @@ const look = id => CRIT_LOOK[id] || CRIT_LOOK.other;
 const GROUP_ORDER = ['Conference papers', 'Journal articles', 'Book chapters', 'Preprints and self-published', 'Online technical writing',
   'Journal peer review', 'Conference and workshop peer review', 'Book manuscript review', 'Professional panels', 'Industry awards judging',
   'Hackathon and competition judging', 'External awards', 'American Airlines Special Recognition', 'Amazon / AWS awards', 'Professional memberships', 'Certifications',
-  'Training badges and courses', 'Talks and media', 'Community and volunteering'];
+  'Training badges and courses', 'Talks and media', 'Community and volunteering', 'Articles about you', 'Published technical content'];
 function groupedList(list, c) {
   const groups = new Map();
   for (const i of list) { const g = i.group || ''; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(i); }
