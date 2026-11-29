@@ -1974,6 +1974,27 @@
         "Kubernetes"
       ],
       "files": []
+    },
+    {
+      "id": "aws-kc-beanstalk-php-sqlsrv",
+      "title": "AWS Knowledge Center article: 'How do I resolve the PHP fatal error when deploying an application on an Elastic Beanstalk PHP platform that connects to a Microsoft SQL Server database?'",
+      "criterion": "contributions",
+      "group": "Published technical content",
+      "status": "collecting",
+      "date": "",
+      "summary": "Official AWS Knowledge Center article on fixing 'Call to undefined function sqlsrv_connect()' on Elastic Beanstalk PHP platforms. It provides an .ebextensions configuration script that installs the Microsoft ODBC driver, mssql-tools, and the SQLSRV/PDO_SQLSRV PHP extensions on Amazon Linux 1 and 2 instances. The public page does not show an author name.",
+      "impact": "Knowledge Center articles are official AWS guidance used by many customers. To use it for Original contributions, get a letter from your AWS manager or the Knowledge Center team confirming you wrote it, ideally with page views and the number of support cases it helped resolve.",
+      "links": [
+        "https://repost.aws/knowledge-center/elastic-beanstalk-deployment-php-sql"
+      ],
+      "tags": [
+        "AWS",
+        "Knowledge Center",
+        "Elastic Beanstalk",
+        "PHP",
+        "SQL Server"
+      ],
+      "files": []
     }
   ],
   "invites": []
