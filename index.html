@@ -145,6 +145,8 @@
   .tl-item { --c: var(--accent); display: grid; grid-template-columns: 44px 1fr; gap: 14px; position: relative; }
   .tl-item:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 48px; bottom: -14px; width: 2px; background: var(--border); }
   .tl-logo { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; font-size: .85rem; color: #fff; background: var(--c); }
+  .tl-logo.has-img { background: #fff; border: 1px solid var(--border); overflow: hidden; }
+  .tl-logo img { width: 30px; height: 30px; object-fit: contain; }
   .tl-role { font-weight: 700; font-size: 1rem; }
   .tl-org { font-size: .9rem; }
   .tl-when { font-size: .82rem; color: var(--muted); margin-top: 1px; }
@@ -153,6 +155,9 @@
   .cert-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
   .cert-list li { display: flex; flex-direction: column; padding: 8px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: .9rem; }
   .cert-list span { font-size: .8rem; color: var(--muted); }
+  .cert-list li.has-logo { flex-direction: row; align-items: center; gap: 12px; }
+  .cert-list li.has-logo > div { display: flex; flex-direction: column; }
+  .cert-list li.has-logo > img { width: 28px; height: 28px; object-fit: contain; border-radius: 6px; background: #fff; padding: 2px; flex: none; }
   .about-p { margin: 0; font-size: .9rem; }
   @media (max-width: 820px) { .about-grid { grid-template-columns: 1fr; } }
   .crit-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
@@ -344,7 +349,7 @@
         <h3 class="about-sub">Professional experience</h3>
         <ol class="timeline">
           <li class="tl-item" style="--c:#ff9900">
-            <span class="tl-logo" aria-hidden="true">aws</span>
+            <span class="tl-logo has-img" aria-hidden="true"><img src="assets/logos/aws.png" alt=""></span>
             <div>
               <div class="tl-role">Cloud Support Engineer II</div>
               <div class="tl-org">Amazon Web Services · Dallas–Fort Worth, Texas</div>
@@ -352,7 +357,7 @@
             </div>
           </li>
           <li class="tl-item" style="--c:#0078d2">
-            <span class="tl-logo" aria-hidden="true">AA</span>
+            <span class="tl-logo has-img" aria-hidden="true"><img src="assets/logos/aa.png" alt=""></span>
             <div>
               <div class="tl-role">Senior DevSecOps Engineer</div>
               <div class="tl-org">American Airlines · Fort Worth, Texas (through Sapphire Software Solutions)</div>
@@ -368,7 +373,7 @@
             </div>
           </li>
           <li class="tl-item" style="--c:#0071ce">
-            <span class="tl-logo" aria-hidden="true">W</span>
+            <span class="tl-logo has-img" aria-hidden="true"><img src="assets/logos/walmart.png" alt=""></span>
             <div>
               <div class="tl-role">Technology Lead / Release Manager, DevOps</div>
               <div class="tl-org">Walmart · Bentonville, Arkansas (through Infosys)</div>
@@ -376,7 +381,7 @@
             </div>
           </li>
           <li class="tl-item" style="--c:#64748b">
-            <span class="tl-logo" aria-hidden="true">SW</span>
+            <span class="tl-logo has-img" aria-hidden="true"><img src="assets/logos/smartworks.png" alt=""></span>
             <div>
               <div class="tl-role">Programmer Intern</div>
               <div class="tl-org">SmartWorks, LLC</div>
@@ -402,11 +407,11 @@
       <div class="about-card">
         <h3 class="about-sub">Certifications</h3>
         <ul class="cert-list">
-          <li><strong>AWS Certified DevOps Engineer – Professional</strong><span>Amazon Web Services · 2023</span></li>
-          <li><strong>Certified Kubernetes Administrator (CKA)</strong><span>The Linux Foundation · 2023</span></li>
-          <li><strong>Certified Kubernetes Application Developer (CKAD)</strong><span>The Linux Foundation · 2023</span></li>
-          <li><strong>Elastic Beanstalk Subject Matter Expert</strong><span>AWS Support Engineering · 2025</span></li>
-          <li><strong>Red Hat Certified Specialist in Ansible Automation</strong><span>Linux Academy</span></li>
+          <li class="has-logo"><img src="assets/logos/aws.png" alt=""><div><strong>AWS Certified DevOps Engineer – Professional</strong><span>Amazon Web Services · 2023</span></div></li>
+          <li class="has-logo"><img src="assets/logos/linuxfoundation.png" alt=""><div><strong>Certified Kubernetes Administrator (CKA)</strong><span>The Linux Foundation · 2023</span></div></li>
+          <li class="has-logo"><img src="assets/logos/linuxfoundation.png" alt=""><div><strong>Certified Kubernetes Application Developer (CKAD)</strong><span>The Linux Foundation · 2023</span></div></li>
+          <li class="has-logo"><img src="assets/logos/aws.png" alt=""><div><strong>Elastic Beanstalk Subject Matter Expert</strong><span>AWS Support Engineering · 2025</span></div></li>
+          <li class="has-logo"><img src="assets/logos/redhat.png" alt=""><div><strong>Red Hat Certified Specialist in Ansible Automation</strong><span>Linux Academy</span></div></li>
         </ul>
         <h3 class="about-sub">Memberships</h3>
         <p class="about-p">IEEE Senior Member (Dallas Section, Region 5) · IAENG member · IEEE Computer Society TCSE</p>
