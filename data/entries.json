@@ -1834,8 +1834,8 @@
       "criterion": "contributions",
       "group": "Published technical content",
       "status": "collecting",
-      "date": "",
-      "summary": "Explains how to bind a Kiro profile to a member account's IAM Identity Center when Kiro auto-selects the organization-level instance with no toggle: delete the existing profile, recreate it using an account-level Identity Center user, then verify the instance ID. 3-minute read. Written by Nihar Karra. Add a screenshot showing the byline, publish date and view count.",
+      "date": "2026-11-22",
+      "summary": "Explains how to bind a Kiro profile to a member account's IAM Identity Center when Kiro auto-selects the organization-level instance with no toggle: delete the existing profile, recreate it using an account-level Identity Center user, then verify the instance ID. 3-minute read. Byline confirmed: published by Nihar (AWS Support Engineer badge) about 22 Nov 2026; 83 views as of 28 Nov 2026 (screenshot attached).",
       "impact": "re:Post articles show you sharing original solutions that AWS customers rely on. They support Original contributions best when you can show reach: add a screenshot of the article showing you as author, its view count and votes, and any customer or AWS feedback. Note: re:Post is AWS's community platform, so it is unlikely to count as a professional journal for Scholarly articles.",
       "links": [
         "https://repost.aws/articles/ARnoDSUFAgQkCRquMNCrRGvw/how-to-configure-kiro-with-an-account-level-iam-identity-center-when-an-organization-level-instance-exists"
@@ -1847,7 +1847,14 @@
         "IAM Identity Center",
         "author"
       ],
-      "files": []
+      "files": [
+        {
+          "name": "rePost-Kiro-Account-Level-IdC-Byline-2026-11-28.png",
+          "type": "image/png",
+          "size": 239960,
+          "path": "evidence/contributions/rePost-Kiro-Account-Level-IdC-Byline-2026-11-28.png"
+        }
+      ]
     },
     {
       "id": "repost-kiro-redirect-q-developer",
