@@ -1531,6 +1531,23 @@
         "systematic review"
       ],
       "files": []
+    },
+    {
+      "id": "aws-employment-evl",
+      "title": "Cloud Support Engineer II (CDA), Amazon Web Services, since July 2020",
+      "criterion": "salary",
+      "status": "collecting",
+      "date": "2026-11-08",
+      "summary": "Per your Amazon employment verification letter (8 Nov 2026): regular full-time, salaried employee of Amazon Web Services, Inc. since 20 July 2020 (over 6 years), business title Cloud Support Eng. II (CDA), 40 hours a week, working virtually from Texas. The letter itself and its salary, employee ID and address are kept private and are not stored in this repo.",
+      "impact": "For High remuneration, USCIS compares your total pay to others in the same role and region. Base salary alone is often not enough: add total compensation (base plus RSU vests and bonus, e.g. from W-2s) and compare it with BLS/OES wage data and Levels.fyi for Cloud Support / Solutions roles in Dallas-Fort Worth. If total pay is not clearly in the top tier, this criterion is weak; the letter still documents your role for Original contributions and Leading/critical role narratives.",
+      "links": [],
+      "tags": [
+        "employment",
+        "Amazon",
+        "AWS",
+        "remuneration"
+      ],
+      "files": []
     }
   ],
   "invites": []
