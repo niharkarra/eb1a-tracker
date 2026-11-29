@@ -791,14 +791,12 @@ function renderStats() {
   };
   const critName = i => critById(i.criterion).name;
   const judging = items.filter(i => i.criterion === 'judging'), pubs = items.filter(i => i.criterion === 'authorship');
-  const metList = CRITERIA.filter(c => covered.has(c.id));
   $('#stats').replaceChildren(
-    stat(`${n}`, n >= 3 ? `Criteria documented (3 required)` : `Criteria documented, of 3 required`,
-      [meter, metList.length ? h('ul', { class: 'stat-break' }, metList.map(c => h('li', {}, h('span', {}, c.name), h('b', {}, '✓')))) : null], 'goal'),
+    stat(`${n}`, n >= 3 ? `Criteria documented (3 required)` : `Criteria documented, of 3 required`, meter, 'goal'),
     stat(String(items.length), 'Evidence items', breakdown(items, critName)),
-    stat(String(ready.length), 'Fully documented', breakdown(ready, critName)),
-    stat(String(judging.length + visibleInvites().length), 'Judging & reviews', breakdown(judging, i => i.group || 'Other')),
-    stat(String(pubs.length), 'Publications', breakdown(pubs, i => i.group || 'Other')));
+    stat(String(ready.length), 'Fully documented'),
+    stat(String(judging.length + visibleInvites().length), 'Judging & reviews'),
+    stat(String(pubs.length), 'Publications'));
 }
 // Browser-only invitations, minus any whose title already appears in a repo entry (avoids showing the same review twice).
 const norm = s => (s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
