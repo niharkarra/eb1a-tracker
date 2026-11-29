@@ -266,13 +266,16 @@
     },
     {
       "id": "aws-wise-guru-award-2023",
-      "title": "AWS Support Engineering Wise Guru Award",
+      "title": "AWS Support Engineering Wise Guru Award (2023 and 2024)",
       "criterion": "awards",
       "status": "idea",
       "date": "2023-08-11",
-      "summary": "Wise Guru Award issued by AWS Support Engineering (Credly badge, 11 Aug 2023), for engineers who are pivotal in the team's mentoring and training efforts. Earning criteria: dependable mentors, exceptional trainers, boosting new hires' ramp-up.",
+      "summary": "Wise Guru Award issued by AWS Support Engineering (Credly badge, 11 Aug 2023), for engineers who are pivotal in the team's mentoring and training efforts. Earning criteria: dependable mentors, exceptional trainers, boosting new hires' ramp-up. Credly shows you received it twice: 11 Aug 2023 and again 30 Apr 2024.",
       "impact": "Caution: this is an internal company award. The EB-1A Awards criterion needs nationally or internationally recognized prizes for excellence in the field, so it will not count there on its own. Use it to support the Original contributions or Leading/critical role criteria, ideally with a letter describing the work and its impact.",
-      "links": [],
+      "links": [
+        "https://www.credly.com/badges/43b7a99a-49b2-4d8e-ae9e-33388292bef7",
+        "https://www.credly.com/badges/50999e60-8eb8-428f-9369-a6361c702abb"
+      ],
       "tags": [
         "AWS",
         "internal award",
@@ -284,6 +287,12 @@
           "type": "image/png",
           "size": 228607,
           "path": "evidence/awards/AWS-Support-Engineering-Wise-Guru-Award-2023-08-11.png"
+        },
+        {
+          "name": "2024-04-30-Wise-Guru-Award.png",
+          "type": "image/png",
+          "size": 35752,
+          "path": "evidence/other/credly/2024-04-30-Wise-Guru-Award.png"
         }
       ]
     },
@@ -293,9 +302,11 @@
       "criterion": "other",
       "status": "idea",
       "date": "2023-07-11",
-      "summary": "Credly badge issued by Amazon Web Services Training and Certification, 11 July 2023 (expires 11 July 2026).",
-      "impact": "Caution: professional certifications show competence but are not one of the 10 EB-1A criteria. Keep as background for the final-merits review.",
-      "links": [],
+      "summary": "Credly badge issued by Amazon Web Services Training and Certification, 11 July 2023 (expires 11 July 2026). Verified on Credly (issued 2023-07-11, expired 2026-07-11).",
+      "impact": "Caution: professional certifications show competence but are not one of the 10 EB-1A criteria. Keep as background for the final-merits review. This certification has expired; renew it or describe it as held from issue to expiry date.",
+      "links": [
+        "https://www.credly.com/badges/9fda21a2-661e-4388-89aa-b685754cdfe9"
+      ],
       "tags": [
         "AWS",
         "certification"
@@ -306,6 +317,12 @@
           "type": "image/png",
           "size": 305430,
           "path": "evidence/other/AWS-Certified-DevOps-Engineer-Professional-2023-07-11.png"
+        },
+        {
+          "name": "2023-07-11-AWS-Certified-DevOps-Engineer-Professional.png",
+          "type": "image/png",
+          "size": 44226,
+          "path": "evidence/other/credly/2023-07-11-AWS-Certified-DevOps-Engineer-Professional.png"
         }
       ]
     },
@@ -315,9 +332,11 @@
       "criterion": "other",
       "status": "idea",
       "date": "2023-04-18",
-      "summary": "Credly badge issued by The Linux Foundation, 18 April 2023 (expires 18 April 2026). Performance-based, proctored command-line exam.",
-      "impact": "Caution: professional certifications show competence but are not one of the 10 EB-1A criteria. Keep as background for the final-merits review.",
-      "links": [],
+      "summary": "Credly badge issued by The Linux Foundation, 18 April 2023 (expires 18 April 2026). Performance-based, proctored command-line exam. Verified on Credly (issued 2023-04-18, expired 2026-04-18).",
+      "impact": "Caution: professional certifications show competence but are not one of the 10 EB-1A criteria. Keep as background for the final-merits review. This certification has expired; renew it or describe it as held from issue to expiry date.",
+      "links": [
+        "https://www.credly.com/badges/97382521-5749-4e9f-83d9-58987a3fcb77"
+      ],
       "tags": [
         "Kubernetes",
         "Linux Foundation",
@@ -329,6 +348,12 @@
           "type": "image/png",
           "size": 392637,
           "path": "evidence/other/CKA-Certified-Kubernetes-Administrator-2023-04-18.png"
+        },
+        {
+          "name": "2023-04-18-CKA-Certified-Kubernetes-Administrator.png",
+          "type": "image/png",
+          "size": 76540,
+          "path": "evidence/other/credly/2023-04-18-CKA-Certified-Kubernetes-Administrator.png"
         }
       ]
     },
@@ -338,9 +363,11 @@
       "criterion": "other",
       "status": "idea",
       "date": "2023-06-11",
-      "summary": "Credly badge issued by The Linux Foundation, 11 June 2023 (expires 11 June 2026).",
-      "impact": "Caution: professional certifications show competence but are not one of the 10 EB-1A criteria. Keep as background for the final-merits review.",
-      "links": [],
+      "summary": "Credly badge issued by The Linux Foundation, 11 June 2023 (expires 11 June 2026). Verified on Credly (issued 2023-06-11, expired 2026-06-11).",
+      "impact": "Caution: professional certifications show competence but are not one of the 10 EB-1A criteria. Keep as background for the final-merits review. This certification has expired; renew it or describe it as held from issue to expiry date.",
+      "links": [
+        "https://www.credly.com/badges/441a4e64-f14c-4016-a74d-0da871917f48"
+      ],
       "tags": [
         "Kubernetes",
         "Linux Foundation",
@@ -352,6 +379,12 @@
           "type": "image/png",
           "size": 352613,
           "path": "evidence/other/CKAD-Certified-Kubernetes-Application-Developer-2023-06-11.png"
+        },
+        {
+          "name": "2023-06-11-CKAD-Certified-Kubernetes-Application-Developer.png",
+          "type": "image/png",
+          "size": 115243,
+          "path": "evidence/other/credly/2023-06-11-CKAD-Certified-Kubernetes-Application-Developer.png"
         }
       ]
     },
@@ -480,9 +513,11 @@
       "criterion": "awards",
       "status": "idea",
       "date": "2025-05-08",
-      "summary": "Credly badge issued by AWS Support Engineering on 8 May 2025 (Advanced level). Earning criteria: complete the 300-level service learning path, clear a work-evidence review establishing a proven track record, and pass the SME assessment. Also attached: the AWS SME Medal page acknowledging the accreditation.",
+      "summary": "Credly badge issued by AWS Support Engineering on 8 May 2025 (Advanced level). Earning criteria: complete the 300-level service learning path, clear a work-evidence review establishing a proven track record, and pass the SME assessment. Also attached: the AWS SME Medal page acknowledging the accreditation. Verified on Credly (issued 2025-05-08).",
       "impact": "Caution: an internal company accreditation, not a nationally recognized award. Best used to support Original contributions or Leading/critical role (e.g. how your Elastic Beanstalk expertise resolved high-impact customer issues).",
-      "links": [],
+      "links": [
+        "https://www.credly.com/badges/96a9d83e-f413-46b4-9daf-1a7b23ceaad5"
+      ],
       "tags": [
         "AWS",
         "internal award",
@@ -501,6 +536,12 @@
           "type": "image/png",
           "size": 511528,
           "path": "evidence/awards/AWS-SME-Medal-Accreditation-2025.png"
+        },
+        {
+          "name": "2025-05-08-Elastic-Beanstalk-Subject-Matter-Expert.png",
+          "type": "image/png",
+          "size": 82214,
+          "path": "evidence/other/credly/2025-05-08-Elastic-Beanstalk-Subject-Matter-Expert.png"
         }
       ]
     },
@@ -1548,6 +1589,161 @@
         "remuneration"
       ],
       "files": []
+    },
+    {
+      "id": "aws-cloud-practitioner-2020",
+      "title": "AWS Certified Cloud Practitioner",
+      "criterion": "other",
+      "status": "idea",
+      "date": "2020-08-08",
+      "summary": "Credly badge issued by Amazon Web Services Training and Certification on 2020-08-08 (foundational level; recertified, expired 2026-07-11).",
+      "impact": "Foundational certification; background only, not a criterion.",
+      "links": [
+        "https://www.credly.com/badges/8409e425-b1b2-4410-8c31-d60a9d4ee500",
+        "https://www.credly.com/users/nihar-karra"
+      ],
+      "tags": [
+        "AWS",
+        "certification"
+      ],
+      "files": [
+        {
+          "name": "2020-08-08-AWS-Certified-Cloud-Practitioner.png",
+          "type": "image/png",
+          "size": 44876,
+          "path": "evidence/other/credly/2020-08-08-AWS-Certified-Cloud-Practitioner.png"
+        }
+      ]
+    },
+    {
+      "id": "aws-training-govcloud-2024",
+      "title": "AWS Partner: AWS GovCloud (US) Essentials (training badge)",
+      "criterion": "other",
+      "status": "idea",
+      "date": "2024-12-04",
+      "summary": "Credly training badge issued by Amazon Web Services Training and Certification on 2024-12-04.",
+      "impact": "AWS training badge; background only, not a criterion.",
+      "links": [
+        "https://www.credly.com/badges/133a1399-eed9-4378-a77d-814dfc54f13e",
+        "https://www.credly.com/users/nihar-karra"
+      ],
+      "tags": [
+        "AWS",
+        "training",
+        "Credly"
+      ],
+      "files": [
+        {
+          "name": "2024-12-04-AWS-Partner-AWS-GovCloud-US-Essentials-Training-Badge.png",
+          "type": "image/png",
+          "size": 56190,
+          "path": "evidence/other/credly/2024-12-04-AWS-Partner-AWS-GovCloud-US-Essentials-Training-Badge.png"
+        }
+      ]
+    },
+    {
+      "id": "aws-training-technical-accredited-2024",
+      "title": "AWS Partner: Technical Accredited (training badge)",
+      "criterion": "other",
+      "status": "idea",
+      "date": "2024-12-07",
+      "summary": "Credly training badge issued by Amazon Web Services Training and Certification on 2024-12-07.",
+      "impact": "AWS training badge; background only, not a criterion.",
+      "links": [
+        "https://www.credly.com/badges/594c269b-8bf0-44db-bbe9-66790cc6c437",
+        "https://www.credly.com/users/nihar-karra"
+      ],
+      "tags": [
+        "AWS",
+        "training",
+        "Credly"
+      ],
+      "files": [
+        {
+          "name": "2024-12-07-AWS-Partner-Technical-Accredited-Training-Badge.png",
+          "type": "image/png",
+          "size": 51479,
+          "path": "evidence/other/credly/2024-12-07-AWS-Partner-Technical-Accredited-Training-Badge.png"
+        }
+      ]
+    },
+    {
+      "id": "aws-training-genai-essentials-2025",
+      "title": "AWS Partner: Generative AI Essentials (training badge)",
+      "criterion": "other",
+      "status": "idea",
+      "date": "2025-03-27",
+      "summary": "Credly training badge issued by Amazon Web Services Training and Certification on 2025-03-27.",
+      "impact": "AWS training badge; background only, not a criterion.",
+      "links": [
+        "https://www.credly.com/badges/273214fd-e1d1-4d71-94ee-4b26ee685de0",
+        "https://www.credly.com/users/nihar-karra"
+      ],
+      "tags": [
+        "AWS",
+        "training",
+        "Credly"
+      ],
+      "files": [
+        {
+          "name": "2025-03-27-AWS-Partner-Generative-AI-Essentials-Training-Badge.png",
+          "type": "image/png",
+          "size": 54072,
+          "path": "evidence/other/credly/2025-03-27-AWS-Partner-Generative-AI-Essentials-Training-Badge.png"
+        }
+      ]
+    },
+    {
+      "id": "aws-training-eks-2025",
+      "title": "AWS Knowledge: Amazon EKS (training badge)",
+      "criterion": "other",
+      "status": "idea",
+      "date": "2025-06-14",
+      "summary": "Credly training badge issued by Amazon Web Services Training and Certification on 2025-06-14.",
+      "impact": "AWS training badge; background only, not a criterion.",
+      "links": [
+        "https://www.credly.com/badges/75d56404-7af8-44e4-8a10-bcb899ad18a6",
+        "https://www.credly.com/users/nihar-karra"
+      ],
+      "tags": [
+        "AWS",
+        "training",
+        "Credly"
+      ],
+      "files": [
+        {
+          "name": "2025-06-14-AWS-Knowledge-Amazon-EKS-Training-Badge.png",
+          "type": "image/png",
+          "size": 25453,
+          "path": "evidence/other/credly/2025-06-14-AWS-Knowledge-Amazon-EKS-Training-Badge.png"
+        }
+      ]
+    },
+    {
+      "id": "aws-training-genai-technical-2025",
+      "title": "AWS Partner: Generative AI Technical (training badge)",
+      "criterion": "other",
+      "status": "idea",
+      "date": "2025-06-17",
+      "summary": "Credly training badge issued by Amazon Web Services Training and Certification on 2025-06-17.",
+      "impact": "AWS training badge; background only, not a criterion.",
+      "links": [
+        "https://www.credly.com/badges/c8bc984b-24dd-4fe4-9076-ea4ed903bc6d",
+        "https://www.credly.com/users/nihar-karra"
+      ],
+      "tags": [
+        "AWS",
+        "training",
+        "Credly"
+      ],
+      "files": [
+        {
+          "name": "2025-06-17-AWS-Partner-Generative-AI-Technical-Training-Badge.png",
+          "type": "image/png",
+          "size": 52336,
+          "path": "evidence/other/credly/2025-06-17-AWS-Partner-Generative-AI-Technical-Training-Badge.png"
+        }
+      ]
     }
   ],
   "invites": []

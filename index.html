@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- No network access at all: everything stays in this browser. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; frame-src 'self' blob:; object-src 'self' blob:; form-action 'none'; base-uri 'none'">
-<title>EB-1A Evidence Tracker</title>
+<title>Nihar Reddy Karra · EB-1A Evidence Portfolio</title>
 <style>
   :root {
     --bg: #f4f6fb; --surface: #ffffff; --surface-2: #f8f9fc; --text: #111827; --muted: #5b6475;
@@ -42,7 +42,9 @@
   /* ---------- Hero ---------- */
   .hero { background: linear-gradient(135deg, #312e81 0%, #4f46e5 45%, #0ea5e9 100%); color: #fff; padding: 28px 20px 84px; }
   .hero-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; justify-content: space-between; }
-  .hero .sub { color: rgb(255 255 255 / .85); margin-top: 6px; }
+  .hero .sub { color: rgb(255 255 255 / .88); margin-top: 6px; }
+  .hero .sub.small { font-size: .88rem; color: rgb(255 255 255 / .75); margin-top: 2px; }
+  .eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgb(255 255 255 / .8); margin-bottom: 4px; }
   .toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
   .hero .toolbar button { background: rgb(255 255 255 / .14); color: #fff; border-color: rgb(255 255 255 / .28); backdrop-filter: blur(6px); }
   .hero .toolbar button:hover { background: rgb(255 255 255 / .24); }
@@ -98,12 +100,30 @@
   .crit-count small { font-size: .72rem; font-weight: 500; color: var(--muted); display: block; text-align: right; }
   .crit-badge { font-size: .74rem; color: var(--ok-text); background: var(--ok-bg); border-radius: 999px; padding: 2px 9px; font-weight: 650; white-space: nowrap; }
   .chev { width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .25s; margin-top: 2px; }
-  .crit.open .chev { transform: rotate(-135deg); }
-  .crit-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
-  .crit.open .crit-panel { grid-template-rows: 1fr; }
+  .crit.open > .crit-head .chev { transform: rotate(-135deg); }
+  .crit-panel { display: none; }
+  .crit.open .crit-panel { display: block; animation: rise .25s ease both; }
   .crit-inner { overflow: hidden; }
   .crit-body { padding: 4px 18px 18px; border-top: 1px solid var(--border); }
-  .mini-list { list-style: none; margin: 12px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 8px; }
+  .mini-list { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 8px; }
+  .ev { border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); overflow: hidden; transition: border-color .15s, box-shadow .15s; }
+  .ev:hover, .ev.open { border-color: color-mix(in srgb, var(--c) 45%, var(--border)); }
+  .ev.open { box-shadow: var(--shadow-sm); background: var(--surface); }
+  .ev-head { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: none; border-radius: 0; background: transparent; text-align: left; color: var(--text); }
+  .ev-head:hover { background: color-mix(in srgb, var(--c) 6%, transparent); }
+  .ev-title { flex: 1; min-width: 0; font-weight: 600; font-size: .95rem; line-height: 1.4; }
+  .ev-meta { display: flex; gap: 10px; align-items: center; color: var(--muted); font-size: .8rem; white-space: nowrap; }
+  .ev-panel { display: none; }
+  .ev.open .ev-panel { display: block; animation: rise .2s ease both; }
+  .ev-inner { overflow: hidden; }
+  .ev-body { padding: 4px 16px 16px 36px; display: grid; gap: 10px; }
+  .ev-body p { margin: 0; white-space: pre-wrap; font-size: .93rem; }
+  .ev.open .chev { transform: rotate(-135deg); }
+  .gallery { display: flex; gap: 10px; flex-wrap: wrap; }
+  .gallery a { display: block; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface-2); }
+  .gallery img { display: block; height: 170px; max-width: 280px; object-fit: cover; object-position: top; transition: transform .2s; }
+  .gallery a:hover img { transform: scale(1.03); }
+  .crit.hidden-by-filter { display: none; }
   .mini { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); color: var(--text); transition: border-color .15s, background .15s; }
   .mini:hover { border-color: color-mix(in srgb, var(--c) 45%, var(--border)); }
   .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--idea-solid); }
@@ -112,7 +132,7 @@
   .mini-meta { color: var(--muted); font-size: .8rem; white-space: nowrap; }
   .mini-sub { margin: 14px 0 0; font-size: .85rem; color: var(--muted); font-weight: 650; text-transform: uppercase; letter-spacing: .04em; }
   .crit-empty { color: var(--muted); margin: 12px 0; font-style: italic; }
-  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .82rem; color: var(--muted); }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .82rem; color: var(--muted); margin-left: auto; align-self: center; }
   .legend span { display: inline-flex; align-items: center; gap: 6px; }
 
   /* ---------- Tabs & filters ---------- */
@@ -122,6 +142,7 @@
   .filters { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 8px 0 16px; padding: 12px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border: 1px solid var(--border); border-radius: var(--radius); }
   .filters label { display: flex; flex-direction: column; font-size: .78rem; color: var(--muted); gap: 3px; font-weight: 600; }
   .filters input[type=search] { min-width: 240px; }
+  #tab-invites { margin-top: 40px; }
   .section-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 
   /* ---------- Evidence cards ---------- */
@@ -194,7 +215,7 @@
     body { background: #fff; color: #000; }
     .card, .crit { break-inside: avoid; border-color: #999; box-shadow: none !important; transform: none !important; animation: none !important; }
     [role=tabpanel][hidden] { display: block !important; }
-    .crit-panel { grid-template-rows: 1fr !important; }
+    .crit-panel, .ev-panel { display: block !important; }
     .clamp { -webkit-line-clamp: unset; }
     #list, #inv-list { grid-template-columns: 1fr; }
   }
@@ -204,8 +225,10 @@
 <header class="hero">
   <div class="hero-inner">
     <div>
-      <h1>EB-1A Evidence Tracker</h1>
-      <div class="sub">Every contribution, review, award and publication in one place, organized by criterion.</div>
+      <div class="eyebrow">EB-1A Evidence Portfolio</div>
+      <h1>Nihar Reddy Karra</h1>
+      <div class="sub">Cloud Support Engineer II, Amazon Web Services · Dallas–Fort Worth, Texas</div>
+      <div class="sub small">Nihar's personal record of judging, publications, awards and contributions, organized by the EB-1A criteria.</div>
     </div>
     <div class="toolbar">
       <button type="button" class="primary" id="btn-add">+ Add entry</button>
@@ -229,33 +252,22 @@
       </div>
     </div>
     <div id="progress" class="progress" aria-hidden="true"></div>
-    <div class="legend" aria-hidden="true"><span><i class="dot ready"></i>Ready</span><span><i class="dot collecting"></i>Collecting evidence</span><span><i class="dot idea"></i>Idea</span></div>
-    <div id="criteria" class="criteria" style="margin-top:12px"></div>
-  </section>
-
-  <div class="tabs no-print" role="tablist" aria-label="Sections">
-    <button type="button" role="tab" id="tab-btn-contrib" aria-controls="tab-contrib" aria-selected="true">Contributions &amp; evidence</button>
-    <button type="button" role="tab" id="tab-btn-invites" aria-controls="tab-invites" aria-selected="false" tabindex="-1">Invitations <span id="inv-tab-count" class="badge"></span></button>
-  </div>
-
-  <section id="tab-contrib" role="tabpanel" aria-labelledby="tab-btn-contrib">
-    <h2 id="list-heading">Contributions &amp; evidence</h2>
-    <div class="filters">
-      <label>Search <input type="search" id="f-q" placeholder="Title, notes, tags…"></label>
-      <label>Criterion <select id="f-crit"><option value="">All criteria</option></select></label>
+    <div class="filters no-print">
+      <label>Search evidence <input type="search" id="f-q" placeholder="Title, notes, tags, file names…"></label>
       <label>Status <select id="f-status"><option value="">All statuses</option></select></label>
-      <button type="button" id="f-clear">Clear filters</button>
+      <button type="button" id="f-clear">Clear</button>
       <span id="count" class="muted" aria-live="polite"></span>
+      <span class="legend" aria-hidden="true"><span><i class="dot ready"></i>Ready</span><span><i class="dot collecting"></i>Collecting evidence</span><span><i class="dot idea"></i>Idea</span></span>
     </div>
-    <ul id="list"></ul>
+    <div id="criteria" class="criteria"></div>
   </section>
 
-  <section id="tab-invites" role="tabpanel" aria-labelledby="tab-btn-invites" hidden>
+  <section id="tab-invites" aria-labelledby="inv-heading">
     <div class="section-head">
-      <h2>Invitations</h2>
+      <h2 id="inv-heading">Invitations <span id="inv-tab-count" class="badge"></span></h2>
       <button type="button" class="primary no-print" id="btn-add-invite">+ Add invitation</button>
     </div>
-    <p class="muted">Peer-review, judging, program-committee, panel and speaking invitations. Completed reviews and judging count toward the <strong>Judging</strong> criterion.</p>
+    <p class="muted">Invitations you add in this browser (stored only here). Peer-review, judging, program-committee, panel and speaking invitations. Completed reviews and judging count toward the <strong>Judging</strong> criterion.</p>
     <p id="inv-summary" class="met-summary ok" role="status"></p>
     <div class="filters">
       <label>Search <input type="search" id="i-q" placeholder="Title, journal, publisher…"></label>
@@ -515,7 +527,7 @@ async function refresh() {
   invites = [...await getAll('invites'), ...repoInvites];
   render();
 }
-function render() { renderStats(); renderCriteria(); renderList(); renderInvites(); updateStorage(); }
+function render() { renderStats(); renderCriteria(); renderInvites(); updateStorage(); }
 
 // Headline numbers in the hero cards.
 function renderStats() {
@@ -549,15 +561,50 @@ function toggleCrit(id, el) {
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const byDateDesc = (a, b, k) => (b[k] || '').localeCompare(a[k] || '') || b.updatedAt - a.updatedAt;
 
+const openItems = new Set();
+const isImg = f => /\.(png|jpe?g|gif|webp)$/i.test(f.path || f.name || '');
+
+// Full evidence for one entry, shown when its row is expanded.
+function evidenceDetail(i) {
+  const imgs = (i.files || []).filter(f => f.path && isImg(f));
+  const docs = (i.files || []).filter(f => !imgs.includes(f));
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+  return h('div', { class: 'ev-body' },
+    imgs.length ? h('div', { class: 'gallery' }, imgs.map(f => h('a', { href: f.path, target: '_blank', rel: 'noopener', title: f.name },
+      h('img', { src: f.path, alt: `Preview of ${f.name}`, loading: 'lazy' })))) : null,
+    i.summary ? h('p', {}, i.summary) : null,
+    i.impact ? h('div', { class: 'why' }, h('strong', {}, 'Why it matters'), i.impact) : null,
+    docs.length || (i.links || []).length ? h('div', { class: 'card-foot' },
+      ...docs.map(f => h('button', { type: 'button', class: 'chip', title: `${f.name} (${fmtSize(f.size)})`, onclick: () => openFile(f, false) },
+        (/pdf$/i.test(f.name) ? '📄 ' : isImg(f) ? '🖼️ ' : '📎 ') + f.name)),
+      ...(i.links || []).map(l => safeUrl(l) ? h('a', { class: 'chip', href: l, target: '_blank', rel: 'noopener noreferrer' }, '🔗 ' + host(l)) : h('span', { class: 'chip' }, l))) : null,
+    i.tags && i.tags.length ? h('div', { class: 'tags' }, i.tags.map(t => h('span', { class: 'tag' }, '#' + t))) : null,
+    i.repo ? null : h('div', { class: 'actions no-print' },
+      h('button', { type: 'button', onclick: () => openForm(i) }, 'Edit'),
+      h('button', { type: 'button', class: 'danger', onclick: () => removeItem(i) }, 'Delete')));
+}
+
 function miniEntry(i) {
   const nFiles = (i.files || []).length;
-  return h('li', { class: 'mini' },
-    h('span', { class: 'dot ' + i.status, title: statusLabel(i.status), 'aria-label': statusLabel(i.status), role: 'img' }),
-    h('span', { class: 'mini-title' }, i.title),
-    i.date ? h('span', { class: 'mini-meta' }, fmtDate(i.date)) : null,
-    nFiles ? h('span', { class: 'mini-meta' }, '📎 ' + nFiles) : null,
-    i.repo ? h('span', { class: 'mini-meta' }, '📁 repo')
-      : h('button', { type: 'button', class: 'link no-print', 'aria-label': `Edit ${i.title}`, onclick: () => openForm(i) }, 'Edit'));
+  const id = 'ev-' + i.id.replace(/[^\w-]/g, '');
+  const open = openItems.has(i.id);
+  const li = h('li', { class: 'ev' + (open ? ' open' : '') });
+  const panel = h('div', { class: 'ev-panel', id, role: 'region', 'aria-label': i.title }, h('div', { class: 'ev-inner' }, evidenceDetail(i)));
+  panel.inert = !open;
+  li.append(
+    h('button', { type: 'button', class: 'ev-head', 'aria-expanded': String(open), 'aria-controls': id, onclick: e => {
+        const now = !openItems.has(i.id);
+        now ? openItems.add(i.id) : openItems.delete(i.id);
+        li.classList.toggle('open', now); e.currentTarget.setAttribute('aria-expanded', String(now)); panel.inert = !now;
+      } },
+      h('span', { class: 'dot ' + i.status, title: statusLabel(i.status), 'aria-label': statusLabel(i.status), role: 'img' }),
+      h('span', { class: 'ev-title' }, i.title),
+      h('span', { class: 'ev-meta' },
+        i.date ? h('span', {}, fmtDate(i.date)) : null,
+        nFiles ? h('span', { title: `${nFiles} file(s)` }, '📎 ' + nFiles) : null,
+        h('span', { class: 'chev', 'aria-hidden': 'true' }))),
+    panel);
+  return li;
 }
 
 function miniInvite(v) {
@@ -576,22 +623,28 @@ function renderCriteria() {
   const grid = $('#criteria');
   grid.replaceChildren();
   let met = 0;
+  const q = filter.q.trim().toLowerCase(), active = !!(q || filter.status);
+  const match = i => (!filter.status || i.status === filter.status)
+    && (!q || [i.title, i.summary, i.impact, (i.tags || []).join(' '), (i.links || []).join(' '), (i.files || []).map(f => f.name).join(' ')].join(' ').toLowerCase().includes(q));
+  let shown = 0, tilesShown = 0;
   for (const c of CRITERIA) {
-    const list = items.filter(i => i.criterion === c.id).sort((a, b) => byDateDesc(a, b, 'date'));
+    const all = items.filter(i => i.criterion === c.id);
+    const list = all.filter(match).sort((a, b) => byDateDesc(a, b, 'date'));
     const judgingInv = c.id === 'judging'
       ? invites.filter(v => JUDGING_TYPES.has(v.type)).sort((a, b) => byDateDesc(a, b, 'received')) : [];
     const reviews = judgingInv.filter(v => v.response === 'completed').length;
-    const ready = list.filter(i => i.status === 'ready').length + reviews;
+    const ready = all.filter(i => i.status === 'ready').length + reviews;
     const counts = c.id !== 'other';
     const isMet = counts && ready > 0;
     if (isMet) met++;
-    const open = openCrit.has(c.id);
+    const open = openCrit.has(c.id) || (active && list.length > 0);
+    shown += list.length; if (!active || list.length) tilesShown++;
     const panelId = 'crit-panel-' + c.id;
 
     const body = h('div', { class: 'crit-body' },
       h('p', { class: 'muted' }, c.desc),
       list.length ? h('ul', { class: 'mini-list', 'aria-label': `${c.name} entries` }, list.map(miniEntry))
-        : h('p', { class: 'crit-empty' }, 'No entries for this criterion yet.'),
+        : h('p', { class: 'crit-empty' }, active ? 'No matching entries.' : 'No entries for this criterion yet.'),
       judgingInv.length ? [
         h('p', { class: 'mini-sub' }, `From Invitations (${reviews} completed count as ready)`),
         h('ul', { class: 'mini-list', 'aria-label': 'Judging invitations' }, judgingInv.map(miniInvite))
@@ -601,8 +654,8 @@ function renderCriteria() {
         c.id === 'judging' ? h('button', { type: 'button', onclick: () => openInviteForm(null) }, '+ Add invitation') : null));
 
     const [icon, color] = look(c.id);
-    const total = list.length + judgingInv.length;
-    const el = h('div', { class: 'crit' + (isMet ? ' met' : '') + (open ? ' open' : ''), style: `--c:${color}` },
+    const total = all.length + judgingInv.length;
+    const el = h('div', { class: 'crit' + (isMet ? ' met' : '') + (open ? ' open' : '') + (active && !list.length ? ' hidden-by-filter' : ''), style: `--c:${color}` },
       h('button', {
         type: 'button', class: 'crit-head', 'aria-expanded': String(open), 'aria-controls': panelId,
         onclick: () => toggleCrit(c.id, el)
@@ -621,6 +674,7 @@ function renderCriteria() {
     el.querySelector('.crit-panel').inert = !open;
     grid.append(el);
   }
+  $('#count').textContent = active ? `${shown} matching ${shown === 1 ? 'entry' : 'entries'} in ${tilesShown} ${tilesShown === 1 ? 'criterion' : 'criteria'}` : `${items.length} entries · click a criterion, then an entry to see its evidence`;
   // 10 segments; the first 3 mark the regulatory minimum.
   $('#progress').replaceChildren(...Array.from({ length: 10 }, (_, k) =>
     h('span', { class: (k < met ? 'on' : '') + (k < 3 ? ' req' : '') })));
@@ -630,57 +684,6 @@ function renderCriteria() {
   $('#met-note').textContent = met >= 3
     ? 'At least 3 criteria covered. Keep strengthening for the final-merits review.'
     : `EB-1A needs evidence for at least 3 criteria. ${3 - met} more to go.`;
-}
-
-function renderList() {
-  const q = filter.q.toLowerCase();
-  const list = items
-    .filter(i => (!filter.criterion || i.criterion === filter.criterion)
-      && (!filter.status || i.status === filter.status)
-      && (!q || [i.title, i.summary, i.impact, (i.tags || []).join(' '), (i.links || []).join(' '), (i.files || []).map(f => f.name).join(' ')]
-        .join(' ').toLowerCase().includes(q)))
-    .sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.updatedAt - a.updatedAt);
-  const ul = $('#list');
-  ul.replaceChildren();
-  $('#count').textContent = `Showing ${list.length} of ${items.length}`;
-  if (!list.length) {
-    ul.append(h('li', { class: 'empty' }, items.length ? 'No entries match your filters.' : 'No entries yet. Click "Add entry" to log your first contribution.'));
-    return;
-  }
-  for (const i of list) ul.append(card(i));
-}
-
-function card(i) {
-  const c = critById(i.criterion);
-  const [icon, color] = look(i.criterion);
-  const img = (i.files || []).find(f => f.path && /\.(png|jpe?g|gif|webp)$/i.test(f.path));
-  const docs = (i.files || []).filter(f => f !== img);
-  const summary = i.summary ? h('p', { class: 'clamp' }, i.summary) : null;
-  const more = i.summary && i.summary.length > 220
-    ? h('button', { type: 'button', class: 'link no-print', 'aria-expanded': 'false', onclick: e => {
-        const open = summary.classList.toggle('open');
-        e.target.textContent = open ? 'Show less' : 'Read more';
-        e.target.setAttribute('aria-expanded', String(open));
-      } }, 'Read more') : null;
-  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
-  return h('li', { class: 'card v2', style: `--c:${color}` },
-    img ? h('a', { class: 'card-cover', href: img.path, target: '_blank', rel: 'noopener', 'aria-label': `Open ${img.name}`,
-      style: `background-image:url("${encodeURI(img.path)}")` }) : null,
-    h('div', { class: 'card-body' },
-      h('div', { class: 'card-kicker' }, h('span', { 'aria-hidden': 'true' }, icon), c.name,
-        h('span', { class: 'badge status-' + i.status }, statusLabel(i.status)),
-        i.date ? h('span', { class: 'date' }, fmtDate(i.date)) : null),
-      h('h3', {}, i.title),
-      summary, more,
-      i.impact ? h('div', { class: 'why' }, h('strong', {}, 'Why it matters'), i.impact) : null,
-      h('div', { class: 'card-foot' },
-        ...docs.map(f => h('button', { type: 'button', class: 'chip', title: `${f.name} (${fmtSize(f.size)})`, onclick: () => openFile(f, false) },
-          (/pdf$/i.test(f.name) ? '📄 ' : /\.(png|jpe?g|gif|webp)$/i.test(f.name) ? '🖼️ ' : '📎 ') + f.name)),
-        ...(i.links || []).map(l => safeUrl(l) ? h('a', { class: 'chip', href: l, target: '_blank', rel: 'noopener noreferrer' }, '🔗 ' + host(l)) : h('span', { class: 'chip' }, l))),
-      i.tags && i.tags.length ? h('div', { class: 'tags' }, i.tags.map(t => h('span', { class: 'tag' }, '#' + t))) : null,
-      i.repo ? null : h('div', { class: 'actions no-print' },
-        h('button', { type: 'button', onclick: () => openForm(i) }, 'Edit'),
-        h('button', { type: 'button', class: 'danger', onclick: () => removeItem(i) }, 'Delete'))));
 }
 
 async function updateStorage() {
@@ -833,6 +836,8 @@ function renderInvites() {
   const n = k => invites.filter(v => v.response === k).length;
   const venues = new Set(invites.map(v => (v.venue || '').trim().toLowerCase()).filter(Boolean)).size;
   $('#inv-tab-count').textContent = invites.length || '';
+  // Invitations live in this browser only; hide the section until there is one (Judging has an Add button).
+  $('#tab-invites').hidden = !invites.length;
   $('#inv-summary').textContent = `${invites.length} invitations · ${n('completed')} completed · ${n('accepted')} accepted · ${n('pending')} pending · ${n('declined')} declined · ${venues} distinct journals/venues`;
 
   const q = invFilter.q.toLowerCase();
@@ -931,14 +936,6 @@ async function saveInvite(e) {
   await refresh();
 }
 
-function showTab(which) {
-  for (const [key, btn, panel] of [['contrib', '#tab-btn-contrib', '#tab-contrib'], ['invites', '#tab-btn-invites', '#tab-invites']]) {
-    const on = key === which;
-    $(btn).setAttribute('aria-selected', String(on));
-    $(btn).tabIndex = on ? 0 : -1;
-    $(panel).hidden = !on;
-  }
-}
 
 // ---------- Backup ----------
 const blobToDataURL = blob => new Promise((res, rej) => {
@@ -1044,7 +1041,6 @@ async function importBackup(e) {
 async function init() {
   const critOpts = CRITERIA.map(c => h('option', { value: c.id }, c.name));
   $('#e-crit').append(...critOpts);
-  $('#f-crit').append(...CRITERIA.map(c => h('option', { value: c.id }, c.name)));
   $('#e-status').append(...STATUSES.map(s => h('option', { value: s.id }, s.label)));
   $('#f-status').append(...STATUSES.map(s => h('option', { value: s.id }, s.label)));
 
@@ -1058,13 +1054,12 @@ async function init() {
   $('#btn-print').addEventListener('click', () => window.print());
   $('#btn-expand-all').addEventListener('click', () => { CRITERIA.forEach(c => openCrit.add(c.id)); renderCriteria(); });
   $('#btn-collapse-all').addEventListener('click', () => { openCrit.clear(); renderCriteria(); });
-  $('#f-q').addEventListener('input', e => { filter.q = e.target.value; renderList(); });
-  $('#f-crit').addEventListener('change', e => { filter.criterion = e.target.value; render(); });
-  $('#f-status').addEventListener('change', e => { filter.status = e.target.value; renderList(); });
+  $('#f-q').addEventListener('input', e => { filter.q = e.target.value; renderCriteria(); });
+  $('#f-status').addEventListener('change', e => { filter.status = e.target.value; renderCriteria(); });
   $('#f-clear').addEventListener('click', () => {
     Object.assign(filter, { q: '', criterion: '', status: '' });
-    $('#f-q').value = ''; $('#f-crit').value = ''; $('#f-status').value = '';
-    render();
+    $('#f-q').value = ''; $('#f-status').value = '';
+    renderCriteria();
   });
 
   // Invitations
@@ -1084,20 +1079,10 @@ async function init() {
     renderInvites();
   });
 
-  // Tabs (arrow keys move between them, per the WAI-ARIA tabs pattern)
-  $('#tab-btn-contrib').addEventListener('click', () => showTab('contrib'));
-  $('#tab-btn-invites').addEventListener('click', () => showTab('invites'));
-  $('.tabs').addEventListener('keydown', e => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    const next = $('#tab-btn-contrib').getAttribute('aria-selected') === 'true' ? 'invites' : 'contrib';
-    showTab(next);
-    $(next === 'invites' ? '#tab-btn-invites' : '#tab-btn-contrib').focus();
-  });
-
   try {
     db = await openDB();
   } catch (err) {
-    $('#list').replaceChildren(h('li', { class: 'empty' }, 'This browser blocked local storage (private mode?). Open the file in a normal window.'));
+    $('#criteria').replaceChildren(h('p', { class: 'empty' }, 'This browser blocked local storage (private mode?). Open the file in a normal window.'));
     return;
   }
   // Ask the browser not to evict our data under storage pressure.
