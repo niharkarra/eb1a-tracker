@@ -141,6 +141,36 @@
   .ev-sec-title { display: flex; align-items: center; gap: 8px; font-size: .74rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--c); }
   .ev-sec .card-foot { padding-top: 0; }
   .crit.hidden-by-filter { display: none; }
+  .overview { margin-top: 8px; }
+  .ov-intro { margin: 0 0 14px; max-width: 900px; color: var(--muted); }
+  .ov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; align-items: stretch; }
+  .ov-card { --c: var(--accent); display: flex; flex-direction: column; gap: 10px; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-top: 4px solid var(--c); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow-sm); }
+  .ov-card:not(.claimed) { border-top-color: color-mix(in srgb, var(--c) 45%, var(--border)); }
+  .ov-head { display: flex; align-items: center; gap: 12px; }
+  .ov-icon { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-size: 1.2rem; background: color-mix(in srgb, var(--c) 14%, transparent); flex: none; }
+  .ov-title { flex: 1; min-width: 0; }
+  .ov-title h3 { font-size: 1.02rem; }
+  .ov-cfr { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .ov-pill { font-size: .74rem; font-weight: 650; padding: 2px 10px; border-radius: 999px; background: var(--idea-bg); color: var(--idea-text); white-space: nowrap; }
+  .ov-pill.ok { background: var(--ok-bg); color: var(--ok-text); }
+  .ov-claim { margin: 0; font-size: .93rem; }
+  .ov-key-lbl { display: block; font-size: .72rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--c); margin-bottom: 4px; }
+  .ov-key ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .ov-card, .ov-key, .ov-key ul { min-width: 0; }
+  .ov-key li { display: flex; gap: 8px; align-items: baseline; font-size: .86rem; min-width: 0; }
+  .ov-key li .ov-link { flex: 1 1 auto; }
+  .ov-link { border: none; background: none; padding: 0; color: var(--accent); text-align: left; font-size: inherit; cursor: pointer; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+  .ov-link:hover { text-decoration: underline; background: none; }
+  .ov-date { color: var(--muted); font-size: .78rem; white-space: nowrap; flex: none; }
+  .ov-all { margin-top: auto; align-self: flex-start; font-size: .84rem; padding: 5px 12px; }
+  .wip { margin-top: 8px; }
+  .wip-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+  .wip-list li { display: flex; gap: 12px; align-items: flex-start; background: var(--surface); color: var(--text); border: 1px dashed color-mix(in srgb, var(--warn-solid) 55%, var(--border)); border-radius: var(--radius); padding: 14px 16px; }
+  .wip-list li > div { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+  .wip-list strong { font-size: .98rem; }
+  .wip-list span:not(.wip-icon) { font-size: .88rem; color: var(--muted); }
+  .wip-icon { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-size: 1.15rem; background: var(--warn-bg); flex: none; }
+  .wip-list em { align-self: flex-start; margin-bottom: 4px; font-style: normal; font-size: .74rem; font-weight: 650; padding: 2px 10px; border-radius: 999px; background: var(--warn-bg); color: var(--warn-text); white-space: nowrap; }
   .about { margin-top: 8px; }
   .about-sec + .about-sec { border-top: 1px solid var(--border); }
   .about-sec > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 12px 2px; border-radius: 8px; }
@@ -191,7 +221,7 @@
   .ev.open .ev-snip { display: none; }
   .crit { scroll-margin-top: 90px; }
   main .filters.no-print { position: sticky; top: 8px; z-index: 5; background: var(--surface); box-shadow: var(--shadow-md); backdrop-filter: none; }
-  .crit { scroll-margin-top: 150px; }
+  .crit, .ev { scroll-margin-top: 150px; }
   body:not(.owner) .owner-only { display: none !important; }
   .grp { margin-top: 16px; }
   .grp-title { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: .78rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--c); }
@@ -338,6 +368,13 @@
     .about-card { box-shadow: none; border-color: #bbb; padding: 10px 12px; break-inside: avoid; }
     .tl-logo { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .about { break-after: page; }
+    .ov-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .ov-card { box-shadow: none; border-color: #bbb; padding: 8px 10px; break-inside: avoid; }
+    .ov-all { display: none !important; }
+    .ov-link { white-space: normal; color: #000; }
+    .overview { break-after: page; }
+    .wip { break-before: page; }
+    .wip-list li { break-inside: avoid; }
     .about-sec > summary .chev, .about-hint { display: none !important; }
   }
 </style>
@@ -365,6 +402,12 @@
 <div class="stats" id="stats" aria-label="Summary"></div>
 
 <main>
+  <section id="overview" class="overview" aria-labelledby="overview-heading">
+    <h2 id="overview-heading">Case overview</h2>
+    <p class="ov-intro">The evidence on this site is organized under the EB-1A criteria in 8 CFR 204.5(h)(3). The criteria marked <strong>Claimed</strong> are fully documented; the others add support for the overall assessment. Select any item to open it with its documents.</p>
+    <div id="ov-grid" class="ov-grid"></div>
+  </section>
+
   <section class="about" aria-labelledby="about-heading">
     <h2 id="about-heading">About Nihar</h2>
     <p class="about-intro">Nihar Reddy Karra is a Cloud Support Engineer II at Amazon Web Services in Dallas–Fort Worth, Texas, with more than ten years of experience in DevOps, cloud infrastructure and security at Amazon Web Services, American Airlines and Walmart. His work centers on CI/CD pipelines, Kubernetes and infrastructure as code, and he is an AWS Elastic Beanstalk Subject Matter Expert. Beyond his role, he publishes research on cloud computing and agentic AI with IEEE and Springer, reviews papers for international journals and conferences, judges industry awards and hackathons, and is an IEEE Senior Member.</p>
@@ -499,6 +542,15 @@
       <span id="i-count" class="muted" aria-live="polite"></span>
     </div>
     <ul id="inv-list" class="list"></ul>
+  </section>
+  <section class="wip" aria-labelledby="wip-heading">
+    <h2 id="wip-heading">Work in progress</h2>
+    <p class="ov-intro">Ongoing work that will be added to the portfolio once complete.</p>
+    <ul class="wip-list">
+      <li><span class="wip-icon" aria-hidden="true">☸️</span><div><em>In progress</em><strong>Kubestronaut certification</strong><span>Completing the CNCF Kubestronaut program, which requires all five Kubernetes certifications (CKA, CKAD, CKS, KCNA and KCSA). Nihar already holds CKA and CKAD.</span></div></li>
+      <li><span class="wip-icon" aria-hidden="true">📘</span><div><em>In progress</em><strong>Book on Red Hat OpenShift</strong><span>An OpenShift book with BPB Publications.</span></div></li>
+      <li><span class="wip-icon" aria-hidden="true">🏛️</span><div><em>In progress</em><strong>BCS membership</strong><span>Membership of BCS, The Chartered Institute for IT.</span></div></li>
+    </ul>
   </section>
 </main>
 
@@ -774,7 +826,7 @@ async function refresh() {
   invites = [...keepLocal(localInvites, [...repoInvites, ...repoItems]), ...repoInvites];
   render();
 }
-function render() { renderStats(); renderCriteria(); renderInvites(); updateStorage(); }
+function render() { renderStats(); renderOverview(); renderCriteria(); renderInvites(); updateStorage(); }
 
 // Headline numbers in the hero cards.
 function renderStats() {
@@ -1439,6 +1491,55 @@ async function downloadZip(btn) {
   } catch (e) {
     toast('Could not build the ZIP: ' + e.message);
   } finally { btn.disabled = false; btn.textContent = label; }
+}
+// ---------- Case overview: one claim per criterion with links to its strongest evidence ----------
+const CFR = { awards: '(i)', membership: '(ii)', press: '(iii)', judging: '(iv)', contributions: '(v)', authorship: '(vi)', leading: '(viii)', salary: '(ix)' };
+const OVERVIEW = [
+  { id: 'judging', key: ['ai-and-ethics-review-2026', 'kdd-2025-agentic-genai-eval-reviewer', 'ic3i-2025-reviewer', 'manning-kubernetes-workout-review', 'ieee-senior-member-review-panel-2025', 'globee-2025-technology-judge'],
+    claim: n => `Nihar has judged the work of others ${n} times: peer review for a Springer Nature journal and for IEEE and ACM conferences, technical review of books for Manning and BPB, an IEEE Senior Member review panel, and judging for industry awards and hackathons.` },
+  { id: 'authorship', key: ['southeastcon-2026-ieee-paper', 'ismac-2025-ieee-paper', 'iccetm-2025-ieee-paper', 'springer-trustworthy-ai-chapter-2026', 'jidmis-2026-agentic-ai-devops'],
+    claim: (n, list) => { const g = k => list.filter(i => i.group === k).length;
+      return `Author of ${n} scholarly works on cloud operations, DevOps and agentic AI, including ${g('Conference papers')} IEEE conference papers, ${g('Journal articles')} journal articles and a chapter in a Springer Nature book.`; } },
+  { id: 'membership', key: ['ieee-senior-member', 'iaeng-membership-520918'],
+    claim: () => 'IEEE Senior Member, the highest IEEE grade open to application. It requires at least ten years of professional practice with significant performance and endorsement by three existing Senior Members or Fellows.' },
+  { id: 'contributions', key: ['aws-knowledge-center-beanstalk-article', 'aws-kc-beanstalk-php-sqlsrv', 'repost-eks-mcp-server', 'repost-codebuild-buildkit'],
+    claim: n => `Author of ${n} official AWS Knowledge Center and AWS re:Post articles that give AWS customers fixes and setup guidance for Elastic Beanstalk, CodeBuild, Amazon EKS, Amazon S3 Vectors and Kiro.` },
+  { id: 'awards', key: ['claro-awards-2025-silver-ai', 'aa-special-recognition-2019', 'aws-wise-guru-award-2023'],
+    claim: () => 'Silver Winner in the AI category of the 2025 Claro Awards, with further recognition from AWS Support Engineering and American Airlines leadership.' },
+  { id: 'press', key: ['digital-journal-devopsdays-2025'],
+    claim: () => 'Featured in Digital Journal for his main-stage talk at DevOpsDays Dallas 2025.' },
+  { id: 'salary', key: ['aws-employment-evl'],
+    claim: () => 'Employed by Amazon Web Services since July 2020. Compensation records are available on request.' },
+];
+function jumpToEntry(id) {
+  const it = items.find(i => i.id === 'repo-' + id); if (!it) return;
+  openCrit.add(it.criterion); openItems.add(it.id); renderCriteria();
+  const el = document.getElementById('ev-' + it.id.replace(/[^\w-]/g, ''));
+  (el ? el.closest('.ev') : document.getElementById('crit-' + it.criterion))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function renderOverview() {
+  const cards = [];
+  for (const o of OVERVIEW) {
+    const c = critById(o.id), list = items.filter(i => i.criterion === o.id && i.repo);
+    if (!list.length) continue;
+    const claimed = list.some(i => i.status === 'ready');
+    const [icon, color] = look(o.id);
+    const keys = o.key.map(k => items.find(i => i.id === 'repo-' + k)).filter(Boolean);
+    cards.push(h('article', { class: 'ov-card' + (claimed ? ' claimed' : ''), style: `--c:${color}` },
+      h('div', { class: 'ov-head' },
+        h('span', { class: 'ov-icon', 'aria-hidden': 'true' }, icon),
+        h('div', { class: 'ov-title' }, h('span', { class: 'ov-cfr' }, `Criterion ${CFR[o.id] || ''}`), h('h3', {}, c.name)),
+        h('span', { class: 'ov-pill' + (claimed ? ' ok' : '') }, claimed ? '✓ Claimed' : 'Supporting')),
+      h('p', { class: 'ov-claim' }, o.claim(list.length, list)),
+      keys.length ? h('div', { class: 'ov-key' }, h('span', { class: 'ov-key-lbl' }, 'Key evidence'),
+        h('ul', {}, keys.map(i => h('li', {}, h('button', { type: 'button', class: 'ov-link', onclick: () => jumpToEntry(i.id.slice(5)) }, i.title),
+          i.date ? h('span', { class: 'ov-date' }, fmtDate(i.date)) : null)))) : null,
+      h('button', { type: 'button', class: 'ov-all', onclick: () => { openCrit.add(o.id); renderCriteria(); document.getElementById('crit-' + o.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); } },
+        `See all ${list.length} ${list.length === 1 ? 'item' : 'items'} →`)));
+  }
+  // Claimed criteria first, keeping the order above.
+  cards.sort((a, b) => b.classList.contains('claimed') - a.classList.contains('claimed'));
+  $('#ov-grid').replaceChildren(...cards);
 }
 const OWNER = new URLSearchParams(location.search).has('edit');
 async function init() {
