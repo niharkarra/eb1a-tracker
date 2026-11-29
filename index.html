@@ -354,10 +354,50 @@
     .crit-head { grid-template-columns: auto 1fr; }
     .crit-stats { grid-column: 1 / -1; flex-direction: row; align-items: center; }
   }
+
+  /* ---------- Motion and polish ---------- */
+  .scroll-progress { position: fixed; inset: 0 auto auto 0; height: 3px; width: 0; z-index: 50; background: linear-gradient(90deg, #4f46e5, #0ea5e9); box-shadow: 0 0 8px rgb(79 70 229 / .6); }
+  .hero { position: relative; overflow: hidden; isolation: isolate; }
+  .hero::before, .hero::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(60px); opacity: .55; pointer-events: none; }
+  .hero::before { width: 420px; height: 420px; left: -120px; top: -180px; background: #818cf8; animation: drift 18s ease-in-out infinite alternate; }
+  .hero::after { width: 380px; height: 380px; right: -100px; bottom: -220px; background: #22d3ee; animation: drift 22s ease-in-out infinite alternate-reverse; }
+  @keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(60px, 40px) scale(1.15); } }
+  .hero h1 { background: linear-gradient(90deg, #fff 0%, #e0e7ff 60%, #a5f3fc 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .crit { transition: box-shadow .25s, transform .25s, border-color .25s; }
+  .crit:not(.open):hover { box-shadow: 0 10px 28px color-mix(in srgb, var(--c) 22%, transparent); border-color: color-mix(in srgb, var(--c) 45%, var(--border)); }
+  .ov-break li { transition: transform .15s, background .15s; }
+  .ov-break li:hover { transform: translateY(-1px); background: color-mix(in srgb, var(--c) 16%, var(--surface)); }
+  .nav-pill { transition: transform .15s, box-shadow .15s, background .15s; }
+  .nav-pill:hover { transform: translateY(-1px); box-shadow: 0 4px 12px color-mix(in srgb, var(--c) 25%, transparent); }
+  .to-top { position: fixed; right: 20px; bottom: 20px; z-index: 40; width: 44px; height: 44px; border-radius: 50%; border: none; background: linear-gradient(135deg, #4f46e5, #0ea5e9); color: #fff; font-size: 1.2rem; box-shadow: 0 8px 20px rgb(79 70 229 / .35); opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .2s, transform .2s; }
+  .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+  .to-top:hover { background: linear-gradient(135deg, #4338ca, #0284c7); }
+  section > h2 { position: relative; padding-left: 14px; }
+  section > h2::before { content: ""; position: absolute; left: 0; top: .2em; bottom: .2em; width: 4px; border-radius: 4px; background: linear-gradient(#4f46e5, #0ea5e9); }
+
+  /* ---------- Small screens ---------- */
+  @media (max-width: 640px) {
+    main .filters.no-print { position: static; box-shadow: none; }
+    .hero-inner > .toolbar { flex-direction: column; align-items: stretch; width: 100%; }
+    .hero .toolbar .hero-action { width: 100%; }
+    .crit-nav { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+    .nav-pill { flex: none; }
+    .criteria { grid-template-columns: 1fr; }
+    .contact-card { padding: 20px; }
+    .cc-btn { width: 100%; }
+    .section-bar { flex-direction: column; align-items: flex-start; }
+  }
   @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1 !important; transform: none !important; }
+    .hero::before, .hero::after { animation: none !important; }
     *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
   @media print {
+    .reveal { opacity: 1 !important; transform: none !important; }
+    .scroll-progress, .to-top, .hero::before, .hero::after { display: none !important; }
+    .hero h1 { background: none; color: #000; }
     .no-print, .toolbar, .filters, #toast, .tabs, .stats, footer .owner-only { display: none !important; }
     .hero { background: none; color: #000; padding: 0 0 12px; }
     body { background: #fff; color: #000; }
@@ -425,6 +465,7 @@
 </style>
 </head>
 <body>
+<div class="scroll-progress no-print" id="scroll-progress" aria-hidden="true"></div>
 <header class="hero" id="top">
   <div class="hero-inner">
     <div>
@@ -620,6 +661,7 @@
   <p class="owner-only" id="storage"></p>
   <p class="owner-only">Owner mode: items added here are stored only in this browser. Back up with <strong>Export backup</strong>.</p>
 </footer>
+<button type="button" class="to-top no-print" id="to-top" aria-label="Back to top">↑</button>
 
 <dialog id="dlg" aria-labelledby="dlg-title">
   <form id="form">
@@ -734,7 +776,7 @@ const NCRIT = () => CRITERIA.filter(c => c.id !== 'other').length;
 const GROUP_ORDER = ['Conference papers', 'Journal articles', 'Book chapters', 'Preprints and self-published', 'Online technical writing',
   'Journal reviewer', 'Conference and workshop reviewer', 'Book manuscript reviewer', 'Review panelist', 'Industry awards judge',
   'Hackathon and competition judge', 'External awards', 'American Airlines Special Recognition', 'Amazon / AWS awards', 'Professional memberships', 'Certifications',
-  'Training badges and courses', 'Talks and media', 'Community and volunteering', 'Articles about you', 'Published technical content'];
+  'Training badges and courses', 'Talks and media', 'Community and volunteering', 'Articles about Nihar', 'Published technical content'];
 function groupedList(list, c) {
   const groups = new Map();
   for (const i of list) { const g = i.group || ''; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(i); }
@@ -833,6 +875,8 @@ function fmtSize(n) {
   return (n / 1073741824).toFixed(2) + ' GB';
 }
 function fmtDate(d) {
+  if (/^\d{4}$/.test(d)) return d;
+  if (/^\d{4}-\d{2}$/.test(d)) { const m = new Date(d + '-01T00:00:00'); return isNaN(m) ? d : m.toLocaleDateString(undefined, { year: 'numeric', month: 'short' }); }
   const dt = new Date(d + 'T00:00:00');
   return isNaN(dt) ? d : dt.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
 }
@@ -887,7 +931,7 @@ async function refresh() {
   invites = [...keepLocal(localInvites, [...repoInvites, ...repoItems]), ...repoInvites];
   render();
 }
-function render() { renderStats(); renderOverview(); renderCriteria(); renderInvites(); updateStorage(); }
+function render() { renderStats(); renderOverview(); renderCriteria(); applyReveal(); renderInvites(); updateStorage(); }
 
 // Headline numbers in the hero cards.
 function renderStats() {
@@ -1108,7 +1152,7 @@ function renderCriteria() {
     grid.append(el);
   }
   $('#crit-nav').replaceChildren(...nav);
-  $('#count').textContent = active ? `${shown} matching ${shown === 1 ? 'entry' : 'entries'} in ${tilesShown} ${tilesShown === 1 ? 'criterion' : 'criteria'}` : `${items.length} items · select a criterion, then an item, to view its evidence`;
+  $('#count').textContent = active ? `${shown} matching ${shown === 1 ? 'entry' : 'entries'} in ${tilesShown} ${tilesShown === 1 ? 'criterion' : 'criteria'}` : `${items.length} items in total`;
   // 10 segments; the first 3 mark the regulatory minimum.
   $('#progress').style.gridTemplateColumns = `repeat(${NCRIT()}, 1fr)`;
   $('#progress').replaceChildren(...Array.from({ length: NCRIT() }, (_, k) =>
@@ -1415,7 +1459,7 @@ function cleanItem(i) {
     group: str(i.group, 80),
     criterion: CRITERIA.some(c => c.id === i.criterion) ? i.criterion : 'other',
     status: STATUSES.some(s => s.id === i.status) ? i.status : 'idea',
-    date: /^\d{4}-\d{2}-\d{2}$/.test(i.date) ? i.date : '',
+    date: /^\d{4}(-\d{2}(-\d{2})?)?$/.test(i.date) ? i.date : '',
     summary: str(i.summary), impact: str(i.impact),
     links: Array.isArray(i.links) ? i.links.map(l => str(l, 2000)).filter(Boolean) : [],
     tags: Array.isArray(i.tags) ? i.tags.map(t => str(t, 100)).filter(Boolean) : [],
@@ -1609,6 +1653,39 @@ function renderOverview() {
   const critN = new Set(core.map(i => i.criterion)).size;
   $('#ov-total').textContent = `${core.length} evidence items across ${critN} criteria` + (extra ? `, plus ${extra} supporting items (certifications, talks, training and community work).` : '.');
 }
+// ---------- Motion: reveal on scroll, count-up numbers, scroll progress, back-to-top ----------
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revealIO = 'IntersectionObserver' in window && !REDUCED ? new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); countUp(e.target); }
+}, { rootMargin: '0px 0px -8% 0px' }) : null;
+function countUp(root) {
+  if (REDUCED) return;
+  root.querySelectorAll('.crit-count').forEach(el => {
+    const node = el.firstChild; if (!node || node.nodeType !== 3 || el.dataset.counted) return;
+    const target = parseInt(node.nodeValue, 10); if (!(target > 1)) return;
+    el.dataset.counted = '1'; const t0 = performance.now(), dur = 700;
+    const step = t => { const k = Math.min(1, (t - t0) / dur); node.nodeValue = String(Math.round(target * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
+const revealed = new WeakSet();
+function applyReveal() {
+  if (!revealIO) return;
+  document.querySelectorAll('.about-card, .crit, .wip-list li, .contact-card, .notice-item, #overview-heading, #about-heading, #wip-heading').forEach((el, k) => {
+    if (revealed.has(el)) return; revealed.add(el);
+    el.classList.add('reveal'); el.style.transitionDelay = `${Math.min(k % 6, 5) * 60}ms`; revealIO.observe(el);
+  });
+}
+addEventListener('beforeprint', () => document.querySelectorAll('.reveal').forEach(el => el.classList.add('in')));
+(() => {
+  const bar = document.getElementById('scroll-progress'), top = document.getElementById('to-top');
+  let ticking = false;
+  const onScroll = () => { ticking = false; const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%'; top.classList.toggle('show', h.scrollTop > 900); };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  top.addEventListener('click', () => scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' }));
+  onScroll();
+})();
 document.getElementById('copy-year').textContent = new Date().getFullYear();
 const OWNER = new URLSearchParams(location.search).has('edit');
 async function init() {
