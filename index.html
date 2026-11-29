@@ -48,6 +48,10 @@
   .toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
   .hero .toolbar button { background: rgb(255 255 255 / .14); color: #fff; border-color: rgb(255 255 255 / .28); backdrop-filter: blur(6px); }
   .hero .toolbar button:hover { background: rgb(255 255 255 / .24); }
+  .profiles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .profiles a { color: #fff; text-decoration: none; font-size: .85rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: rgb(255 255 255 / .14); border: 1px solid rgb(255 255 255 / .28); transition: background .15s; }
+  .profiles a:hover { background: rgb(255 255 255 / .26); }
+  @media print { .profiles a { color: #000; border-color: #999; background: none; } }
   .hero .toolbar .hero-link { display: inline-flex; align-items: center; background: rgb(255 255 255 / .14); color: #fff; border: 1px solid rgb(255 255 255 / .28); text-decoration: none; }
   .hero .toolbar .hero-link:hover { background: rgb(255 255 255 / .24); }
   .hero .toolbar button.primary { background: #fff; color: #312e81; border-color: #fff; }
@@ -237,12 +241,12 @@
       <h1>Nihar Reddy Karra</h1>
       <div class="sub">Cloud Support Engineer II, Amazon Web Services · Dallas–Fort Worth, Texas</div>
       <div class="sub small">A portfolio of Nihar's judging, publications, awards and contributions, organized by the EB-1A criteria. Select a criterion to see each item and its supporting documents.</div>
+      <nav class="profiles" aria-label="Profiles"><a href="https://www.linkedin.com/in/niharkarra/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://scholar.google.com/citations?user=xuB6H7AAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a><a href="https://orcid.org/0009-0006-6051-7142" target="_blank" rel="noopener noreferrer">ORCID ↗</a><a href="https://www.researchgate.net/profile/Nihar-Karra/research" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a><a href="https://www.webofscience.com/wos/author/record/NOE-6170-2025" target="_blank" rel="noopener noreferrer">Web of Science ↗</a><a href="https://portablegeneratorsreview.academia.edu/NIHARKARRA" target="_blank" rel="noopener noreferrer">Academia ↗</a><a href="https://scholarprofiles.com/0000-9502-8441" target="_blank" rel="noopener noreferrer">ScholarProfiles ↗</a><a href="https://www.credly.com/users/nihar-karra" target="_blank" rel="noopener noreferrer">Credly ↗</a></nav>
     </div>
     <div class="toolbar">
       <button type="button" class="primary owner-only" id="btn-add">+ Add entry</button>
       <button type="button" class="owner-only" id="btn-export">Export backup</button>
       <button type="button" class="owner-only" id="btn-import">Import backup</button>
-      <a class="btn hero-link" href="https://www.linkedin.com/in/niharkarra/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       <button type="button" id="btn-print">Print or save as PDF</button>
       <input type="file" id="import-input" accept="application/json,.json" hidden>
     </div>
