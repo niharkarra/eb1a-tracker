@@ -1250,9 +1250,11 @@
       "criterion": "authorship",
       "status": "ready",
       "date": "2025-10-08",
-      "summary": "First author (with Nikhil Karra and co-authors), published in the Proceedings of the 9th International Conference on I-SMAC (IoT in Social, Mobile, Analytics and Cloud), IEEE, ISBN 979-8-3315-7472-7. Presented 8 October 2025 (Parallel Session 2, Tribhuvan University, Purwanchal Campus, Nepal); Certificate of Presentation signed by the conference chairs. Full text is not posted here because the publisher holds the copyright; the first page and DOI identify it.",
+      "summary": "First author (with Nikhil Karra and co-authors), published in the Proceedings of the 9th International Conference on I-SMAC (IoT in Social, Mobile, Analytics and Cloud), IEEE, ISBN 979-8-3315-7472-7. Presented 8 October 2025 (Parallel Session 2, Tribhuvan University, Purwanchal Campus, Nepal); Certificate of Presentation signed by the conference chairs. Full text is not posted here because the publisher holds the copyright; the first page and DOI identify it. Google Scholar: cited by 1 (as of 28 Nov 2026).",
       "impact": "Peer-reviewed IEEE conference paper. Strengthen with the IEEE Xplore link and citation count once indexed.",
-      "links": [],
+      "links": [
+        "https://scholar.google.com/citations?user=xuB6H7AAAAAJ&hl=en"
+      ],
       "tags": [
         "IEEE",
         "conference paper",
@@ -1286,10 +1288,11 @@
       "criterion": "authorship",
       "status": "ready",
       "date": "2025-01-01",
-      "summary": "Published in the 2025 2nd International Conference on Intelligent & Innovative Practices in Engineering & Management (IIPEM), IEEE. DOI 10.1109/IIPEM65914.2025.11548242. Full text is not posted here because the publisher holds the copyright; the first page and DOI identify it.",
+      "summary": "Published in the 2025 2nd International Conference on Intelligent & Innovative Practices in Engineering & Management (IIPEM), IEEE. DOI 10.1109/IIPEM65914.2025.11548242. Full text is not posted here because the publisher holds the copyright; the first page and DOI identify it. Google Scholar: cited by 2 (as of 28 Nov 2026).",
       "impact": "Peer-reviewed IEEE conference paper indexed in IEEE Xplore.",
       "links": [
-        "https://doi.org/10.1109/IIPEM65914.2025.11548242"
+        "https://doi.org/10.1109/IIPEM65914.2025.11548242",
+        "https://scholar.google.com/citations?user=xuB6H7AAAAAJ&hl=en"
       ],
       "tags": [
         "IEEE",
@@ -1312,10 +1315,11 @@
       "criterion": "authorship",
       "status": "ready",
       "date": "2025-01-01",
-      "summary": "Co-author (with Venkata Sai Nageen Kanikanti, Ankur Tiwari, Prayas Lohalekar and Jennifer D), published in the 2025 International Conference on Computational Engineering, Sensing Technology and Management (ICCETM), IEEE. DOI 10.1109/ICCETM66557.2025.11558058. Full text is not posted here because the publisher holds the copyright; the first page and DOI identify it.",
+      "summary": "Co-author (with Venkata Sai Nageen Kanikanti, Ankur Tiwari, Prayas Lohalekar and Jennifer D), published in the 2025 International Conference on Computational Engineering, Sensing Technology and Management (ICCETM), IEEE. DOI 10.1109/ICCETM66557.2025.11558058. Full text is not posted here because the publisher holds the copyright; the first page and DOI identify it. Google Scholar: cited by 10 (as of 28 Nov 2026).",
       "impact": "Peer-reviewed IEEE paper. You are 5th of 5 authors, so describe your specific contribution in the petition.",
       "links": [
-        "https://doi.org/10.1109/ICCETM66557.2025.11558058"
+        "https://doi.org/10.1109/ICCETM66557.2025.11558058",
+        "https://scholar.google.com/citations?user=xuB6H7AAAAAJ&hl=en"
       ],
       "tags": [
         "IEEE",
@@ -1338,9 +1342,11 @@
       "criterion": "authorship",
       "status": "ready",
       "date": "2026-03-15",
-      "summary": "First author (with Milankumar Rana and Shalini Sudarsan), IEEE SoutheastCon 2026 (virtual 6-9 March, in person 13-15 March 2026). Certificate of Appreciation recognizes your contribution as an author. Full text is not posted here because the publisher holds the copyright; the first page and DOI identify it.",
-      "impact": "IEEE SoutheastCon is IEEE Region 3's flagship annual conference, a solid venue. Add the IEEE Xplore link once indexed.",
-      "links": [],
+      "summary": "First author (with Milankumar Rana and Shalini Sudarsan), IEEE SoutheastCon 2026 (virtual 6-9 March, in person 13-15 March 2026). Certificate of Appreciation recognizes your contribution as an author. Full text is not posted here because the publisher holds the copyright; the first page and DOI identify it. Google Scholar: cited by 0 (as of 28 Nov 2026).",
+      "impact": "IEEE SoutheastCon is IEEE Region 3's flagship annual conference, a solid venue. Add the IEEE Xplore link once indexed. Note: Google Scholar lists the authors as S Sudarsan, N Karra, M Rana, M Agrawal, while the paper PDF lists you first. Make the order consistent in the petition.",
+      "links": [
+        "https://scholar.google.com/citations?user=xuB6H7AAAAAJ&hl=en"
+      ],
       "tags": [
         "IEEE",
         "conference paper",
@@ -1368,9 +1374,11 @@
       "criterion": "authorship",
       "status": "ready",
       "date": "2026-01-01",
-      "summary": "Co-author with Shalini Sudarsan of Chapter 15 (pp. 247-261) in the Springer Nature book 'Trustworthy AI Systems' (2026). Full text is not posted here because the publisher holds the copyright; the first page and DOI identify it.",
+      "summary": "Co-author with Shalini Sudarsan of Chapter 15 (pp. 247-261) in the Springer Nature book 'Trustworthy AI Systems' (2026). Full text is not posted here because the publisher holds the copyright; the first page and DOI identify it. Google Scholar: cited by 0 (as of 28 Nov 2026). The book itself (Trustworthy AI Systems: Engineering Secure, Scalable, and Responsible Intelligence for Real Applications, 2026) is cited by 4.",
       "impact": "A chapter in a Springer Nature scholarly book counts toward Scholarly articles. Add the SpringerLink URL/DOI and the book's ISBN.",
-      "links": [],
+      "links": [
+        "https://scholar.google.com/citations?user=xuB6H7AAAAAJ&hl=en"
+      ],
       "tags": [
         "Springer Nature",
         "book chapter",
@@ -1468,6 +1476,78 @@
           "path": "evidence/other/One-to-World-Volunteer-Shift-2025-05-30.pdf"
         }
       ]
+    },
+    {
+      "id": "evjai-2025-ai-driven-cloud",
+      "title": "Journal article: 'AI-Driven Cloud Computing: Predictive vs. Conventional Resource Management' (EVJAI, 2025)",
+      "criterion": "authorship",
+      "status": "collecting",
+      "date": "2025-01-01",
+      "summary": "First author with RK Agrawal and WMA Tambe. Euro Vantage Journals of Artificial Intelligence (EVJAI) 2(1), 76-94, 2025. Google Scholar: cited by 10 (as of 28 Nov 2026), tied for your most-cited work.",
+      "impact": "Check the journal's standing before relying on it: confirm peer review, ISSN, and indexing (Scopus/Web of Science/DOAJ). Newer 'Euro Vantage' style journals are often unindexed, which USCIS may weigh lightly. The 10 citations help either way; list who cited it. Add the article PDF/first page and URL.",
+      "links": [
+        "https://scholar.google.com/citations?user=xuB6H7AAAAAJ&hl=en"
+      ],
+      "tags": [
+        "journal article",
+        "cloud computing",
+        "AI",
+        "citations"
+      ],
+      "files": []
+    },
+    {
+      "id": "jidmis-2026-agentic-ai-devops",
+      "title": "Journal article: 'Agentic AI for DevOps: A Structured Evidence Map of Verification and Operational Authority in CI/CD, Incident Response, and Infrastructure Management' (2026)",
+      "criterion": "authorship",
+      "status": "collecting",
+      "date": "2026-01-01",
+      "summary": "First author with RK Agrawal, WMA Tambe and A Husain. Journal of Intelligent Decision Making and Information Science 3(15s), p. 2457 onward, 2026. Google Scholar: not yet cited.",
+      "impact": "Verify the journal's indexing and peer-review process before counting it; add the article first page and URL.",
+      "links": [
+        "https://scholar.google.com/citations?user=xuB6H7AAAAAJ&hl=en"
+      ],
+      "tags": [
+        "journal article",
+        "agentic AI",
+        "DevOps"
+      ],
+      "files": []
+    },
+    {
+      "id": "impact-of-devops-practices-2025",
+      "title": "Article: 'The Impact of DevOps Practices on Software Development Efficiency: A Systematic Review' (2025)",
+      "criterion": "authorship",
+      "status": "idea",
+      "date": "2025-01-01",
+      "summary": "Sole-author systematic review. Google Scholar lists the source as 'Amazon, 2025', which suggests a self-published preprint rather than a journal. Google Scholar: cited by 2 (as of 28 Nov 2026).",
+      "impact": "Self-published work does not count as a scholarly article in a professional journal. Its citations still help show influence. If it was published somewhere, add the venue and DOI.",
+      "links": [
+        "https://scholar.google.com/citations?user=xuB6H7AAAAAJ&hl=en"
+      ],
+      "tags": [
+        "preprint",
+        "DevOps",
+        "systematic review"
+      ],
+      "files": []
+    },
+    {
+      "id": "google-scholar-profile",
+      "title": "Google Scholar profile: 9 publications, about 29 citations",
+      "criterion": "authorship",
+      "status": "collecting",
+      "date": "2026-11-28",
+      "summary": "Public Google Scholar profile listing 9 works. Citation counts on 28 Nov 2026: ICCETM 2025 paper 10, EVJAI 2025 article 10, Trustworthy AI Systems book 4, IIPEM 2025 paper 2, Impact of DevOps Practices review 2, I-SMAC 2025 paper 1; others 0. That is about 29 citations across your own works.",
+      "impact": "Citations support both Scholarly articles and Original contributions (others building on your work). Clean up the profile first: remove the wrongly merged '9th International Conference on I-SMAC... B Shreya et al.' entry and the duplicate 'Trustworthy AI Systems' listing (V Gudur et al.), because officers may check it. Then save a dated PDF of the profile and attach it here.",
+      "links": [
+        "https://scholar.google.com/citations?user=xuB6H7AAAAAJ&hl=en"
+      ],
+      "tags": [
+        "Google Scholar",
+        "citations"
+      ],
+      "files": []
     }
   ],
   "invites": []
