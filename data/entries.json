@@ -1312,7 +1312,7 @@
     },
     {
       "id": "aws-knowledge-center-beanstalk-article",
-      "title": "Author, AWS Knowledge Center article by Nihar Karra: 'Why is my AWS Elastic Beanstalk environment in a non-operational/invalid state?'",
+      "title": "AWS Knowledge Center article by Nihar Karra: 'Why is my AWS Elastic Beanstalk environment in a non-operational/invalid state?'",
       "criterion": "contributions",
       "status": "collecting",
       "date": "",
