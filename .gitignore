@@ -1,1 +1,13 @@
+# macOS
 .DS_Store
+._*
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Local scratch and logs
+*.log
+build.log
+tmp/
