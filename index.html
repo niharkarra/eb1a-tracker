@@ -129,6 +129,9 @@
   .gallery a { display: block; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface-2); }
   .gallery img { display: block; height: 170px; max-width: 280px; object-fit: cover; object-position: top; transition: transform .2s; }
   .gallery a:hover img { transform: scale(1.03); }
+  .ev-sec { border-top: 1px dashed var(--border); padding-top: 10px; display: grid; gap: 8px; }
+  .ev-sec-title { display: flex; align-items: center; gap: 8px; font-size: .74rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--c); }
+  .ev-sec .card-foot { padding-top: 0; }
   .crit.hidden-by-filter { display: none; }
   body:not(.owner) .owner-only { display: none !important; }
   .grp { margin-top: 16px; }
@@ -270,6 +273,7 @@
     .gallery img { height: 110px; max-width: 170px; }
     .chip, .tag, .badge { font-size: 7.5pt; padding: 1px 7px; }
     .chip { white-space: normal; overflow: visible; }
+    .ev-sec { padding-top: 6px; gap: 4px; break-inside: avoid; }
   }
 </style>
 </head>
@@ -636,10 +640,50 @@ const openItems = new Set();
 const isImg = f => /\.(png|jpe?g|gif|webp)$/i.test(f.path || f.name || '');
 
 // Full evidence for one entry, shown when its row is expanded.
+// Judging entries: sort documents into Invitation / Review papers / Certificate sections.
+const JUDGE_SECTIONS = [
+  ['invite', 'Invitation', /invitation|invite|registration|access-granted|ipc-approval|call-for-papers|application/i],
+  ['work', null, /review-paper|assigned-papers|paper-assignment|review-report|console|dashboard|judging-assignments/i],
+  ['cert', 'Certificate and acknowledgment', /certificate|thank-you|letter|lou|credential|badge/i],
+];
+function fileChip(f) {
+  return h('button', { type: 'button', class: 'chip', title: `${f.name} (${fmtSize(f.size)})`, onclick: () => openFile(f, false) },
+    (/pdf$/i.test(f.name) ? '📄 ' : isImg(f) ? '🖼 ' : '📎 ') + f.name);
+}
+function judgingSections(i) {
+  const buckets = { invite: [], work: [], cert: [], other: [] };
+  for (const f of i.files || []) {
+    const hit = JUDGE_SECTIONS.find(([, , re]) => re.test(f.name));
+    buckets[hit ? hit[0] : 'other'].push(f);
+  }
+  const workLabel = /review/i.test(i.group || '') ? 'Review papers' : 'Judging assignments';
+  const labels = { invite: 'Invitation', work: workLabel, cert: 'Certificate and acknowledgment', other: 'Other documents' };
+  return ['invite', 'work', 'cert', 'other'].filter(k => buckets[k].length).map(k => {
+    const imgs = buckets[k].filter(f => f.path && isImg(f));
+    return h('div', { class: 'ev-sec' },
+      h('div', { class: 'ev-sec-title' }, labels[k], h('span', { class: 'grp-count' }, String(buckets[k].length))),
+      imgs.length ? h('div', { class: 'gallery' }, imgs.map(f => h('a', { href: f.path, target: '_blank', rel: 'noopener', title: f.name },
+        h('img', { src: f.path, alt: `Preview of ${f.name}`, loading: 'lazy' })))) : null,
+      h('div', { class: 'card-foot' }, ...buckets[k].map(fileChip)));
+  });
+}
+
 function evidenceDetail(i) {
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+  if (i.criterion === 'judging' && (i.files || []).length) {
+    return h('div', { class: 'ev-body' },
+      i.summary ? h('p', {}, i.summary) : null,
+      i.impact ? h('div', { class: 'why' }, h('strong', {}, 'Significance'), i.impact) : null,
+      ...judgingSections(i),
+      (i.links || []).length ? h('div', { class: 'card-foot' },
+        ...(i.links || []).map(l => safeUrl(l) ? h('a', { class: 'chip', href: l, target: '_blank', rel: 'noopener noreferrer' }, '🔗 ' + host(l)) : h('span', { class: 'chip' }, l))) : null,
+      i.tags && i.tags.length ? h('div', { class: 'tags' }, i.tags.map(t => h('span', { class: 'tag' }, '#' + t))) : null,
+      i.repo ? null : h('div', { class: 'actions no-print owner-only' },
+        h('button', { type: 'button', onclick: () => openForm(i) }, 'Edit'),
+        h('button', { type: 'button', class: 'danger', onclick: () => removeItem(i) }, 'Delete')));
+  }
   const imgs = (i.files || []).filter(f => f.path && isImg(f));
   const docs = (i.files || []).filter(f => !imgs.includes(f));
-  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
   return h('div', { class: 'ev-body' },
     imgs.length ? h('div', { class: 'gallery' }, imgs.map(f => h('a', { href: f.path, target: '_blank', rel: 'noopener', title: f.name },
       h('img', { src: f.path, alt: `Preview of ${f.name}`, loading: 'lazy' })))) : null,
