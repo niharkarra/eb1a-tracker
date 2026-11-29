@@ -111,7 +111,7 @@
       "status": "collecting",
       "date": "",
       "summary": "IEEE membership profile screenshot (captured 28 May 2025): member number 101379488, grade Member, status Active, Region 5 (Southwestern USA), Dallas Section.",
-      "impact": "Caution: the Member grade is open to anyone who joins, so it does not meet the EB-1A membership criterion on its own. Senior Member (IEEE's elevated grade, which needs experience and endorsements) is the stronger target and ties in with the review-panel work.",
+      "impact": "Superseded: you have since been elevated to IEEE Senior Member (see that entry). Keep this as history of your membership since May 2025.",
       "links": [],
       "tags": [
         "IEEE",
@@ -2011,6 +2011,38 @@
         "author"
       ],
       "files": []
+    },
+    {
+      "id": "ieee-senior-member",
+      "title": "IEEE Senior Member (elevated grade), in good standing for 2027",
+      "criterion": "membership",
+      "group": "Professional memberships",
+      "status": "ready",
+      "date": "2026-11-28",
+      "summary": "IEEE 2027 Certificate of Membership (IEEE Young Professionals) recognizing Nihar Reddy Karra 'as a Senior Member in good standing, denoting a personal and professional commitment to the advancement of technology', signed by Saaveethya Sivakumar, IEEE Young Professionals Chair 2027. Your SoutheastCon 2026 paper also lists you as an IEEE Senior Member.",
+      "impact": "Senior Member is IEEE's highest grade that members can apply for: it requires at least 10 years of professional practice, 5 of them with significant performance, plus endorsements from 3 existing Senior Members or Fellows, and a review panel decides. Fewer than 10% of IEEE members hold it. That selectivity is why it can satisfy the Membership criterion. To strengthen: add your elevation letter (with the date), the IEEE Senior Member requirements page, and the names of your references.",
+      "links": [
+        "https://www.ieee.org/membership/senior/index.html"
+      ],
+      "tags": [
+        "IEEE",
+        "Senior Member",
+        "membership"
+      ],
+      "files": [
+        {
+          "name": "IEEE-Senior-Member-Certificate-2027.jpg",
+          "type": "image/jpeg",
+          "size": 168075,
+          "path": "evidence/membership/IEEE-Senior-Member-Certificate-2027.jpg"
+        },
+        {
+          "name": "IEEE-Senior-Member-Certificate-2027.pdf",
+          "type": "application/pdf",
+          "size": 141205,
+          "path": "evidence/membership/IEEE-Senior-Member-Certificate-2027.pdf"
+        }
+      ]
     }
   ],
   "invites": []
