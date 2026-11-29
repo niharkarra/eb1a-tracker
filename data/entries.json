@@ -1531,23 +1531,6 @@
         "systematic review"
       ],
       "files": []
-    },
-    {
-      "id": "google-scholar-profile",
-      "title": "Google Scholar profile: 9 publications, about 29 citations",
-      "criterion": "authorship",
-      "status": "collecting",
-      "date": "2026-11-28",
-      "summary": "Public Google Scholar profile listing 9 works. Citation counts on 28 Nov 2026: ICCETM 2025 paper 10, EVJAI 2025 article 10, Trustworthy AI Systems book 4, IIPEM 2025 paper 2, Impact of DevOps Practices review 2, I-SMAC 2025 paper 1; others 0. That is about 29 citations across your own works.",
-      "impact": "Citations support both Scholarly articles and Original contributions (others building on your work). Clean up the profile first: remove the wrongly merged '9th International Conference on I-SMAC... B Shreya et al.' entry and the duplicate 'Trustworthy AI Systems' listing (V Gudur et al.), because officers may check it. Then save a dated PDF of the profile and attach it here.",
-      "links": [
-        "https://scholar.google.com/citations?user=xuB6H7AAAAAJ&hl=en"
-      ],
-      "tags": [
-        "Google Scholar",
-        "citations"
-      ],
-      "files": []
     }
   ],
   "invites": []
