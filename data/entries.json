@@ -1932,10 +1932,11 @@
       "group": "Articles about Nihar",
       "status": "collecting",
       "date": "2025-12-01",
-      "summary": "Feature article in Digital Journal on Nihar's DevOpsDays Dallas 2025 main-stage talk. It summarizes his three real-world Infrastructure as Code case studies (ownership confusion, knowledge silos, governance gaps) and his adoption framework, and notes his work supporting 500+ companies with CloudFormation and earlier modernization work at American Airlines and Walmart.",
+      "summary": "Feature article in Digital Journal on Nihar's DevOpsDays Dallas 2025 main-stage talk. It summarizes his three real-world Infrastructure as Code case studies (ownership confusion, knowledge silos, governance gaps) and his adoption framework, and notes his work supporting 500+ companies with CloudFormation and earlier modernization work at American Airlines and Walmart. The talk it covers is in the official DevOpsDays DFW recording on YouTube ('Lightning Talks', published 27 September 2025), where Nihar's talk starts at 24:48.",
       "impact": "Media coverage of Nihar and his professional contributions to the DevOps field.",
       "links": [
-        "https://www.digitaljournal.com/article/at-devopsdays-dallas-2025-nihar-karras-talk-cut-through-the-noise-why-infrastructure-is-only-half-the-battle/"
+        "https://www.digitaljournal.com/article/at-devopsdays-dallas-2025-nihar-karras-talk-cut-through-the-noise-why-infrastructure-is-only-half-the-battle/",
+        "https://www.youtube.com/watch?v=rzQkjrbrA2Y&t=1488s"
       ],
       "tags": [
         "media",
