@@ -173,6 +173,12 @@
   .ev-sec .card-foot { padding-top: 0; }
   .crit.hidden-by-filter { display: none; }
   .updated { margin-top: 6px; font-size: .8rem; color: rgb(255 255 255 / .78); display: inline-flex; align-items: center; gap: 6px; }
+  .cites { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; width: fit-content; margin-top: 8px; padding: 6px 12px; border-radius: 12px; background: rgb(255 255 255 / .14); border: 1px solid rgb(255 255 255 / .28); color: #fff; text-decoration: none; font-size: .85rem; transition: background .15s; }
+  .cites:hover { background: rgb(255 255 255 / .22); }
+  .cites b { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+  .cites .sep { opacity: .5; }
+  .cites .as-of { opacity: .78; font-size: .78rem; }
+  .cites img { width: 16px; height: 16px; border-radius: 4px; background: #fff; padding: 1px; }
   .updated::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 3px rgb(74 222 128 / .25); }
   .item-link { display: flex; }
   .copy-link { font-size: .78rem; }
@@ -424,6 +430,7 @@
     .scroll-progress, .to-top, .hero::before, .hero::after { display: none !important; }
     .hero h1 { background: none; color: #000; }
     .updated { color: #333; }
+    .cites { color: #111; background: none; border-color: #bbb; }
     .no-print, .toolbar, .filters, #toast, .tabs, .stats, footer .owner-only { display: none !important; }
     .hero { background: none; color: #000; padding: 0 0 12px; }
     body { background: #fff; color: #000; }
@@ -500,6 +507,7 @@
       <div class="sub">Cloud Support Engineer II, Amazon Web Services · Dallas–Fort Worth, Texas</div>
       <div class="sub small">A portfolio of Nihar's judging, publications, awards and contributions, organized by the EB-1A criteria. Select a criterion to see each item and its supporting documents.</div>
       <div class="updated" id="updated" hidden></div>
+      <a class="cites" id="cites" hidden target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/citations?user=xuB6H7AAAAAJ&amp;hl=en"></a>
       <nav class="profiles" aria-label="Profiles"><a href="https://www.linkedin.com/in/niharkarra/" target="_blank" rel="noopener noreferrer"><img src="assets/icons/linkedin.png" alt="" width="16" height="16">LinkedIn ↗</a><a href="https://scholar.google.com/citations?user=xuB6H7AAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><img src="assets/icons/scholar.png" alt="" width="16" height="16">Google Scholar ↗</a><a href="https://orcid.org/0009-0006-6051-7142" target="_blank" rel="noopener noreferrer"><img src="assets/icons/orcid.png" alt="" width="16" height="16">ORCID ↗</a><a href="https://www.researchgate.net/profile/Nihar-Karra/research" target="_blank" rel="noopener noreferrer"><img src="assets/icons/researchgate.png" alt="" width="16" height="16">ResearchGate ↗</a><a href="https://www.webofscience.com/wos/author/record/NOE-6170-2025" target="_blank" rel="noopener noreferrer"><img src="assets/icons/wos.png" alt="" width="16" height="16">Web of Science ↗</a><a href="https://portablegeneratorsreview.academia.edu/NIHARKARRA" target="_blank" rel="noopener noreferrer"><img src="assets/icons/academia.png" alt="" width="16" height="16">Academia ↗</a><a href="https://scholarprofiles.com/0000-9502-8441" target="_blank" rel="noopener noreferrer"><img src="assets/icons/scholarprofiles.png" alt="" width="16" height="16">ScholarProfiles ↗</a><a href="https://www.credly.com/users/nihar-karra" target="_blank" rel="noopener noreferrer"><img src="assets/icons/credly.png" alt="" width="16" height="16">Credly ↗</a></nav>
     </div>
     <div class="toolbar">
@@ -948,6 +956,29 @@ async function loadRepoData() {
     repoItems = mk(d.entries, cleanItem);
     repoInvites = mk(d.invites, cleanInvite);
   } catch { /* offline or opened from a file: only local entries are shown */ }
+  await loadCitations();
+}
+// Google Scholar totals, refreshed weekly by .github/workflows/citations.yml.
+let citations = null;
+async function loadCitations() {
+  try {
+    const r = await fetch('data/citations.json', { cache: 'no-cache' });
+    if (!r.ok) return;
+    const c = await r.json();
+    const n = v => Number.isInteger(v) && v >= 0 && v < 1e6;
+    if (!n(c.citations) || !n(c.h_index) || !n(c.i10_index)) return;
+    citations = c;
+    const el = document.getElementById('cites');
+    const asOf = /^\d{4}-\d{2}-\d{2}$/.test(c.checked || '') ? fmtDate(c.checked) : '';
+    el.replaceChildren(
+      h('img', { src: 'assets/icons/scholar.png', alt: '', width: 16, height: 16 }),
+      h('span', {}, 'Cited by ', h('b', {}, String(c.citations))), h('span', { class: 'sep' }, '·'),
+      h('span', {}, 'h-index ', h('b', {}, String(c.h_index))), h('span', { class: 'sep' }, '·'),
+      h('span', {}, 'i10-index ', h('b', {}, String(c.i10_index))),
+      h('span', { class: 'as-of' }, 'Google Scholar' + (asOf ? ', as of ' + asOf : '') + ' ↗'));
+    el.setAttribute('aria-label', `Google Scholar: cited by ${c.citations}, h-index ${c.h_index}, i10-index ${c.i10_index}` + (asOf ? `, as of ${asOf}` : ''));
+    el.hidden = false;
+  } catch { /* keep the banner without citation stats */ }
 }
 // The published repo data is the portfolio. Browser-only entries appear only in ?edit mode, and never
 // when they repeat a published entry (same title, or one title contained in the other).
@@ -1705,7 +1736,8 @@ function renderOverview() {
 
   const core = items.filter(i => i.repo && i.criterion !== 'other'), extra = items.filter(i => i.repo && i.criterion === 'other').length;
   const critN = new Set(core.map(i => i.criterion)).size;
-  $('#ov-total').textContent = `${core.length} evidence items across ${critN} criteria` + (extra ? `, plus ${extra} supporting items (certifications, talks, training and community work).` : '.');
+  $('#ov-total').textContent = `${core.length} evidence items across ${critN} criteria` + (extra ? `, plus ${extra} supporting items (certifications, talks, training and community work).` : '.')
+    + (citations ? ` His published work is cited ${citations.citations} times on Google Scholar (h-index ${citations.h_index}).` : '');
 }
 // ---------- Motion: reveal on scroll, count-up numbers, scroll progress, back-to-top ----------
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
