@@ -1023,6 +1023,40 @@
       "group": "Hackathon and competition judge"
     },
     {
+      "id": "eurekathon-2026-judge",
+      "title": "Eurekathon 2026 (Eureka Institute) · Judge, second consecutive year",
+      "criterion": "judging",
+      "status": "ready",
+      "date": "2026-11-11",
+      "summary": "Judge for Eurekathon 2026, the Eureka Institute's international student innovation hackathon, for the second year in a row. Judging ran from 20 October to 5 November 2026. The Certificate of Judging, issued 11 November 2026 and signed by Zoe Xue, Head Organizer and Eureka Institute Co-Founder, recognizes his work judging and evaluating student projects. The organizing committee's appreciation letter thanks him for his 'thoughtful evaluation' and for 'insightful feedback and constructive guidance' to participants.",
+      "impact": "Invited back to the judging panel after Eurekathon 2025, showing continued recognition of his expertise by the organizers.",
+      "links": [],
+      "tags": [
+        "hackathon",
+        "judge",
+        "Eureka Institute",
+        "student innovation",
+        "Eurekathon"
+      ],
+      "files": [
+        {
+          "name": "Eurekathon-2026-Certificate-of-Judging-2026-11-11.pdf",
+          "type": "application/pdf",
+          "size": 114622,
+          "path": "evidence/judging/Eurekathon-2026-Certificate-of-Judging-2026-11-11.pdf",
+          "preview": "evidence/judging/previews/Eurekathon-2026-Certificate-of-Judging-2026-11-11.jpg"
+        },
+        {
+          "name": "Eurekathon-2026-Judge-Appreciation-Letter.pdf",
+          "type": "application/pdf",
+          "size": 31210,
+          "path": "evidence/judging/Eurekathon-2026-Judge-Appreciation-Letter.pdf",
+          "preview": "evidence/judging/previews/Eurekathon-2026-Judge-Appreciation-Letter.jpg"
+        }
+      ],
+      "group": "Hackathon and competition judge"
+    },
+    {
       "id": "eurekathon-2025-judge",
       "title": "Eurekathon 2025 Global Innovation Challenge (Eureka Institute): 10 projects, 250 participants",
       "criterion": "judging",
