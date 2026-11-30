@@ -1741,10 +1741,11 @@
       ],
       "files": [
         {
-          "name": "EVJAI-2025-Paper-First-Page.jpg",
-          "type": "image/jpeg",
-          "size": 197180,
-          "path": "evidence/authorship/EVJAI-2025-Paper-First-Page.jpg"
+          "name": "EVJAI-2025-AI-Driven-Cloud-Computing-Full-Paper.pdf",
+          "type": "application/pdf",
+          "size": 1035219,
+          "path": "evidence/authorship/EVJAI-2025-AI-Driven-Cloud-Computing-Full-Paper.pdf",
+          "preview": "evidence/authorship/previews/EVJAI-2025-AI-Driven-Cloud-Computing-Full-Paper.jpg"
         }
       ],
       "group": "Journal articles"
@@ -1767,10 +1768,11 @@
       ],
       "files": [
         {
-          "name": "JIDMIS-2026-Paper-First-Page.jpg",
-          "type": "image/jpeg",
-          "size": 238298,
-          "path": "evidence/authorship/JIDMIS-2026-Paper-First-Page.jpg"
+          "name": "JIDMIS-2026-Agentic-AI-for-DevOps-Full-Paper.pdf",
+          "type": "application/pdf",
+          "size": 990066,
+          "path": "evidence/authorship/JIDMIS-2026-Agentic-AI-for-DevOps-Full-Paper.pdf",
+          "preview": "evidence/authorship/previews/JIDMIS-2026-Agentic-AI-for-DevOps-Full-Paper.jpg"
         }
       ],
       "group": "Journal articles"
