@@ -811,17 +811,18 @@
     },
     {
       "id": "rsis-reviewer-2025",
-      "title": "RSIS International journal: 'The Impact of Cloud Computing in Ghana'",
+      "title": "IJRISS (RSIS International) journal: 5 manuscripts reviewed, August–October 2025",
       "criterion": "judging",
-      "status": "collecting",
-      "date": "2025-08-01",
-      "summary": "Reviewer for RSIS International, recognized with a reviewer certificate (August 2025) for the manuscript 'The Impact of Cloud Computing in Ghana'. RSIS also sent Nihar several further manuscripts for review in 2025.",
-      "impact": "Journal peer review of research on cloud computing adoption.",
+      "status": "ready",
+      "date": "2025-10",
+      "summary": "Peer reviewer for the International Journal of Research and Innovation in Social Science (IJRISS, ISSN 2454-6186), published by RSIS International. Between August and October 2025 Nihar reviewed five manuscripts and received a Reviewer Certificate for each, signed by Editor-in-Chief Dr. Nidhi Malhan: 'The Impact of Cloud Computing in Ghana (Takoradi)' (August 2025), 'Multi-Task Learning at the Mobile Edge: An Effective Way to Combine Traffic Classification and Prediction' (August 2025), 'Awareness of Menopausal Information amongst Disabled Women of Awka South LGA' (August 2025), 'Business Journalism in Kenya: Agenda Setting, News Values, and Practices in Leading Newspapers' (September 2025) and 'AI-Powered Wristband for Accurate BAC Monitoring Using Smart Data Fusion' (October 2025).",
+      "impact": "Repeated selection by the journal's editor to evaluate other researchers' work, across five manuscripts in computing and social science within three months.",
       "links": [],
       "tags": [
-        "peer-review",
+        "IJRISS",
+        "RSIS",
         "journal",
-        "RSIS"
+        "peer-review"
       ],
       "files": [
         {
@@ -830,6 +831,41 @@
           "size": 766929,
           "path": "evidence/judging/RSIS-Reviewer-Certificate-2025-08.pdf",
           "preview": "evidence/judging/previews/RSIS-Reviewer-Certificate-2025-08.jpg"
+        },
+        {
+          "name": "RSIS-IJRISS-Reviewer-Certificate-2025-08-Cloud-Computing-Ghana-Takoradi.pdf",
+          "type": "application/pdf",
+          "size": 766937,
+          "path": "evidence/judging/RSIS-IJRISS-Reviewer-Certificate-2025-08-Cloud-Computing-Ghana-Takoradi.pdf",
+          "preview": "evidence/judging/previews/RSIS-IJRISS-Reviewer-Certificate-2025-08-Cloud-Computing-Ghana-Takoradi.jpg"
+        },
+        {
+          "name": "RSIS-IJRISS-Reviewer-Certificate-2025-08-Multi-Task-Learning-Mobile-Edge.pdf",
+          "type": "application/pdf",
+          "size": 766980,
+          "path": "evidence/judging/RSIS-IJRISS-Reviewer-Certificate-2025-08-Multi-Task-Learning-Mobile-Edge.pdf",
+          "preview": "evidence/judging/previews/RSIS-IJRISS-Reviewer-Certificate-2025-08-Multi-Task-Learning-Mobile-Edge.jpg"
+        },
+        {
+          "name": "RSIS-IJRISS-Reviewer-Certificate-2025-08-Menopausal-Information.pdf",
+          "type": "application/pdf",
+          "size": 766956,
+          "path": "evidence/judging/RSIS-IJRISS-Reviewer-Certificate-2025-08-Menopausal-Information.pdf",
+          "preview": "evidence/judging/previews/RSIS-IJRISS-Reviewer-Certificate-2025-08-Menopausal-Information.jpg"
+        },
+        {
+          "name": "RSIS-IJRISS-Reviewer-Certificate-2025-09-Business-Journalism-Kenya.pdf",
+          "type": "application/pdf",
+          "size": 766972,
+          "path": "evidence/judging/RSIS-IJRISS-Reviewer-Certificate-2025-09-Business-Journalism-Kenya.pdf",
+          "preview": "evidence/judging/previews/RSIS-IJRISS-Reviewer-Certificate-2025-09-Business-Journalism-Kenya.jpg"
+        },
+        {
+          "name": "RSIS-IJRISS-Reviewer-Certificate-2025-10-AI-Wristband-BAC.pdf",
+          "type": "application/pdf",
+          "size": 766955,
+          "path": "evidence/judging/RSIS-IJRISS-Reviewer-Certificate-2025-10-AI-Wristband-BAC.pdf",
+          "preview": "evidence/judging/previews/RSIS-IJRISS-Reviewer-Certificate-2025-10-AI-Wristband-BAC.jpg"
         }
       ],
       "group": "Journal reviewer"
