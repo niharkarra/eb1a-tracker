@@ -30,6 +30,8 @@ A portfolio of Nihar Reddy Karra's judging, publications, awards and contributio
 | `evidence/<criterion>/previews/` | First-page images of certificate and letter PDFs |
 | `assets/` | Profile icons, company logos and the resume PDF |
 | `scripts/validate.py` | Checks the data against the evidence folder |
+| `data/citations.json` | Google Scholar citations, h-index and i10-index shown in the banner |
+| `scripts/update_citations.py` | Refreshes `data/citations.json`; the **Update citation counts** workflow runs it every Monday and can be run by hand from the Actions tab. If Scholar blocks the request, the last verified numbers and their date stay in place. |
 
 ## Adding evidence
 
