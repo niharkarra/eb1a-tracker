@@ -3,9 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- No network access at all: everything stays in this browser. -->
+<!-- Same-origin only: the page loads its own data and evidence files and contacts no other site. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; frame-src 'self' blob:; object-src 'self' blob:; form-action 'none'; base-uri 'none'">
 <title>Nihar Reddy Karra · EB-1A Evidence Portfolio</title>
+<meta name="description" content="EB-1A evidence portfolio of Nihar Reddy Karra, Cloud Support Engineer II at Amazon Web Services: judging, publications, awards and contributions with supporting documents.">
+<meta name="author" content="Nihar Reddy Karra">
+<meta name="theme-color" content="#4338ca">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="canonical" href="https://niharkarra.github.io/eb1a-tracker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nihar Reddy Karra · EB-1A Evidence Portfolio">
+<meta property="og:title" content="Nihar Reddy Karra · EB-1A Evidence Portfolio">
+<meta property="og:description" content="Judging, publications, awards and contributions, organized by the EB-1A criteria, with supporting documents.">
+<meta property="og:url" content="https://niharkarra.github.io/eb1a-tracker/">
+<meta property="og:image" content="https://niharkarra.github.io/eb1a-tracker/docs/screenshot-home.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="950">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nihar Reddy Karra · EB-1A Evidence Portfolio">
+<meta name="twitter:description" content="Judging, publications, awards and contributions, organized by the EB-1A criteria, with supporting documents.">
+<meta name="twitter:image" content="https://niharkarra.github.io/eb1a-tracker/docs/screenshot-home.jpg">
 <style>
   :root {
     --bg: #f4f6fb; --surface: #ffffff; --surface-2: #f8f9fc; --text: #111827; --muted: #5b6475;
@@ -153,6 +172,12 @@
   .ev-sec-title { display: flex; align-items: center; gap: 8px; font-size: .74rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--c); }
   .ev-sec .card-foot { padding-top: 0; }
   .crit.hidden-by-filter { display: none; }
+  .updated { margin-top: 6px; font-size: .8rem; color: rgb(255 255 255 / .78); display: inline-flex; align-items: center; gap: 6px; }
+  .updated::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 3px rgb(74 222 128 / .25); }
+  .item-link { display: flex; }
+  .copy-link { font-size: .78rem; }
+  .ev:target, .ev.flash { animation: flash 1.6s ease; }
+  @keyframes flash { 0%, 40% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 55%, transparent); } 100% { box-shadow: none; } }
   .overview { margin-top: 8px; }
   .ov-intro { margin: 0 0 14px; max-width: 900px; color: var(--muted); }
   .ov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; align-items: stretch; }
@@ -398,6 +423,7 @@
     .reveal { opacity: 1 !important; transform: none !important; }
     .scroll-progress, .to-top, .hero::before, .hero::after { display: none !important; }
     .hero h1 { background: none; color: #000; }
+    .updated { color: #333; }
     .no-print, .toolbar, .filters, #toast, .tabs, .stats, footer .owner-only { display: none !important; }
     .hero { background: none; color: #000; padding: 0 0 12px; }
     body { background: #fff; color: #000; }
@@ -473,6 +499,7 @@
       <h1>Nihar Reddy Karra</h1>
       <div class="sub">Cloud Support Engineer II, Amazon Web Services · Dallas–Fort Worth, Texas</div>
       <div class="sub small">A portfolio of Nihar's judging, publications, awards and contributions, organized by the EB-1A criteria. Select a criterion to see each item and its supporting documents.</div>
+      <div class="updated" id="updated" hidden></div>
       <nav class="profiles" aria-label="Profiles"><a href="https://www.linkedin.com/in/niharkarra/" target="_blank" rel="noopener noreferrer"><img src="assets/icons/linkedin.png" alt="" width="16" height="16">LinkedIn ↗</a><a href="https://scholar.google.com/citations?user=xuB6H7AAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><img src="assets/icons/scholar.png" alt="" width="16" height="16">Google Scholar ↗</a><a href="https://orcid.org/0009-0006-6051-7142" target="_blank" rel="noopener noreferrer"><img src="assets/icons/orcid.png" alt="" width="16" height="16">ORCID ↗</a><a href="https://www.researchgate.net/profile/Nihar-Karra/research" target="_blank" rel="noopener noreferrer"><img src="assets/icons/researchgate.png" alt="" width="16" height="16">ResearchGate ↗</a><a href="https://www.webofscience.com/wos/author/record/NOE-6170-2025" target="_blank" rel="noopener noreferrer"><img src="assets/icons/wos.png" alt="" width="16" height="16">Web of Science ↗</a><a href="https://portablegeneratorsreview.academia.edu/NIHARKARRA" target="_blank" rel="noopener noreferrer"><img src="assets/icons/academia.png" alt="" width="16" height="16">Academia ↗</a><a href="https://scholarprofiles.com/0000-9502-8441" target="_blank" rel="noopener noreferrer"><img src="assets/icons/scholarprofiles.png" alt="" width="16" height="16">ScholarProfiles ↗</a><a href="https://www.credly.com/users/nihar-karra" target="_blank" rel="noopener noreferrer"><img src="assets/icons/credly.png" alt="" width="16" height="16">Credly ↗</a></nav>
     </div>
     <div class="toolbar">
@@ -902,6 +929,12 @@ function repoFiles(files, ownerId) {
 async function loadRepoData() {
   try {
     const r = await fetch('data/entries.json', { cache: 'no-cache' });
+    const lm = r.headers.get('last-modified');
+    if (lm && !isNaN(Date.parse(lm))) {
+      const el = document.getElementById('updated');
+      el.textContent = 'Last updated ' + new Date(lm).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+      el.hidden = false;
+    }
     if (!r.ok) return;
     const d = await r.json();
     const mk = (list, clean) => (Array.isArray(list) ? list : []).map(e => {
@@ -1030,6 +1063,7 @@ function evidenceDetail(i) {
       (i.links || []).length ? h('div', { class: 'card-foot' },
         ...(i.links || []).map(l => safeUrl(l) ? h('a', { class: 'chip', href: l, target: '_blank', rel: 'noopener noreferrer' }, '🔗 ' + host(l)) : h('span', { class: 'chip' }, l))) : null,
       i.tags && i.tags.length ? h('div', { class: 'tags' }, i.tags.map(t => h('span', { class: 'tag' }, '#' + t))) : null,
+    i.repo ? itemLinkRow(i) : null,
       i.repo ? null : h('div', { class: 'actions no-print owner-only' },
         h('button', { type: 'button', onclick: () => openForm(i) }, 'Edit'),
         h('button', { type: 'button', class: 'danger', onclick: () => removeItem(i) }, 'Delete')));
@@ -1045,6 +1079,7 @@ function evidenceDetail(i) {
         (/pdf$/i.test(f.name) ? '📄 ' : isImg(f) ? '🖼️ ' : '📎 ') + f.name)),
       ...(i.links || []).map(l => safeUrl(l) ? h('a', { class: 'chip', href: l, target: '_blank', rel: 'noopener noreferrer' }, '🔗 ' + host(l)) : h('span', { class: 'chip' }, l))) : null,
     i.tags && i.tags.length ? h('div', { class: 'tags' }, i.tags.map(t => h('span', { class: 'tag' }, '#' + t))) : null,
+    i.repo ? itemLinkRow(i) : null,
     i.repo ? null : h('div', { class: 'actions no-print owner-only' },
       h('button', { type: 'button', onclick: () => openForm(i) }, 'Edit'),
       h('button', { type: 'button', class: 'danger', onclick: () => removeItem(i) }, 'Delete')));
@@ -1621,11 +1656,30 @@ const OVERVIEW = [
   { id: 'salary', key: ['aws-employment-evl'],
     claim: () => 'Employed by Amazon Web Services since July 2020. Compensation records are available on request.' },
 ];
+// ---------- Shareable links to one item: #item-<id> opens the criterion and the item ----------
+const itemHash = i => '#item-' + i.id.replace(/^repo-/, '');
+function itemLinkRow(i) {
+  return h('div', { class: 'item-link no-print' },
+    h('button', { type: 'button', class: 'chip copy-link', title: 'Copy a link that opens this item', onclick: async e => {
+      e.stopPropagation();
+      const url = location.origin + location.pathname + itemHash(i);
+      history.replaceState(null, '', itemHash(i));
+      try { await navigator.clipboard.writeText(url); toast('Link copied. It opens this item directly.'); }
+      catch { toast('Link is in the address bar. Copy it from there.'); }
+    } }, '🔗 Copy link to this item'));
+}
+function openFromHash() {
+  const m = /^#item-([\w-]+)$/.exec(location.hash);
+  if (m && items.some(i => i.id === 'repo-' + m[1])) jumpToEntry(m[1]);
+}
+addEventListener('hashchange', openFromHash);
 function jumpToEntry(id) {
   const it = items.find(i => i.id === 'repo-' + id); if (!it) return;
   openCrit.add(it.criterion); openItems.add(it.id); renderCriteria();
   const el = document.getElementById('ev-' + it.id.replace(/[^\w-]/g, ''));
-  (el ? el.closest('.ev') : document.getElementById('crit-' + it.criterion))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const target = el ? el.closest('.ev') : document.getElementById('crit-' + it.criterion);
+  target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (el) { const ev = el.closest('.ev'); ev.classList.remove('flash'); void ev.offsetWidth; ev.classList.add('flash'); }
 }
 // Group counts for a criterion, largest first, shown as chips (skipped when everything is in one group).
 function ovBreakdown(list) {
@@ -1742,6 +1796,7 @@ async function init() {
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   await loadRepoData();
   await refresh();
+  openFromHash();
 }
 init();
 </script>
