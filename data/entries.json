@@ -758,7 +758,7 @@
       "criterion": "judging",
       "status": "ready",
       "date": "2025-07-22",
-      "summary": "Manuscript reviewer for Manning Publications. A letter from Radmila Ercegovac, Review Editor (22 July 2025), certifies that Nihar reviewed the book 'Kubernetes Workout' by Tauseef Ameen and remains a member of Manning's reviewer community.",
+      "summary": "Manuscript reviewer for Manning Publications. In July 2025 Nihar reviewed the first four chapters (about 125 pages) of the unedited manuscript of 'Kubernetes Workout' by Tauseef Ameen, covering Kubernetes for application developers, Docker containerization, running Java applications in pods, and Kubernetes deployments. A letter from Radmila Ercegovac, Review Editor (22 July 2025), certifies that he took part in the manuscript review and remains a member of Manning's reviewer community. The manuscript chapters are unpublished and are available on request.",
       "impact": "Manning is a leading technical publisher; its review rounds rely on practitioners recognized for expertise in the book's subject.",
       "links": [],
       "tags": [
@@ -1148,13 +1148,15 @@
     },
     {
       "id": "bdaa-2025-ipc-member",
-      "title": "BDAA' 2025 (Big Data Analytics & Applications, Innsbruck, Austria) · International Program Committee",
+      "title": "BDAA' 2025 and BDAA' 2026 (Big Data Analytics & Applications) · International Program Committee",
       "criterion": "judging",
       "status": "collecting",
-      "date": "2025-06-27",
-      "summary": "Appointed to the International Program Committee of BDAA' 2025, the 1st International Conference on Big Data Analytics & Applications (Innsbruck, Austria, 25-27 November 2025). The appointment was confirmed by Sergey Y. Yurish on 27 June 2025.",
+      "date": "2026-10-28",
+      "summary": "Member of the International Program Committee of the International Conference on Big Data Analytics & Applications in two consecutive years: BDAA' 2025, the 1st edition (Innsbruck, Austria, 25-27 November 2025), appointment confirmed by Chairman Sergey Y. Yurish on 27 June 2025; and BDAA' 2026, the 2nd edition (Las Palmas de Gran Canaria, Spain, 28-30 October 2026), where the conference website lists 'Karra Nihar, Amazon, USA' on the committee.",
       "impact": "Program committee members evaluate and select the papers presented at the conference.",
-      "links": [],
+      "links": [
+        "https://bdaa-conference.com/"
+      ],
       "tags": [
         "program committee",
         "conference",
@@ -1173,6 +1175,18 @@
           "type": "application/pdf",
           "size": 2024408,
           "path": "evidence/judging/BDAA-2025-Call-for-Papers.pdf"
+        },
+        {
+          "name": "BDAA-2026-IPC-Listing-2026-11-29.jpg",
+          "type": "image/jpeg",
+          "size": 426511,
+          "path": "evidence/judging/BDAA-2026-IPC-Listing-2026-11-29.jpg"
+        },
+        {
+          "name": "BDAA-2026-Conference-Page-2026-11-29.jpg",
+          "type": "image/jpeg",
+          "size": 336866,
+          "path": "evidence/judging/BDAA-2026-Conference-Page-2026-11-29.jpg"
         }
       ],
       "group": "Conference and workshop reviewer"
