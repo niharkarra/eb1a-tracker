@@ -1718,11 +1718,12 @@
       "id": "evjai-2025-ai-driven-cloud",
       "title": "AI-Driven Cloud Computing: Predictive vs. Conventional Resource Management",
       "criterion": "authorship",
-      "status": "collecting",
+      "status": "ready",
       "date": "2025",
-      "summary": "First author, with RK Agrawal and WMA Tambe. Euro Vantage Journals of Artificial Intelligence (EVJAI) 2(1), 76-94, 2025. Cited by 10 (Google Scholar, Nov 2026).",
+      "summary": "First author, with RK Agrawal and WMA Tambe. Euro Vantage Journals of Artificial Intelligence (EVJAI) 2(1), 76-94, 2025. Cited by 10 (Google Scholar, Nov 2026). Open access, DOI 10.65923/gb1m1788.",
       "impact": "Journal article on AI-based cloud resource management, cited by other researchers.",
       "links": [
+        "https://doi.org/10.65923/gb1m1788",
         "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xuB6H7AAAAAJ&citation_for_view=xuB6H7AAAAAJ:mB3voiENLucC"
       ],
       "tags": [
@@ -1731,7 +1732,14 @@
         "AI",
         "citations"
       ],
-      "files": [],
+      "files": [
+        {
+          "name": "EVJAI-2025-Paper-First-Page.jpg",
+          "type": "image/jpeg",
+          "size": 197180,
+          "path": "evidence/authorship/EVJAI-2025-Paper-First-Page.jpg"
+        }
+      ],
       "group": "Journal articles"
     },
     {
