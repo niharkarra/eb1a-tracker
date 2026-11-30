@@ -1444,9 +1444,10 @@
       "criterion": "authorship",
       "status": "ready",
       "date": "2025-10-08",
-      "summary": "Nihar is first author. Published in the Proceedings of the 9th International Conference on I-SMAC (IoT in Social, Mobile, Analytics and Cloud), IEEE, ISBN 979-8-3315-7472-7, and presented on 8 October 2025. Certificate of Presentation signed by the conference chairs. Cited by 1 (Google Scholar, Nov 2026).",
+      "summary": "Nihar is first author. Published in the Proceedings of the 9th International Conference on I-SMAC (IoT in Social, Mobile, Analytics and Cloud), IEEE, ISBN 979-8-3315-7472-7, and presented on 8 October 2025. Certificate of Presentation signed by the conference chairs. Cited by 1 (Google Scholar, Nov 2026). Indexed in IEEE Xplore, pp. 48-53, DOI 10.1109/I-SMAC65734.2025.11597587.",
       "impact": "Peer-reviewed IEEE conference paper on Kubernetes-based architectures for scalable IoT systems.",
       "links": [
+        "https://doi.org/10.1109/I-SMAC65734.2025.11597587",
         "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xuB6H7AAAAAJ&citation_for_view=xuB6H7AAAAAJ:R3hNpaxXUhUC"
       ],
       "tags": [
@@ -1546,9 +1547,10 @@
       "criterion": "authorship",
       "status": "ready",
       "date": "2026-03-15",
-      "summary": "Co-authored with Shalini Sudarsan, Milankumar Rana and Manan Agrawal, presented at IEEE SoutheastCon 2026 (March 2026). Certificate of Appreciation from IEEE SoutheastCon recognizing his contribution as an author.",
+      "summary": "Co-authored with Shalini Sudarsan, Milankumar Rana and Manan Agrawal, presented at IEEE SoutheastCon 2026 (March 2026). Certificate of Appreciation from IEEE SoutheastCon recognizing his contribution as an author. Published in the SoutheastCon 2026 proceedings and indexed in IEEE Xplore, pp. 1-6, DOI 10.1109/SoutheastCon63549.2026.11476139.",
       "impact": "IEEE SoutheastCon is the flagship annual conference of IEEE Region 3.",
       "links": [
+        "https://doi.org/10.1109/SoutheastCon63549.2026.11476139",
         "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xuB6H7AAAAAJ&citation_for_view=xuB6H7AAAAAJ:Zph67rFs4hoC"
       ],
       "tags": [
@@ -1580,9 +1582,10 @@
       "criterion": "authorship",
       "status": "ready",
       "date": "2026",
-      "summary": "Chapter 15 (pp. 247-261), co-authored with Shalini Sudarsan, in the Springer Nature book 'Trustworthy AI Systems: Engineering Secure, Scalable, and Responsible Intelligence for Real Applications' (2026). The book is cited by 4 (Google Scholar, Nov 2026).",
+      "summary": "Chapter 15 (pp. 247-261), co-authored with Shalini Sudarsan, in the Springer Nature book 'Trustworthy AI Systems: Engineering Secure, Scalable, and Responsible Intelligence for Real Applications' (2026). The book is cited by 4 (Google Scholar, Nov 2026). Published on SpringerLink, DOI 10.1007/978-3-032-15606-8_15.",
       "impact": "A chapter in a scholarly book from Springer Nature, a major academic publisher.",
       "links": [
+        "https://doi.org/10.1007/978-3-032-15606-8_15",
         "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xuB6H7AAAAAJ&citation_for_view=xuB6H7AAAAAJ:MXK_kJrjxJIC"
       ],
       "tags": [
