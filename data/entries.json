@@ -1542,6 +1542,28 @@
       "group": "Conference papers"
     },
     {
+      "id": "icoris-2026-ieee-paper",
+      "title": "Multi-Agent Coordination with Human Oversight: A Formal Analysis of Responsibility Allocation in AI-Assisted Decision Systems",
+      "criterion": "authorship",
+      "status": "collecting",
+      "date": "2026-09-25",
+      "summary": "Co-authored with Shalini Sudarsan, Nixalkumar Patel, Anshul Sharma, Dharma Rao Gorja and Biky Chouhan. Published in the proceedings of the 2026 8th International Conference on Cybernetics and Intelligent Systems (ICORIS), Bandung, Indonesia, 25-26 September 2026, and indexed in IEEE Xplore, pp. 1-6, DOI 10.1109/ICORIS71889.2026.11768918.",
+      "impact": "Peer-reviewed IEEE conference paper, indexed in IEEE Xplore.",
+      "links": [
+        "https://doi.org/10.1109/ICORIS71889.2026.11768918",
+        "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xuB6H7AAAAAJ&citation_for_view=xuB6H7AAAAAJ:NhqRSupF_l8C"
+      ],
+      "tags": [
+        "IEEE",
+        "conference paper",
+        "multi-agent systems",
+        "human oversight",
+        "responsible AI"
+      ],
+      "files": [],
+      "group": "Conference papers"
+    },
+    {
       "id": "southeastcon-2026-ieee-paper",
       "title": "Quantum-Enhanced Transactional Cloud Operations Using Agentic AI",
       "criterion": "authorship",
