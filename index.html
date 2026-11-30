@@ -1022,7 +1022,7 @@ const isImg = f => /\.(png|jpe?g|gif|webp)$/i.test(f.path || f.name || '');
 // Full evidence for one entry, shown when its row is expanded.
 // Judging entries: sort documents into Invitation / Review papers / Certificate sections.
 const JUDGE_SECTIONS = [
-  ['invite', 'Invitation', /invitation|invite|registration|access-granted|ipc-approval|call-for-papers|application/i],
+  ['invite', 'Invitation', /invitation|invite|registration|access-granted|ipc-approval|ipc-listing|conference-page|call-for-papers|application/i],
   ['work', null, /review-paper|assigned-papers|paper-assignment|review-report|console|dashboard|judging-assignments/i],
   ['cert', 'Certificate and acknowledgment', /certificate|thank-you|letter|lou|credential|badge/i],
 ];
