@@ -1793,7 +1793,15 @@
         "DevOps",
         "systematic review"
       ],
-      "files": [],
+      "files": [
+        {
+          "name": "DevOps-Practices-Systematic-Review-2025-Full-Paper.pdf",
+          "type": "application/pdf",
+          "size": 58063,
+          "path": "evidence/authorship/DevOps-Practices-Systematic-Review-2025-Full-Paper.pdf",
+          "preview": "evidence/authorship/previews/DevOps-Practices-Systematic-Review-2025-Full-Paper.jpg"
+        }
+      ],
       "group": "Preprints and self-published"
     },
     {
