@@ -1545,7 +1545,7 @@
       "id": "icoris-2026-ieee-paper",
       "title": "Multi-Agent Coordination with Human Oversight: A Formal Analysis of Responsibility Allocation in AI-Assisted Decision Systems",
       "criterion": "authorship",
-      "status": "collecting",
+      "status": "ready",
       "date": "2026-09-25",
       "summary": "Co-authored with Shalini Sudarsan, Nixalkumar Patel, Anshul Sharma, Dharma Rao Gorja and Biky Chouhan. Published in the proceedings of the 2026 8th International Conference on Cybernetics and Intelligent Systems (ICORIS), Bandung, Indonesia, 25-26 September 2026, and indexed in IEEE Xplore, pp. 1-6, DOI 10.1109/ICORIS71889.2026.11768918.",
       "impact": "Peer-reviewed IEEE conference paper, indexed in IEEE Xplore.",
@@ -1560,7 +1560,14 @@
         "human oversight",
         "responsible AI"
       ],
-      "files": [],
+      "files": [
+        {
+          "name": "ICORIS-2026-IEEE-Paper-First-Page.jpg",
+          "type": "image/jpeg",
+          "size": 387825,
+          "path": "evidence/authorship/ICORIS-2026-IEEE-Paper-First-Page.jpg"
+        }
+      ],
       "group": "Conference papers"
     },
     {
@@ -1746,9 +1753,9 @@
       "id": "jidmis-2026-agentic-ai-devops",
       "title": "Agentic AI for DevOps: A Structured Evidence Map of Verification and Operational Authority in CI/CD, Incident Response, and Infrastructure Management",
       "criterion": "authorship",
-      "status": "collecting",
+      "status": "ready",
       "date": "2026",
-      "summary": "First author, with RK Agrawal, WMA Tambe and A Husain. Journal of Intelligent Decision Making and Information Science 3(15s), 2026.",
+      "summary": "First author, with RK Agrawal, WMA Tambe and A Husain. Journal of Intelligent Decision Making and Information Science 3(15s), 2026. Pages 2457-2488 (eISSN 3079-0875). Received 25 June 2026, revised 5 August 2026 and accepted 15 August 2026 after peer review.",
       "impact": "Journal article mapping how agentic AI is being applied to DevOps operations.",
       "links": [
         "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xuB6H7AAAAAJ&citation_for_view=xuB6H7AAAAAJ:abG-DnoFyZgC"
@@ -1758,7 +1765,14 @@
         "agentic AI",
         "DevOps"
       ],
-      "files": [],
+      "files": [
+        {
+          "name": "JIDMIS-2026-Paper-First-Page.jpg",
+          "type": "image/jpeg",
+          "size": 238298,
+          "path": "evidence/authorship/JIDMIS-2026-Paper-First-Page.jpg"
+        }
+      ],
       "group": "Journal articles"
     },
     {
