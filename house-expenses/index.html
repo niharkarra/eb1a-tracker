@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>House Expenses</title>
+<style>
+  :root { --bg:#f5f6f8; --card:#fff; --text:#1d2330; --muted:#6b7385; --accent:#2f6fed; --danger:#d93a3a; --line:#e3e6ec; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14171d; --card:#1e232c; --text:#e8ebf1; --muted:#9aa3b5; --accent:#6f9bff; --danger:#ff6b6b; --line:#2d3441; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.4 system-ui,sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:960px; margin:0 auto; padding:20px; }
+  h1 { margin:0 0 16px; font-size:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:16px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:end; }
+  label { display:flex; flex-direction:column; font-size:12px; color:var(--muted); gap:4px; }
+  input, select, button { font:inherit; padding:8px 10px; border-radius:6px; border:1px solid var(--line); background:var(--card); color:var(--text); }
+  button { cursor:pointer; background:var(--accent); color:#fff; border:none; }
+  button.ghost { background:transparent; color:var(--text); border:1px solid var(--line); }
+  button.del { background:transparent; color:var(--danger); padding:4px 8px; }
+  .grow { flex:1; min-width:140px; }
+  .total { font-size:28px; font-weight:700; }
+  .muted { color:var(--muted); }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .bar { height:10px; background:var(--accent); border-radius:5px; }
+  .barwrap { background:var(--line); border-radius:5px; width:100%; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:700px){ .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>🏠 House Expenses</h1>
+
+  <div class="card row">
+    <label>Month <input type="month" id="month"></label>
+    <div style="margin-left:auto" class="row">
+      <button class="ghost" id="exportJson">Export JSON</button>
+      <button class="ghost" id="exportCsv">Export CSV</button>
+      <button class="ghost" id="importBtn">Import JSON</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+    </div>
+  </div>
+
+  <form class="card row" id="form">
+    <label>Date <input type="date" id="date" required></label>
+    <label>Category
+      <select id="category"></select>
+    </label>
+    <label>Amount <input type="number" id="amount" step="0.01" min="0" required placeholder="0.00"></label>
+    <label class="grow">Note <input type="text" id="note" placeholder="Optional"></label>
+    <button type="submit" id="submitBtn">Add expense</button>
+    <button type="button" class="ghost" id="cancelEdit" hidden>Cancel</button>
+  </form>
+
+  <div class="card">
+    <div class="muted">Total for selected month</div>
+    <div class="total" id="total">$0.00</div>
+    <div class="muted" id="vsPrev"></div>
+  </div>
+
+  <div class="card" style="overflow-x:auto">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <h3 style="margin:0">Month-wise comparison</h3>
+      <label style="flex-direction:row;align-items:center;gap:6px">Months shown
+        <select id="span"><option value="3">3</option><option value="6" selected>6</option><option value="12">12</option></select>
+      </label>
+    </div>
+    <p class="muted" style="margin:6px 0 10px">Ends at the selected month. The last column compares it to the month before: red = higher, green = lower.</p>
+    <table id="cmp"></table>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Recurring expenses</h3>
+    <p class="muted" style="margin-top:0">Added automatically to every month from the start month to the end month (leave the end empty for no end). They show in the month-wise comparison and totals.</p>
+    <form class="row" id="recForm">
+      <label class="grow">Name <input type="text" id="recName" required placeholder="e.g. AAA Membership"></label>
+      <label>Amount <input type="number" id="recAmt" step="0.01" min="0" required style="width:110px"></label>
+      <label>Day <input type="number" id="recDay" min="1" max="31" value="1" required style="width:70px"></label>
+      <label>Start <input type="month" id="recStart" required></label>
+      <label>End (optional) <input type="month" id="recEnd"></label>
+      <button type="submit">Add recurring</button>
+    </form>
+    <table style="margin-top:10px"><tbody id="recRows"></tbody></table>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Typical monthly costs</h3>
+    <p class="muted" style="margin-top:0">Edit the amounts, save, then add them all to the selected month. Categories already logged for that month are skipped.</p>
+    <table><tbody id="tplRows"></tbody></table>
+    <div class="row" style="margin-top:10px">
+      <span class="muted">Template total: <b id="tplTotal"></b></span>
+      <button class="ghost" id="tplSave" style="margin-left:auto">Save template</button>
+      <button id="tplApply">Add to selected month</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Expenses</h3>
+    <table>
+      <thead><tr><th>Date</th><th>Category</th><th>Note</th><th class="num">Amount</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="muted" id="empty" hidden>No expenses for this month yet.</p>
+  </div>
+
+  <p class="muted">Data is stored only in this browser (localStorage). Use Export to back it up.</p>
+</main>
+
+<script>
+const CATS = ["Rent / Mortgage","Utilities","Electricity","Water","Gas","Internet","Groceries","Maintenance & Repairs","Cleaning","Furniture & Decor","Insurance","Property Tax","School Tax","HOA / Society","Mortgage Principal","Mortgage Interest","Escrow","Home Warranty","Condo Insurance","Other"];
+const KEY = "houseExpenses.v1";
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString(undefined, {style:"currency", currency:"USD"});
+let items = JSON.parse(localStorage.getItem(KEY) || "[]");
+let editId = null;
+
+const save = () => localStorage.setItem(KEY, JSON.stringify(items));
+const ym = d => d.slice(0,7);
+const today = () => new Date().toISOString().slice(0,10);
+
+$("category").innerHTML = CATS.map(c => `<option>${c}</option>`).join("");
+$("month").value = today().slice(0,7);
+$("date").value = today();
+
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+const RULES_KEY = "houseExpenses.recurring.v1";
+let rules = JSON.parse(localStorage.getItem(RULES_KEY) || "[]");
+const saveRules = () => localStorage.setItem(RULES_KEY, JSON.stringify(rules));
+function recFor(m){
+  const [y,mo] = m.split("-").map(Number), last = new Date(y, mo, 0).getDate();
+  return rules.filter(r => r.start <= m && (!r.end || m <= r.end)).map(r => ({
+    id: "rec-"+r.id+"-"+m, date: m+"-"+String(Math.min(r.day,last)).padStart(2,"0"),
+    category: r.name, amount: r.amount, note: "Recurring", recurring: true }));
+}
+const inMonth = m => [...items.filter(i => ym(i.date) === m), ...recFor(m)];
+const sumFor = m => inMonth(m).reduce((a,i) => a + i.amount, 0);
+
+function prevMonth(m){ const [y,mo] = m.split("-").map(Number); const d = new Date(y, mo-2, 1); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"); }
+
+function render() {
+  const m = $("month").value;
+  const list = inMonth(m).sort((a,b) => b.date.localeCompare(a.date));
+  const total = list.reduce((a,i) => a + i.amount, 0);
+  $("total").textContent = fmt(total);
+  const prev = sumFor(prevMonth(m));
+  $("vsPrev").textContent = prev ? `${total>=prev?"▲":"▼"} ${fmt(Math.abs(total-prev))} vs previous month (${fmt(prev)})` : "";
+
+  $("rows").innerHTML = list.map(i => `<tr>
+    <td>${esc(i.date)}</td><td>${esc(i.category)}</td><td>${esc(i.note||"")}</td>
+    <td class="num">${fmt(i.amount)}</td>
+    <td class="num">${i.recurring ? '<span class="muted">↻ recurring</span>' : `<button class="ghost" data-edit="${esc(i.id)}">Edit</button> <button class="del" data-del="${esc(i.id)}">✕</button>`}</td></tr>`).join("");
+  $("empty").hidden = list.length > 0;
+
+  renderCmp(m);
+}
+
+function renderCmp(m){
+  const n = parseInt($("span").value, 10);
+  const months = []; let cur = m;
+  for (let k=0;k<n;k++){ months.unshift(cur); cur = prevMonth(cur); }
+  const data = {}; // category -> month -> sum
+  months.forEach(mm => inMonth(mm).forEach(i => {
+    (data[i.category] ||= {})[mm] = ((data[i.category]||{})[mm]||0) + i.amount; }));
+  const cats = Object.keys(data).sort((a,b) => (data[b][m]||0) - (data[a][m]||0) || a.localeCompare(b));
+  if (!cats.length) { $("cmp").innerHTML = '<tr><td class="muted">No expenses in these months yet.</td></tr>'; return; }
+  const cell = v => v ? fmt(v) : '<span class="muted">—</span>';
+  const diff = (cur, prev) => { const d = Math.round((cur-prev)*100)/100; if (!d) return '<span class="muted">—</span>';
+    return `<span style="color:${d>0?'var(--danger)':'#2e9d5b'}">${d>0?'▲':'▼'} ${fmt(Math.abs(d))}</span>`; };
+  const pm = months[months.length-2];
+  const head = `<tr><th>Category</th>${months.map(x=>`<th class="num">${x}</th>`).join("")}${pm?'<th class="num">vs prev</th>':''}</tr>`;
+  const body = cats.map(c => `<tr><td>${esc(c)}</td>${months.map(x=>`<td class="num">${cell(data[c][x])}</td>`).join("")}${pm?`<td class="num">${diff(data[c][m]||0, data[c][pm]||0)}</td>`:''}</tr>`).join("");
+  const tots = months.map(x => cats.reduce((a,c) => a + (data[c][x]||0), 0));
+  const foot = `<tr style="font-weight:700"><td>Total</td>${tots.map(v=>`<td class="num">${fmt(v)}</td>`).join("")}${pm?`<td class="num">${diff(tots[tots.length-1], tots[tots.length-2])}</td>`:''}</tr>`;
+  $("cmp").innerHTML = `<thead>${head}</thead><tbody>${body}</tbody><tfoot>${foot}</tfoot>`;
+}
+$("span").onchange = render;
+
+function resetForm(){ editId=null; $("form").reset(); $("date").value = today(); $("submitBtn").textContent="Add expense"; $("cancelEdit").hidden=true; }
+
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const rec = { id: editId || crypto.randomUUID(), date:$("date").value, category:$("category").value,
+                amount: Math.round(parseFloat($("amount").value)*100)/100, note:$("note").value.trim() };
+  if (!(rec.amount >= 0)) return;
+  items = editId ? items.map(i => i.id===editId ? rec : i) : [...items, rec];
+  save(); $("month").value = ym(rec.date); resetForm(); render();
+});
+$("cancelEdit").onclick = resetForm;
+$("month").onchange = render;
+
+$("rows").addEventListener("click", e => {
+  const del = e.target.dataset.del, ed = e.target.dataset.edit;
+  if (del && confirm("Delete this expense?")) { items = items.filter(i => i.id!==del); save(); render(); }
+  if (ed) { const i = items.find(x => x.id===ed); editId = ed;
+    $("date").value=i.date; $("category").value=i.category; $("amount").value=i.amount; $("note").value=i.note||"";
+    $("submitBtn").textContent="Save changes"; $("cancelEdit").hidden=false; window.scrollTo({top:0,behavior:"smooth"}); }
+});
+
+function download(name, text, type){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click(); URL.revokeObjectURL(a.href); }
+$("exportJson").onclick = () => download("house-expenses.json", JSON.stringify({version:2, expenses:items, recurring:rules, template:tpl},null,2), "application/json");
+$("exportCsv").onclick = () => {
+  const q = s => `"${String(s).replace(/"/g,'""')}"`;
+  const safe = s => /^[=+\-@\t\r]/.test(s) ? "'"+s : s;
+  const csv = ["date,category,amount,note", ...items.map(i => [i.date,q(i.category),i.amount,q(safe(i.note||""))].join(","))].join("\n");
+  download("house-expenses.csv", csv, "text/csv");
+};
+$("importBtn").onclick = () => $("importFile").click();
+$("importFile").onchange = async e => {
+  try {
+    const raw = JSON.parse(await e.target.files[0].text());
+    const data = Array.isArray(raw) ? raw : raw.expenses;
+    if (!Array.isArray(data)) throw 0;
+    if (!Array.isArray(raw) && Array.isArray(raw.recurring)) {
+      const rids = new Set(rules.map(r => r.id));
+      rules = [...rules, ...raw.recurring.filter(r => r && r.name && typeof r.amount==="number" && /^\d{4}-\d{2}$/.test(r.start) && !rids.has(r.id))
+        .map(r => ({id:String(r.id||crypto.randomUUID()), name:String(r.name), amount:r.amount, day:Math.min(31,Math.max(1,parseInt(r.day,10)||1)),
+                    start:r.start, end:/^\d{4}-\d{2}$/.test(r.end||"") ? r.end : ""}))];
+      saveRules(); renderRules();
+    }
+    const clean = data.filter(i => /^\d{4}-\d{2}-\d{2}$/.test(i.date) && typeof i.amount==="number" && i.category)
+      .map(i => ({id: String(i.id || crypto.randomUUID()), date:i.date, category:String(i.category), amount:i.amount, note:String(i.note||"")}));
+    const ids = new Set(items.map(i=>i.id));
+    items = [...items, ...clean.filter(i => !ids.has(i.id))];
+    save(); render();
+  } catch { alert("Invalid file."); }
+  e.target.value = "";
+};
+
+// Typical monthly costs template (amounts start at 0; enter your own, they are saved only in your browser)
+const TPL_KEY = "houseExpenses.template.v1";
+const TPL_DEFAULT = {"Mortgage Principal":0,"Mortgage Interest":0,"Escrow":0,"HOA / Society":0,
+  "Home Warranty":0,"Condo Insurance":0,"Electricity":0,"Water":0,"Internet":0};
+let tpl = JSON.parse(localStorage.getItem(TPL_KEY) || "null") || {...TPL_DEFAULT};
+
+function renderTpl(){
+  $("tplRows").innerHTML = Object.entries(tpl).map(([c,v]) =>
+    `<tr><td>${esc(c)}</td><td class="num"><input type="number" step="0.01" min="0" value="${Number(v)}" data-tpl="${esc(c)}" style="width:120px;text-align:right"></td></tr>`).join("");
+  updTplTotal();
+}
+function readTpl(){
+  document.querySelectorAll("[data-tpl]").forEach(inp => { const v = parseFloat(inp.value); tpl[inp.dataset.tpl] = v >= 0 ? Math.round(v*100)/100 : 0; });
+}
+function updTplTotal(){ readTpl(); $("tplTotal").textContent = fmt(Object.values(tpl).reduce((a,b)=>a+b,0)); }
+$("tplRows").addEventListener("input", updTplTotal);
+$("tplSave").onclick = () => { readTpl(); localStorage.setItem(TPL_KEY, JSON.stringify(tpl)); alert("Template saved."); };
+$("tplApply").onclick = () => {
+  readTpl();
+  const m = $("month").value;
+  const have = new Set(inMonth(m).map(i => i.category));
+  const add = Object.entries(tpl).filter(([c,v]) => v > 0 && !have.has(c))
+    .map(([c,v]) => ({id: crypto.randomUUID(), date: m+"-01", category: c, amount: v, note: "Typical monthly cost"}));
+  if (!add.length) { alert("Nothing to add: every template category is already logged for this month."); return; }
+  items = [...items, ...add]; save(); render();
+};
+function renderRules(){
+  $("recRows").innerHTML = rules.map(r => `<tr><td>${esc(r.name)}</td><td class="num">${fmt(r.amount)}</td>
+    <td class="muted">day ${r.day}, ${esc(r.start)} → ${r.end ? esc(r.end) : "ongoing"}</td>
+    <td class="num"><button class="del" data-rdel="${esc(r.id)}">✕</button></td></tr>`).join("")
+    || '<tr><td class="muted">No recurring expenses yet.</td></tr>';
+}
+$("recStart").value = today().slice(0,7);
+$("recForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const r = { id: crypto.randomUUID(), name: $("recName").value.trim(), amount: Math.round(parseFloat($("recAmt").value)*100)/100,
+              day: Math.min(31, Math.max(1, parseInt($("recDay").value,10)||1)), start: $("recStart").value, end: $("recEnd").value };
+  if (!r.name || !(r.amount >= 0) || !r.start) return;
+  if (r.end && r.end < r.start) { alert("End month is before the start month."); return; }
+  rules = [...rules, r]; saveRules(); $("recForm").reset(); $("recDay").value = 1; $("recStart").value = today().slice(0,7);
+  renderRules(); render();
+});
+$("recRows").addEventListener("click", e => {
+  const id = e.target.dataset.rdel;
+  if (id && confirm("Delete this recurring expense from all months?")) { rules = rules.filter(r => r.id !== id); saveRules(); renderRules(); render(); }
+});
+renderRules();
+renderTpl();
+render();
+</script>
+</body>
+</html>
