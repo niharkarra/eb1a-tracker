@@ -131,10 +131,11 @@ $("date").value = today();
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 const RULES_KEY = "houseExpenses.recurring.v1";
 let rules = JSON.parse(localStorage.getItem(RULES_KEY) || "[]");
+let baseRules = []; // committed in recurring.json next to this page (read-only here)
 const saveRules = () => localStorage.setItem(RULES_KEY, JSON.stringify(rules));
 function recFor(m){
   const [y,mo] = m.split("-").map(Number), last = new Date(y, mo, 0).getDate();
-  return rules.filter(r => r.start <= m && (!r.end || m <= r.end)).map(r => ({
+  return [...baseRules, ...rules].filter(r => r.start <= m && (!r.end || m <= r.end)).map(r => ({
     id: "rec-"+r.id+"-"+m, date: m+"-"+String(Math.min(r.day,last)).padStart(2,"0"),
     category: r.name, amount: r.amount, note: "Recurring", recurring: true }));
 }
@@ -259,9 +260,9 @@ $("tplApply").onclick = () => {
   items = [...items, ...add]; save(); render();
 };
 function renderRules(){
-  $("recRows").innerHTML = rules.map(r => `<tr><td>${esc(r.name)}</td><td class="num">${fmt(r.amount)}</td>
+  $("recRows").innerHTML = [...baseRules.map(r => ({...r, base:true})), ...rules].map(r => `<tr><td>${esc(r.name)}</td><td class="num">${fmt(r.amount)}</td>
     <td class="muted">day ${r.day}, ${esc(r.start)} → ${r.end ? esc(r.end) : "ongoing"}</td>
-    <td class="num"><button class="del" data-rdel="${esc(r.id)}">✕</button></td></tr>`).join("")
+    <td class="num">${r.base ? '<span class="muted" title="Defined in recurring.json in the repo">saved in repo</span>' : `<button class="del" data-rdel="${esc(r.id)}">✕</button>`}</td></tr>`).join("")
     || '<tr><td class="muted">No recurring expenses yet.</td></tr>';
 }
 $("recStart").value = today().slice(0,7);
@@ -281,6 +282,12 @@ $("recRows").addEventListener("click", e => {
 renderRules();
 renderTpl();
 render();
+fetch("recurring.json").then(r => r.ok ? r.json() : []).then(j => {
+  baseRules = (Array.isArray(j) ? j : []).filter(r => r && r.name && typeof r.amount==="number" && /^\d{4}-\d{2}$/.test(r.start))
+    .map(r => ({id:"repo-"+String(r.id||r.name), name:String(r.name), amount:r.amount, day:Math.min(31,Math.max(1,parseInt(r.day,10)||1)),
+                start:r.start, end:/^\d{4}-\d{2}$/.test(r.end||"") ? r.end : ""}));
+  renderRules(); render();
+}).catch(() => {});
 </script>
 </body>
 </html>
