@@ -76,6 +76,20 @@
   </div>
 
   <div class="card">
+    <h3 style="margin-top:0">Recurring expenses</h3>
+    <p class="muted" style="margin-top:0">Added automatically to every month from the start month to the end month (leave the end empty for no end). They show in the month-wise comparison and totals.</p>
+    <form class="row" id="recForm">
+      <label class="grow">Name <input type="text" id="recName" required placeholder="e.g. AAA Membership"></label>
+      <label>Amount <input type="number" id="recAmt" step="0.01" min="0" required style="width:110px"></label>
+      <label>Day <input type="number" id="recDay" min="1" max="31" value="1" required style="width:70px"></label>
+      <label>Start <input type="month" id="recStart" required></label>
+      <label>End (optional) <input type="month" id="recEnd"></label>
+      <button type="submit">Add recurring</button>
+    </form>
+    <table style="margin-top:10px"><tbody id="recRows"></tbody></table>
+  </div>
+
+  <div class="card">
     <h3 style="margin-top:0">Typical monthly costs</h3>
     <p class="muted" style="margin-top:0">Edit the amounts, save, then add them all to the selected month. Categories already logged for that month are skipped.</p>
     <table><tbody id="tplRows"></tbody></table>
@@ -115,13 +129,23 @@ $("month").value = today().slice(0,7);
 $("date").value = today();
 
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-const sumFor = m => items.filter(i => ym(i.date) === m).reduce((a,i) => a + i.amount, 0);
+const RULES_KEY = "houseExpenses.recurring.v1";
+let rules = JSON.parse(localStorage.getItem(RULES_KEY) || "[]");
+const saveRules = () => localStorage.setItem(RULES_KEY, JSON.stringify(rules));
+function recFor(m){
+  const [y,mo] = m.split("-").map(Number), last = new Date(y, mo, 0).getDate();
+  return rules.filter(r => r.start <= m && (!r.end || m <= r.end)).map(r => ({
+    id: "rec-"+r.id+"-"+m, date: m+"-"+String(Math.min(r.day,last)).padStart(2,"0"),
+    category: r.name, amount: r.amount, note: "Recurring", recurring: true }));
+}
+const inMonth = m => [...items.filter(i => ym(i.date) === m), ...recFor(m)];
+const sumFor = m => inMonth(m).reduce((a,i) => a + i.amount, 0);
 
 function prevMonth(m){ const [y,mo] = m.split("-").map(Number); const d = new Date(y, mo-2, 1); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"); }
 
 function render() {
   const m = $("month").value;
-  const list = items.filter(i => ym(i.date) === m).sort((a,b) => b.date.localeCompare(a.date));
+  const list = inMonth(m).sort((a,b) => b.date.localeCompare(a.date));
   const total = list.reduce((a,i) => a + i.amount, 0);
   $("total").textContent = fmt(total);
   const prev = sumFor(prevMonth(m));
@@ -130,7 +154,7 @@ function render() {
   $("rows").innerHTML = list.map(i => `<tr>
     <td>${esc(i.date)}</td><td>${esc(i.category)}</td><td>${esc(i.note||"")}</td>
     <td class="num">${fmt(i.amount)}</td>
-    <td class="num"><button class="ghost" data-edit="${esc(i.id)}">Edit</button> <button class="del" data-del="${esc(i.id)}">✕</button></td></tr>`).join("");
+    <td class="num">${i.recurring ? '<span class="muted">↻ recurring</span>' : `<button class="ghost" data-edit="${esc(i.id)}">Edit</button> <button class="del" data-del="${esc(i.id)}">✕</button>`}</td></tr>`).join("");
   $("empty").hidden = list.length > 0;
 
   renderCmp(m);
@@ -141,8 +165,8 @@ function renderCmp(m){
   const months = []; let cur = m;
   for (let k=0;k<n;k++){ months.unshift(cur); cur = prevMonth(cur); }
   const data = {}; // category -> month -> sum
-  items.forEach(i => { const mm = ym(i.date); if (!months.includes(mm)) return;
-    (data[i.category] ||= {})[mm] = ((data[i.category]||{})[mm]||0) + i.amount; });
+  months.forEach(mm => inMonth(mm).forEach(i => {
+    (data[i.category] ||= {})[mm] = ((data[i.category]||{})[mm]||0) + i.amount; }));
   const cats = Object.keys(data).sort((a,b) => (data[b][m]||0) - (data[a][m]||0) || a.localeCompare(b));
   if (!cats.length) { $("cmp").innerHTML = '<tr><td class="muted">No expenses in these months yet.</td></tr>'; return; }
   const cell = v => v ? fmt(v) : '<span class="muted">—</span>';
@@ -179,7 +203,7 @@ $("rows").addEventListener("click", e => {
 });
 
 function download(name, text, type){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click(); URL.revokeObjectURL(a.href); }
-$("exportJson").onclick = () => download("house-expenses.json", JSON.stringify(items,null,2), "application/json");
+$("exportJson").onclick = () => download("house-expenses.json", JSON.stringify({version:2, expenses:items, recurring:rules, template:tpl},null,2), "application/json");
 $("exportCsv").onclick = () => {
   const q = s => `"${String(s).replace(/"/g,'""')}"`;
   const safe = s => /^[=+\-@\t\r]/.test(s) ? "'"+s : s;
@@ -189,8 +213,16 @@ $("exportCsv").onclick = () => {
 $("importBtn").onclick = () => $("importFile").click();
 $("importFile").onchange = async e => {
   try {
-    const data = JSON.parse(await e.target.files[0].text());
+    const raw = JSON.parse(await e.target.files[0].text());
+    const data = Array.isArray(raw) ? raw : raw.expenses;
     if (!Array.isArray(data)) throw 0;
+    if (!Array.isArray(raw) && Array.isArray(raw.recurring)) {
+      const rids = new Set(rules.map(r => r.id));
+      rules = [...rules, ...raw.recurring.filter(r => r && r.name && typeof r.amount==="number" && /^\d{4}-\d{2}$/.test(r.start) && !rids.has(r.id))
+        .map(r => ({id:String(r.id||crypto.randomUUID()), name:String(r.name), amount:r.amount, day:Math.min(31,Math.max(1,parseInt(r.day,10)||1)),
+                    start:r.start, end:/^\d{4}-\d{2}$/.test(r.end||"") ? r.end : ""}))];
+      saveRules(); renderRules();
+    }
     const clean = data.filter(i => /^\d{4}-\d{2}-\d{2}$/.test(i.date) && typeof i.amount==="number" && i.category)
       .map(i => ({id: String(i.id || crypto.randomUUID()), date:i.date, category:String(i.category), amount:i.amount, note:String(i.note||"")}));
     const ids = new Set(items.map(i=>i.id));
@@ -220,12 +252,33 @@ $("tplSave").onclick = () => { readTpl(); localStorage.setItem(TPL_KEY, JSON.str
 $("tplApply").onclick = () => {
   readTpl();
   const m = $("month").value;
-  const have = new Set(items.filter(i => ym(i.date) === m).map(i => i.category));
+  const have = new Set(inMonth(m).map(i => i.category));
   const add = Object.entries(tpl).filter(([c,v]) => v > 0 && !have.has(c))
     .map(([c,v]) => ({id: crypto.randomUUID(), date: m+"-01", category: c, amount: v, note: "Typical monthly cost"}));
   if (!add.length) { alert("Nothing to add: every template category is already logged for this month."); return; }
   items = [...items, ...add]; save(); render();
 };
+function renderRules(){
+  $("recRows").innerHTML = rules.map(r => `<tr><td>${esc(r.name)}</td><td class="num">${fmt(r.amount)}</td>
+    <td class="muted">day ${r.day}, ${esc(r.start)} → ${r.end ? esc(r.end) : "ongoing"}</td>
+    <td class="num"><button class="del" data-rdel="${esc(r.id)}">✕</button></td></tr>`).join("")
+    || '<tr><td class="muted">No recurring expenses yet.</td></tr>';
+}
+$("recStart").value = today().slice(0,7);
+$("recForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const r = { id: crypto.randomUUID(), name: $("recName").value.trim(), amount: Math.round(parseFloat($("recAmt").value)*100)/100,
+              day: Math.min(31, Math.max(1, parseInt($("recDay").value,10)||1)), start: $("recStart").value, end: $("recEnd").value };
+  if (!r.name || !(r.amount >= 0) || !r.start) return;
+  if (r.end && r.end < r.start) { alert("End month is before the start month."); return; }
+  rules = [...rules, r]; saveRules(); $("recForm").reset(); $("recDay").value = 1; $("recStart").value = today().slice(0,7);
+  renderRules(); render();
+});
+$("recRows").addEventListener("click", e => {
+  const id = e.target.dataset.rdel;
+  if (id && confirm("Delete this recurring expense from all months?")) { rules = rules.filter(r => r.id !== id); saveRules(); renderRules(); render(); }
+});
+renderRules();
 renderTpl();
 render();
 </script>
