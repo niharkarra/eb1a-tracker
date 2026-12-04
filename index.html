@@ -232,6 +232,14 @@
   .ov-date { color: var(--muted); font-size: .78rem; white-space: nowrap; flex: none; }
   .ov-all { margin-top: auto; align-self: flex-start; font-size: .84rem; padding: 5px 12px; }
   .wip { margin-top: 8px; }
+  .notes { margin-top: 8px; }
+  .notes-sub { margin: 4px 0 10px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .notes-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+  .notes-list a { display: flex; flex-direction: column; gap: 2px; height: 100%; padding: 12px 14px; border-radius: var(--radius); background: var(--surface); color: var(--text); border: 1px solid var(--border); text-decoration: none; transition: border-color .15s, transform .15s; }
+  .notes-list a:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .notes-list strong { font-size: .95rem; }
+  .notes-list span { font-size: .86rem; color: var(--muted); }
+  .notes-list small { margin-top: 4px; font-size: .78rem; color: var(--accent); }
   .wip-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
   .wip-list li { display: flex; gap: 12px; align-items: flex-start; background: var(--surface); color: var(--text); border: 1px dashed color-mix(in srgb, var(--warn-solid) 55%, var(--border)); border-radius: var(--radius); padding: 14px 16px; }
   .wip-list li > div { flex: 1; display: flex; flex-direction: column; gap: 2px; }
@@ -698,6 +706,18 @@
       <li><span class="wip-icon" aria-hidden="true">📄</span><div><em>In progress</em><strong>Two journal papers</strong><span>Two further journal articles, building on his 2024 and 2025 work, with Google Scholar citations growing toward 40.</span></div></li>
       <li><span class="wip-icon" aria-hidden="true">🎤</span><div><em>In progress</em><strong>Two conferences in 2027</strong><span>Papers or talks at two conferences in 2027.</span></div></li>
       <li><span class="wip-icon" aria-hidden="true">⚖️</span><div><em>In progress</em><strong>More judging</strong><span>Additional peer-review and judging roles for journals, conferences and industry awards.</span></div></li>
+    </ul>
+  </section>
+  <section class="notes" aria-labelledby="notes-heading">
+    <h2 id="notes-heading">Notes</h2>
+    <h3 class="notes-sub">Target memberships</h3>
+    <ul class="notes-list">
+      <li><a href="https://www.bcs.org/membership-and-registrations/become-a-member/bcs-fellowship/#FAQs" target="_blank" rel="noopener noreferrer"><strong>BCS Fellowship (FBCS)</strong><span>BCS, The Chartered Institute for IT</span><small>bcs.org ↗</small></a></li>
+      <li><a href="https://www.sassociety.com/eminent-fellow-membership/" target="_blank" rel="noopener noreferrer"><strong>Eminent Fellow Membership</strong><span>Scholars Academic and Scientific Society (SAS Society)</span><small>sassociety.com ↗</small></a></li>
+      <li><a href="https://membership.scrs.in/#memberships" target="_blank" rel="noopener noreferrer"><strong>SCRS Membership</strong><span>Soft Computing Research Society</span><small>membership.scrs.in ↗</small></a></li>
+      <li><a href="https://www.theiet.org/membership/become-a-member/fellow-membership" target="_blank" rel="noopener noreferrer"><strong>IET Fellow (FIET)</strong><span>The Institution of Engineering and Technology</span><small>theiet.org ↗</small></a></li>
+      <li><a href="https://www.iete.org/iete-membership/" target="_blank" rel="noopener noreferrer"><strong>IETE Fellow (FIETE)</strong><span>Institution of Electronics and Telecommunication Engineers</span><small>iete.org ↗</small></a></li>
+      <li><a href="https://ioaglobal.org/registration/?membership=fellow" target="_blank" rel="noopener noreferrer"><strong>IoA Fellow</strong><span>Institute of Analytics</span><small>ioaglobal.org ↗</small></a></li>
     </ul>
   </section>
 </main>
