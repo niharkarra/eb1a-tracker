@@ -51,6 +51,34 @@ for n, e in enumerate(entries):
     if not e.get("files") and e.get("status") == "ready":
         warnings.append(f"{where}: marked Documented but has no files")
 
+RESPONSES = {"pending", "accepted", "completed", "declined"}
+invites = data.get("invites", []) if isinstance(data, dict) else []
+for n, v in enumerate(invites):
+    where = "invite " + (v.get("id") or f"#{n}")
+    for field in ("id", "title", "type", "response"):
+        if not v.get(field):
+            errors.append(f"{where}: missing '{field}'")
+    if v.get("id") in seen:
+        errors.append(f"{where}: duplicate id")
+    seen.add(v.get("id"))
+    if v.get("response") not in RESPONSES:
+        errors.append(f"{where}: unknown response '{v.get('response')}'")
+    for key in ("received", "due", "completed"):
+        if v.get(key) and not DATE.match(v[key]):
+            errors.append(f"{where}: {key} '{v[key]}' is not YYYY, YYYY-MM or YYYY-MM-DD")
+    if v.get("link") and not str(v["link"]).startswith("https://"):
+        warnings.append(f"{where}: link is not https: {v['link']}")
+    for f in v.get("files", []):
+        for key in ("path", "preview"):
+            p = f.get(key)
+            if not p:
+                continue
+            if not p.startswith("evidence/") or ".." in p:
+                errors.append(f"{where}: {key} '{p}' must stay inside evidence/")
+            elif not os.path.isfile(p):
+                errors.append(f"{where}: {key} not found: {p}")
+            referenced.add(p)
+
 for root, _, names in os.walk("evidence"):
     for name in names:
         p = os.path.join(root, name).replace(os.sep, "/")
@@ -63,5 +91,5 @@ for w in warnings:
     print("warning:", w)
 for e in errors:
     print("error:", e)
-print(f"{len(entries)} entries, {len(referenced)} referenced files, {len(errors)} errors, {len(warnings)} warnings")
+print(f"{len(entries)} entries, {len(invites)} invitations, {len(referenced)} referenced files, {len(errors)} errors, {len(warnings)} warnings")
 sys.exit(1 if errors else 0)

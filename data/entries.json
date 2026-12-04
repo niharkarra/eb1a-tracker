@@ -2237,5 +2237,32 @@
       ]
     }
   ],
-  "invites": []
+  "invites": [
+    {
+      "id": "universitas-reviewer-invitation-2026",
+      "title": "International Peer Reviewer, UNIVERSITAS: Journal of Global Research and Innovation",
+      "type": "journal-review",
+      "response": "accepted",
+      "venue": "UNIVERSITAS: Journal of Global Research and Innovation (E-ISSN 3155-6906)",
+      "publisher": "NorthVision Frontier Research and Development Consultancy, Philippines",
+      "received": "2026-10-05",
+      "link": "https://universitasjournal.com/index.php/about/about",
+      "notes": "Invited by the Editor-in-Chief, Owen Harvey Balocon, to join the journal as an International Peer Reviewer for its monthly, double-blind, multidisciplinary review process. Nihar accepted; manuscripts are assigned by expertise and availability.",
+      "files": [
+        {
+          "name": "Universitas-Reviewer-Invitation-Email-2026-10-05.jpg",
+          "type": "image/jpeg",
+          "size": 176091,
+          "path": "evidence/invitations/Universitas-Reviewer-Invitation-Email-2026-10-05.jpg"
+        },
+        {
+          "name": "Universitas-Reviewer-Invitation-Letter-2026-10-05.pdf",
+          "type": "application/pdf",
+          "size": 230178,
+          "path": "evidence/invitations/Universitas-Reviewer-Invitation-Letter-2026-10-05.pdf",
+          "preview": "evidence/invitations/previews/Universitas-Reviewer-Invitation-Letter-2026-10-05.jpg"
+        }
+      ]
+    }
+  ]
 }

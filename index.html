@@ -684,7 +684,7 @@
       <h2 id="inv-heading">Invitations <span id="inv-tab-count" class="badge"></span></h2>
       <button type="button" class="primary no-print owner-only" id="btn-add-invite">+ Add invitation</button>
     </div>
-    <p class="muted">Invitations you add in this browser (stored only here). Peer-review, judging, program-committee, panel and speaking invitations. Completed reviews and judging count toward the <strong>Judging</strong> criterion.</p>
+    <p class="muted">Invitations Nihar has received to review, judge, serve on committees or speak. They are listed for reference and are not counted as evidence; once a review or judging role is completed and documented, it appears under <strong>Judging</strong>.</p>
     <p id="inv-summary" class="met-summary ok" role="status"></p>
     <div class="filters">
       <label>Search <input type="search" id="i-q" placeholder="Title, journal, publisher…"></label>
@@ -1080,7 +1080,8 @@ function renderStats() {
 }
 // Browser-only invitations, minus any whose title already appears in a repo entry (avoids showing the same review twice).
 const norm = s => (s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-const visibleInvites = () => invites.filter(v => { const k = norm(v.title).slice(0, 40); return !k || !items.some(i => i.repo && norm(i.title + ' ' + i.summary).includes(k)); });
+// Browser-only invitations that count toward Judging. Published invitations (v.repo) are reference only.
+const visibleInvites = () => invites.filter(v => !v.repo).filter(v => { const k = norm(v.title).slice(0, 40); return !k || !items.some(i => i.repo && norm(i.title + ' ' + i.summary).includes(k)); });
 const completedJudging = () => visibleInvites().filter(v => v.response === 'completed' && JUDGING_TYPES.has(v.type)).length;
 
 // Which criteria are expanded; kept across re-renders so saving an entry doesn't collapse the panel.
@@ -1229,7 +1230,7 @@ function renderCriteria() {
     const all = items.filter(i => i.criterion === c.id);
     const list = all.filter(match).sort(SORTERS[filter.sort] || SORTERS.new);
     const judgingInv = c.id === 'judging'
-      ? visibleInvites().filter(v => JUDGING_TYPES.has(v.type)).sort((a, b) => byDateDesc(a, b, 'received')) : [];
+      ? visibleInvites().filter(v => !v.repo && JUDGING_TYPES.has(v.type)).sort((a, b) => byDateDesc(a, b, 'received')) : [];
     const reviews = judgingInv.filter(v => v.response === 'completed').length;
     const ready = all.filter(i => i.status === 'ready').length + reviews;
     const counts = c.id !== 'other';
@@ -1441,10 +1442,12 @@ function renderInvites() {
   const n = k => invites.filter(v => v.response === k).length;
   const venues = new Set(invites.map(v => (v.venue || '').trim().toLowerCase()).filter(Boolean)).size;
   $('#inv-tab-count').textContent = invites.length || '';
-  // Invitations live in this browser only; hide the section until there is one (Judging has an Add button).
-  // The standalone Invitations section is retired; invitations appear inside the Judging criterion.
-  $('#tab-invites').hidden = true;
-  $('#inv-summary').textContent = `${invites.length} invitations · ${n('completed')} completed · ${n('accepted')} accepted · ${n('pending')} pending · ${n('declined')} declined · ${venues} distinct journals/venues`;
+  // Shown once there is at least one invitation (published in data/entries.json or added in this browser).
+  $('#tab-invites').hidden = !invites.length;
+  const pl = (k, one, many) => `${k} ${k === 1 ? one : many}`;
+  $('#inv-summary').textContent = [pl(invites.length, 'invitation', 'invitations'),
+    ...['completed', 'accepted', 'pending', 'declined'].filter(k => n(k)).map(k => `${n(k)} ${k}`),
+    pl(venues, 'journal or venue', 'journals and venues')].join(' · ');
 
   const q = invFilter.q.toLowerCase();
   const list = invites
@@ -1477,10 +1480,12 @@ function inviteCard(v) {
     v.venue || v.publisher ? h('p', {}, h('strong', {}, v.venue || ''), v.venue && v.publisher ? ' · ' : '', v.publisher || '') : null,
     dates ? h('p', { class: 'muted' }, dates) : null,
     v.notes ? h('p', {}, v.notes) : null,
-    v.link ? h('p', {}, safeUrl(v.link) ? h('a', { href: v.link, target: '_blank', rel: 'noopener noreferrer' }, v.link) : v.link) : null,
-    fileList(v.files),
-    thumbs(v.files),
-    v.repo ? h('p', { class: 'muted no-print' }, '📁 Stored in the repo under evidence/. Ask Kiro to change or remove it.')
+    v.link ? h('p', {}, safeUrl(v.link) ? h('a', { href: v.link, target: '_blank', rel: 'noopener noreferrer' }, (() => { try { return new URL(v.link).hostname.replace(/^www\./, '') + ' ↗'; } catch { return v.link; } })()) : v.link) : null,
+    v.repo && (v.files || []).some(hasThumb) ? h('div', { class: 'gallery' }, v.files.filter(hasThumb).map(thumbLink)) : null,
+    v.repo && (v.files || []).length ? h('div', { class: 'card-foot' }, ...v.files.map(fileChip)) : null,
+    v.repo ? null : fileList(v.files),
+    v.repo ? null : thumbs(v.files),
+    v.repo ? null
       : h('div', { class: 'actions no-print' },
       h('button', { type: 'button', onclick: () => openInviteForm(v) }, 'Edit'),
       h('button', { type: 'button', class: 'danger', onclick: () => removeRecord('invites', v, 'Invitation') }, 'Delete')));
