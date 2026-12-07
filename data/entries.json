@@ -1429,7 +1429,7 @@
       "criterion": "contributions",
       "status": "collecting",
       "date": "",
-      "summary": "Author of this official AWS Knowledge Center article (repost.aws/knowledge-center/elastic-beanstalk-invalid-state). The article gives AWS customers a recovery procedure for each failed CloudFormation stack state (CREATE_FAILED, UPDATE_ROLLBACK_FAILED, DELETE_FAILED). Nihar also took part in the companion video recording (October 2025).",
+      "summary": "Author of this official AWS Knowledge Center article (repost.aws/knowledge-center/elastic-beanstalk-invalid-state). The article gives AWS customers a recovery procedure for each failed CloudFormation stack state (CREATE_FAILED, UPDATE_ROLLBACK_FAILED, DELETE_FAILED). Nihar also took part in the companion video recording (October 2025). As of 7 December 2026 the AWS Knowledge Center page shows 12 upvotes and links 'Nihar's video' as its companion explainer.",
       "impact": "Official AWS guidance used by customers worldwide to recover failed Elastic Beanstalk environments.",
       "links": [
         "https://repost.aws/knowledge-center/elastic-beanstalk-invalid-state"
@@ -1441,7 +1441,14 @@
         "article",
         "author"
       ],
-      "files": [],
+      "files": [
+        {
+          "name": "aws-knowledge-center-beanstalk-article-page-2026-12-07.jpg",
+          "type": "image/jpeg",
+          "size": 283176,
+          "path": "evidence/contributions/aws-knowledge-center-beanstalk-article-page-2026-12-07.jpg"
+        }
+      ],
       "group": "Published technical content"
     },
     {
@@ -2015,7 +2022,7 @@
       "group": "Published technical content",
       "status": "collecting",
       "date": "2026-11-22",
-      "summary": "Author of this re:Post article (published November 2026; 83 views in its first week). It explains how to attach a Kiro profile to a member account's Identity Center when Kiro selects the organization-level instance by default.",
+      "summary": "Author of this re:Post article (published November 2026; 83 views in its first week). It explains how to attach a Kiro profile to a member account's Identity Center when Kiro selects the organization-level instance by default. As of 7 December 2026 the article shows 185 views on AWS re:Post, with Nihar named as the author.",
       "impact": "Original solution for a Kiro identity-configuration problem that the product console does not address.",
       "links": [
         "https://repost.aws/articles/ARnoDSUFAgQkCRquMNCrRGvw/how-to-configure-kiro-with-an-account-level-iam-identity-center-when-an-organization-level-instance-exists"
@@ -2028,6 +2035,12 @@
         "author"
       ],
       "files": [
+        {
+          "name": "repost-kiro-account-level-idc-page-2026-12-07.jpg",
+          "type": "image/jpeg",
+          "size": 272742,
+          "path": "evidence/contributions/repost-kiro-account-level-idc-page-2026-12-07.jpg"
+        },
         {
           "name": "rePost-Kiro-Account-Level-IdC-Byline-2026-11-28.png",
           "type": "image/png",
@@ -2043,7 +2056,7 @@
       "group": "Published technical content",
       "status": "collecting",
       "date": "",
-      "summary": "Author of this re:Post article. It identifies the cause of a sign-in redirect loop (an Identity Center application that requires assignments but has none, or a restrictive customer-managed KMS key) and gives two verified fixes.",
+      "summary": "Author of this re:Post article. It identifies the cause of a sign-in redirect loop (an Identity Center application that requires assignments but has none, or a restrictive customer-managed KMS key) and gives two verified fixes. As of 7 December 2026 the article shows 461 views on AWS re:Post, with Nihar named as the author.",
       "impact": "Root-cause analysis and fix for a sign-in failure affecting Kiro enterprise customers.",
       "links": [
         "https://repost.aws/articles/AR8rAx-pcOS2O5OkB0s_4uaw/how-to-resolve-kiro-web-app-redirecting-to-q-developer-page"
@@ -2056,7 +2069,14 @@
         "troubleshooting",
         "author"
       ],
-      "files": []
+      "files": [
+        {
+          "name": "repost-kiro-redirect-q-developer-page-2026-12-07.jpg",
+          "type": "image/jpeg",
+          "size": 261264,
+          "path": "evidence/contributions/repost-kiro-redirect-q-developer-page-2026-12-07.jpg"
+        }
+      ]
     },
     {
       "id": "repost-cancel-q-developer-pro",
@@ -2065,7 +2085,7 @@
       "group": "Published technical content",
       "status": "collecting",
       "date": "",
-      "summary": "Author of this re:Post article. It explains why the unsubscribe option is hidden (no Kiro profile in the subscription's region) and walks customers through cancelling to stop billing.",
+      "summary": "Author of this re:Post article. It explains why the unsubscribe option is hidden (no Kiro profile in the subscription's region) and walks customers through cancelling to stop billing. As of 7 December 2026 the article shows 438 views on AWS re:Post, with Nihar named as the author.",
       "impact": "Practical guidance that resolves a common billing problem for Amazon Q Developer customers.",
       "links": [
         "https://repost.aws/articles/ARW81Qt3yARRu5QRUAp-G8oQ/how-to-cancel-unsubscribe-your-amazon-q-developer-pro-subscription"
@@ -2078,7 +2098,14 @@
         "billing",
         "author"
       ],
-      "files": []
+      "files": [
+        {
+          "name": "repost-cancel-q-developer-pro-page-2026-12-07.jpg",
+          "type": "image/jpeg",
+          "size": 270582,
+          "path": "evidence/contributions/repost-cancel-q-developer-pro-page-2026-12-07.jpg"
+        }
+      ]
     },
     {
       "id": "repost-kiro-enterprise-cross-account",
@@ -2087,7 +2114,7 @@
       "group": "Published technical content",
       "status": "collecting",
       "date": "",
-      "summary": "Author of this re:Post article. It covers onboarding Kiro Enterprise from the management or a member account and explains why existing AssumeRole workflows are unaffected.",
+      "summary": "Author of this re:Post article. It covers onboarding Kiro Enterprise from the management or a member account and explains why existing AssumeRole workflows are unaffected. As of 7 December 2026 the article shows 777 views on AWS re:Post, with Nihar named as the author.",
       "impact": "Architecture guidance for enterprises adopting Kiro across multiple AWS accounts.",
       "links": [
         "https://repost.aws/articles/AR275kg6NETeqZ0Ju445zpfw/how-do-i-set-up-aws-kiro-enterprise-subscription-when-using-a-cross-account-iam-assumerole-architecture"
@@ -2100,7 +2127,14 @@
         "IAM",
         "author"
       ],
-      "files": []
+      "files": [
+        {
+          "name": "repost-kiro-enterprise-cross-account-page-2026-12-07.jpg",
+          "type": "image/jpeg",
+          "size": 297077,
+          "path": "evidence/contributions/repost-kiro-enterprise-cross-account-page-2026-12-07.jpg"
+        }
+      ]
     },
     {
       "id": "repost-codebuild-buildkit",
@@ -2109,7 +2143,7 @@
       "group": "Published technical content",
       "status": "collecting",
       "date": "2025-08-19",
-      "summary": "Author of this re:Post article. It covers enabling BuildKit, supported images, secure secret mounting with Secrets Manager and Parameter Store, and troubleshooting.",
+      "summary": "Author of this re:Post article. It covers enabling BuildKit, supported images, secure secret mounting with Secrets Manager and Parameter Store, and troubleshooting. As of 7 December 2026 the article shows 1.4K views on AWS re:Post, with Nihar named as the author.",
       "impact": "Guidance on secure, faster container builds in AWS CI/CD pipelines.",
       "links": [
         "https://repost.aws/articles/ARbcOKQdE8QhGbwy_9cge2ig/enabling-docker-buildkit-in-aws-codebuild-performance-security-and-secret-management"
@@ -2123,7 +2157,14 @@
         "security",
         "author"
       ],
-      "files": []
+      "files": [
+        {
+          "name": "repost-codebuild-buildkit-page-2026-12-07.jpg",
+          "type": "image/jpeg",
+          "size": 299720,
+          "path": "evidence/contributions/repost-codebuild-buildkit-page-2026-12-07.jpg"
+        }
+      ]
     },
     {
       "id": "repost-s3-vectors",
@@ -2132,7 +2173,7 @@
       "group": "Published technical content",
       "status": "collecting",
       "date": "2025-07-20",
-      "summary": "Author of this re:Post article. It introduces S3 Vectors (launched July 2025), compares its cost with dedicated vector databases, and walks through semantic search, RAG and media-search use cases.",
+      "summary": "Author of this re:Post article. It introduces S3 Vectors (launched July 2025), compares its cost with dedicated vector databases, and walks through semantic search, RAG and media-search use cases. As of 7 December 2026 the article shows 5.1K views on AWS re:Post, with Nihar named as the author.",
       "impact": "Early explanatory content on a newly launched AWS service for AI workloads.",
       "links": [
         "https://repost.aws/articles/ARY9EKiGFISfisAyvigDX3lQ/amazon-s3-vectors-revolutionizing-ai-data-storage-with-use-cases"
@@ -2145,7 +2186,14 @@
         "RAG",
         "author"
       ],
-      "files": []
+      "files": [
+        {
+          "name": "repost-s3-vectors-page-2026-12-07.jpg",
+          "type": "image/jpeg",
+          "size": 297911,
+          "path": "evidence/contributions/repost-s3-vectors-page-2026-12-07.jpg"
+        }
+      ]
     },
     {
       "id": "repost-eks-mcp-server",
@@ -2154,7 +2202,7 @@
       "group": "Published technical content",
       "status": "collecting",
       "date": "2025-06-28",
-      "summary": "Author of this re:Post article. It gives step-by-step setup of the open-source Amazon EKS MCP Server with Amazon Q Developer for conversational cluster management, including least-privilege IAM policies.",
+      "summary": "Author of this re:Post article. It gives step-by-step setup of the open-source Amazon EKS MCP Server with Amazon Q Developer for conversational cluster management, including least-privilege IAM policies. As of 7 December 2026 the article shows 1.8K views on AWS re:Post, with Nihar named as the author.",
       "impact": "Hands-on guidance for using AI assistants to operate Kubernetes on AWS.",
       "links": [
         "https://repost.aws/articles/AR8_eCUcF6QHK8BZrzK4zxHw/managing-eks-clusters-with-amazon-q-and-the-eks-mcp-server-in-your-ide"
@@ -2168,7 +2216,14 @@
         "Kubernetes",
         "author"
       ],
-      "files": []
+      "files": [
+        {
+          "name": "repost-eks-mcp-server-page-2026-12-07.jpg",
+          "type": "image/jpeg",
+          "size": 271999,
+          "path": "evidence/contributions/repost-eks-mcp-server-page-2026-12-07.jpg"
+        }
+      ]
     },
     {
       "id": "aws-kc-beanstalk-php-sqlsrv",
@@ -2177,7 +2232,7 @@
       "group": "Published technical content",
       "status": "collecting",
       "date": "2024-11-19",
-      "summary": "Author of the official AWS Knowledge Center article on resolving the PHP fatal error 'Call to undefined function sqlsrv_connect()' on Elastic Beanstalk PHP platforms that connect to Microsoft SQL Server. The article provides an .ebextensions script that installs the Microsoft ODBC driver and the SQLSRV/PDO_SQLSRV extensions on Amazon Linux.",
+      "summary": "Author of the official AWS Knowledge Center article on resolving the PHP fatal error 'Call to undefined function sqlsrv_connect()' on Elastic Beanstalk PHP platforms that connect to Microsoft SQL Server. The article provides an .ebextensions script that installs the Microsoft ODBC driver and the SQLSRV/PDO_SQLSRV extensions on Amazon Linux. As of 7 December 2026 the AWS Knowledge Center page shows 2 upvotes; it is published as AWS Official content, so authorship needs a separate record.",
       "impact": "Official AWS guidance that lets customers connect PHP applications on Elastic Beanstalk to SQL Server.",
       "links": [
         "https://repost.aws/knowledge-center/elastic-beanstalk-deployment-php-sql"
@@ -2190,7 +2245,14 @@
         "SQL Server",
         "author"
       ],
-      "files": []
+      "files": [
+        {
+          "name": "aws-kc-beanstalk-php-sqlsrv-page-2026-12-07.jpg",
+          "type": "image/jpeg",
+          "size": 293564,
+          "path": "evidence/contributions/aws-kc-beanstalk-php-sqlsrv-page-2026-12-07.jpg"
+        }
+      ]
     },
     {
       "id": "ieee-senior-member",
