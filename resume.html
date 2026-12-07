@@ -120,6 +120,8 @@
     body { background: #fff; } .bar { display: none; } .contact li::after { display: none; }
     .page { margin: 0; max-width: none; box-shadow: none; border-radius: 0; }
     footer { break-inside: avoid; }
+    /* PDF only: start the American Airlines role on page 2 instead of splitting it. */
+    .job.pdf-break { break-before: page; padding-top: 18px; }
   }
 </style>
 </head>
@@ -213,7 +215,7 @@
       <li>Accredited <span class="k">Elastic Beanstalk SME</span>; mentored three SME candidates to accreditation.</li>
       <li>Designs CI/CD pipelines, Helm charts and CloudFormation templates; architected Route 53 failover for multi-region applications.</li>
       <li>Authored troubleshooting guides, public AWS articles and the runbook used to onboard engineers globally; leads trainings and interviews.</li></ul></div></li>
-    <li class="job"><span class="logo"><img src="assets/logos/aa.png" alt=""></span><div>
+    <li class="job pdf-break"><span class="logo"><img src="assets/logos/aa.png" alt=""></span><div>
       <div class="job-h"><span class="role">Senior DevSecOps Engineer</span><span class="when">Jun 2017 – Jun 2020</span></div>
       <div class="org"><a class="org-link" href="https://www.aa.com/" target="_blank" rel="noopener noreferrer">American Airlines</a> · Fort Worth, Texas (via <a class="org-link" href="https://www.sapphiresoftwaresolutions.com/" target="_blank" rel="noopener noreferrer">Sapphire Software Solutions</a>)</div><ul>
       <li>Led the enterprise DevOps toolchain (GitHub, Jenkins, Nexus, Artifactory), onboarding <span class="k">40+ teams</span> and raising deployment frequency <span class="k">50%</span>.</li>
