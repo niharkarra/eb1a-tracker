@@ -55,21 +55,21 @@
   .body > main { overflow: hidden; }
   h2 { display: flex; align-items: center; gap: 8px; font-size: 8.8pt; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); margin: 12px 0 6px; }
   h2::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--brand) 0%, var(--brand2) 35%, rgb(14 165 233 / 0) 100%); opacity: .55; }
-  h1 { position: relative; width: fit-content; padding-bottom: 10px; clip-path: inset(-12px 0 -12px 0); }
-  /* Trail under the full name: bright at "Nihar", fading out by "Karra". */
+  h1 { position: relative; width: fit-content; padding-bottom: 10px; clip-path: inset(-12px -10px -12px 0); }
+  /* Trail under the full name: faint at "Nihar", brightest at "Karra". */
   h1::after { content: ""; position: absolute; left: 0; right: 0; bottom: 3px; height: 2px; border-radius: 2px;
-    background: linear-gradient(90deg, rgb(165 243 252 / .9), rgb(255 255 255 / .55) 45%, rgb(255 255 255 / 0)); }
-  /* Shooting star: lights up at the start, streaks across with its tail, fades out at the end. */
+    background: linear-gradient(90deg, rgb(255 255 255 / 0), rgb(255 255 255 / .55) 55%, rgb(165 243 252 / .95)); }
+  /* Shooting star: fades in at "Nihar", brightest as it reaches "Karra", then winks out. */
   h1::before { content: ""; position: absolute; bottom: -1px; left: -64px; width: 64px; height: 10px; pointer-events: none; opacity: 0;
     background: radial-gradient(circle at calc(100% - 5px) 50%, #fff 0 1.7px, rgb(165 243 252 / .95) 2.8px, rgb(165 243 252 / 0) 6px),
       linear-gradient(90deg, rgb(255 255 255 / 0), rgb(165 243 252 / .5) 55%, rgb(255 255 255 / .95)) right 5px center / calc(100% - 5px) 2px no-repeat;
     filter: drop-shadow(0 0 4px rgb(165 243 252 / .95)); animation: name-star 4s cubic-bezier(.4,.05,.6,1) infinite; }
   @keyframes name-star {
     0% { left: -59px; opacity: 0; }
-    8% { opacity: 1; }
-    40% { opacity: 1; }
-    62% { left: calc(100% - 59px); opacity: 0; }
-    100% { left: calc(100% - 59px); opacity: 0; } }
+    45% { opacity: .85; }
+    60% { left: calc(100% - 63px); opacity: 1; }
+    66% { left: calc(100% - 63px); opacity: 1; }
+    72%, 100% { left: calc(100% - 63px); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { h1::before { display: none; } }
   @media print { h1::before { display: none; } }
   main > h2:first-child, aside > h2:first-child { margin-top: 2px; }
