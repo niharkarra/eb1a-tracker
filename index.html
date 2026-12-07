@@ -201,6 +201,21 @@
     .cites .arrow { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .cites, .cites::after, .cites .arrow { transition: none !important; } .cites:hover { transform: none; } }
+  /* Same hover shine as the citation panel: lift, brighter border, light sweep. */
+  .profiles a, .hero .toolbar .hero-action, .cc-btn, .nav-pill { position: relative; overflow: hidden; isolation: isolate; transition: background .15s, transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .profiles a::after, .hero .toolbar .hero-action::after, .cc-btn::after, .nav-pill::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; transform: translateX(-110%);
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .28) 50%, transparent 70%); }
+  .hero .toolbar .hero-action.solid::after, .cc-btn.solid::after, .nav-pill::after {
+    background: linear-gradient(110deg, transparent 30%, rgb(79 70 229 / .14) 50%, transparent 70%); }
+  .profiles a:hover, .hero .toolbar .hero-action:hover, .cc-btn:hover { transform: translateY(-2px); border-color: rgb(255 255 255 / .6); box-shadow: 0 10px 24px rgb(15 23 42 / .28); }
+  .hero .toolbar .hero-action.solid:hover, .cc-btn.solid:hover { border-color: #fff; }
+  .profiles a:hover::after, .hero .toolbar .hero-action:hover::after, .cc-btn:hover::after, .nav-pill:hover::after { transform: translateX(110%); transition: transform .9s ease; }
+  .profiles a:focus-visible, .hero .toolbar .hero-action:focus-visible, .cc-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    .profiles a, .hero .toolbar .hero-action, .cc-btn, .nav-pill, .profiles a::after, .hero .toolbar .hero-action::after, .cc-btn::after, .nav-pill::after { transition: none !important; }
+    .profiles a:hover, .hero .toolbar .hero-action:hover, .cc-btn:hover { transform: none; } }
+  @media print { .profiles a::after, .hero .toolbar .hero-action::after, .cc-btn::after, .nav-pill::after { display: none; } }
   .updated::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 3px rgb(74 222 128 / .25); }
   .item-link { display: flex; }
   .copy-link { font-size: .78rem; }
