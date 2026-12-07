@@ -6,7 +6,7 @@
       "criterion": "judging",
       "status": "ready",
       "date": "2026-11-27",
-      "summary": "Reviewer for the 2nd International Conference on Artificial Intelligence and Technological Solutions (ICAITech), held with the 14th ASEAN Workshop on Information Science and Technology (AWIST). Certificate of Appreciation no. 640/ICAITECH.SK/11/2026, signed by the General Chair, Prof. Ir. Siti Nurmaini, M.T., Ph.D (Faculty of Computer Science, Universitas Sriwijaya). On 27 November 2026 the ICAITech 2026 Organizing Committee thanked its reviewers for maintaining 'the academic quality and scientific integrity' of the conference and issued the Reviewer Certificate of Appreciation.",
+      "summary": "Reviewer for the 2nd International Conference on Artificial Intelligence and Technological Solutions (ICAITech), held with the 14th ASEAN Workshop on Information Science and Technology (AWIST). Certificate of Appreciation no. 640/ICAITECH.SK/11/2026, signed by the General Chair, Prof. Ir. Siti Nurmaini, M.T., Ph.D. (Faculty of Computer Science, Universitas Sriwijaya). On 27 November 2026 the ICAITech 2026 Organizing Committee thanked its reviewers for maintaining 'the academic quality and scientific integrity' of the conference and issued the Reviewer Certificate of Appreciation.",
       "impact": "Peer review for an IEEE-supported international conference (IEEE Indonesia Section).",
       "links": [],
       "tags": [
@@ -290,7 +290,7 @@
       "criterion": "awards",
       "status": "idea",
       "date": "2023-08-11",
-      "summary": "Wise Guru Award from AWS Support Engineering, received twice (11 August 2023 and 30 April 2024). The award recognizes engineers who are pivotal in the team's mentoring and training efforts: dependable mentors, exceptional trainers, and accelerating new hires' ramp-up.",
+      "summary": "Wise Guru Award from AWS Support Engineering, received twice (11 August 2023 and 30 April 2024). The award recognizes engineers who lead the team's mentoring and training: dependable mentors and trainers who speed up new hires' ramp-up.",
       "impact": "Repeated recognition within AWS Support Engineering for mentoring and training other engineers.",
       "links": [
         "https://www.credly.com/badges/43b7a99a-49b2-4d8e-ae9e-33388292bef7",
@@ -319,11 +319,11 @@
     },
     {
       "id": "aws-devops-pro-2023",
-      "title": "AWS Certified DevOps Engineer - Professional",
+      "title": "AWS Certified DevOps Engineer – Professional",
       "criterion": "other",
       "status": "idea",
       "date": "2023-07-11",
-      "summary": "AWS Certified DevOps Engineer - Professional, issued by Amazon Web Services Training and Certification (held 11 July 2023 - 11 July 2026, verified on Credly).",
+      "summary": "AWS Certified DevOps Engineer – Professional, issued by Amazon Web Services Training and Certification (held 11 July 2023 – 11 July 2026, verified on Credly).",
       "impact": "AWS's professional-level certification for DevOps engineering.",
       "links": [
         "https://www.credly.com/badges/9fda21a2-661e-4388-89aa-b685754cdfe9"
@@ -354,7 +354,7 @@
       "criterion": "other",
       "status": "idea",
       "date": "2023-04-18",
-      "summary": "CKA: Certified Kubernetes Administrator, issued by The Linux Foundation after a performance-based, proctored exam (held 18 April 2023 - 18 April 2026, verified on Credly).",
+      "summary": "CKA: Certified Kubernetes Administrator, issued by The Linux Foundation after a performance-based, proctored exam (held 18 April 2023 – 18 April 2026, verified on Credly).",
       "impact": "Industry-standard certification for Kubernetes administration.",
       "links": [
         "https://www.credly.com/badges/97382521-5749-4e9f-83d9-58987a3fcb77"
@@ -386,7 +386,7 @@
       "criterion": "other",
       "status": "idea",
       "date": "2023-06-11",
-      "summary": "CKAD: Certified Kubernetes Application Developer, issued by The Linux Foundation (held 11 June 2023 - 11 June 2026, verified on Credly).",
+      "summary": "CKAD: Certified Kubernetes Application Developer, issued by The Linux Foundation (held 11 June 2023 – 11 June 2026, verified on Credly).",
       "impact": "Industry-standard certification for building applications on Kubernetes.",
       "links": [
         "https://www.credly.com/badges/441a4e64-f14c-4016-a74d-0da871917f48"
@@ -579,7 +579,7 @@
       "criterion": "judging",
       "status": "ready",
       "date": "2025-08-05",
-      "summary": "Reviewer for the 2025 International Conference on Emerging Trends in Networks and Computer Communications (ETNCC 2025, 5-7 August 2025), invited via Microsoft CMT on 1 July 2025. Nihar wrote detailed reviews (strengths, weaknesses and recommendations) for two papers: #320 on GPS versus OCR for shipment tracking and #628 on generative AI for climate-risk modeling in banking and insurance. The Certificate of Appreciation is signed by Prof Dharm Singh Jat, Program Chair and UNESCO Chairholder, and Prof Fungai Bhunu Shava, General Chair.",
+      "summary": "Reviewer for the 2025 International Conference on Emerging Trends in Networks and Computer Communications (ETNCC 2025, 5–7 August 2025), invited via Microsoft CMT on 1 July 2025. Nihar wrote detailed reviews (strengths, weaknesses and recommendations) for two papers: #320 on GPS versus OCR for shipment tracking and #628 on generative AI for climate-risk modeling in banking and insurance. The Certificate of Appreciation is signed by Prof Dharm Singh Jat, Program Chair and UNESCO Chairholder, and Prof Fungai Bhunu Shava, General Chair.",
       "impact": "Peer review for an IEEE-sponsored international conference, documented by the invitation, the written reviews and a certificate signed by the conference chairs.",
       "links": [],
       "tags": [
@@ -680,7 +680,7 @@
       "criterion": "judging",
       "status": "ready",
       "date": "2026-08-04",
-      "summary": "Reviewer for the 6th IEEE-sponsored ETNCC 2026 (4-6 August 2026), the second consecutive year. Nihar reviewed three papers: #329 an agent-based explainable governance framework for autonomous AI systems, #330 lightweight malware classification on CICIDS-2017, and #331 TACENet for tea-leaf disease classification. The organizing committee thanked him on 24 June 2026, and the Certificate of Appreciation is signed by Prof Dharm Singh Jat, Program Chair.",
+      "summary": "Reviewer for the 6th IEEE-sponsored ETNCC 2026 (4–6 August 2026), the second consecutive year. Nihar reviewed three papers: #329 an agent-based explainable governance framework for autonomous AI systems, #330 lightweight malware classification on CICIDS-2017, and #331 TACENet for tea-leaf disease classification. The organizing committee thanked him on 24 June 2026, and the Certificate of Appreciation is signed by Prof Dharm Singh Jat, Program Chair.",
       "impact": "Being invited back as a reviewer in consecutive years shows sustained recognition of Nihar's expertise by the conference leadership.",
       "links": [],
       "tags": [
@@ -998,7 +998,7 @@
       "criterion": "judging",
       "status": "ready",
       "date": "2025-10-04",
-      "summary": "Judge for CodeKong 2025, an online hackathon on Devpost open worldwide (14 September - 4 October 2025, 291 participants). Certificate of Judgement presented by the hosts, Sanjith Tammana and Suhrit Revuri.",
+      "summary": "Judge for CodeKong 2025, an online hackathon on Devpost open worldwide (14 September – 4 October 2025, 291 participants). Certificate of Judgement presented by the hosts, Sanjith Tammana and Suhrit Revuri.",
       "impact": "Evaluation of software projects from an international pool of participants.",
       "links": [],
       "tags": [
@@ -1030,7 +1030,7 @@
     },
     {
       "id": "eurekathon-2026-judge",
-      "title": "Eurekathon 2026 (Eureka Institute) · Judge, second consecutive year",
+      "title": "Eurekathon 2026 (Eureka Institute): judge for the second consecutive year",
       "criterion": "judging",
       "status": "ready",
       "date": "2026-11-11",
@@ -1068,7 +1068,7 @@
       "criterion": "judging",
       "status": "ready",
       "date": "2025-11-08",
-      "summary": "Judge for Eurekathon 2025, an international STEM research and innovation hackathon run by the Eureka Institute (27 September - 8 November 2025, about 250 participants). Nihar evaluated 10 projects. The Hackathon Director's support letter states that judges are selected through 'a competitive, invitation-only process' for recognized expertise.",
+      "summary": "Judge for Eurekathon 2025, an international STEM research and innovation hackathon run by the Eureka Institute (27 September – 8 November 2025, about 250 participants). Nihar evaluated 10 projects. The Hackathon Director's support letter states that judges are selected through 'a competitive, invitation-only process' for recognized expertise.",
       "impact": "Selected through an invitation-only process to judge an international innovation competition.",
       "links": [],
       "tags": [
@@ -1183,7 +1183,7 @@
     },
     {
       "id": "technovation-girls-2025-gold-judge",
-      "title": "Technovation Girls 2025 (11+ projects) · Gold Judge",
+      "title": "Technovation Girls 2025: Gold Judge, 11+ projects",
       "criterion": "judging",
       "status": "ready",
       "date": "2025-06-01",
@@ -1224,11 +1224,11 @@
     },
     {
       "id": "bdaa-2025-ipc-member",
-      "title": "BDAA' 2025 and BDAA' 2026 (Big Data Analytics & Applications) · International Program Committee",
+      "title": "BDAA' 2025 and BDAA' 2026 (Big Data Analytics & Applications): International Program Committee",
       "criterion": "judging",
       "status": "collecting",
       "date": "2026-10-28",
-      "summary": "Member of the International Program Committee of the International Conference on Big Data Analytics & Applications in two consecutive years: BDAA' 2025, the 1st edition (Innsbruck, Austria, 25-27 November 2025), appointment confirmed by Chairman Sergey Y. Yurish on 27 June 2025; and BDAA' 2026, the 2nd edition (Las Palmas de Gran Canaria, Spain, 28-30 October 2026), where the conference website lists 'Karra Nihar, Amazon, USA' on the committee.",
+      "summary": "Member of the International Program Committee of the International Conference on Big Data Analytics & Applications in two consecutive years: BDAA' 2025, the 1st edition (Innsbruck, Austria, 25–27 November 2025), appointment confirmed by Chairman Sergey Y. Yurish on 27 June 2025; and BDAA' 2026, the 2nd edition (Las Palmas de Gran Canaria, Spain, 28–30 October 2026), where the conference website lists 'Karra Nihar, Amazon, USA' on the committee.",
       "impact": "Program committee members evaluate and select the papers presented at the conference.",
       "links": [
         "https://bdaa-conference.com/"
@@ -1351,7 +1351,7 @@
       "criterion": "other",
       "status": "collecting",
       "date": "2025-09-17",
-      "summary": "Main-stage speaker at DevOpsDays Dallas 2025 (Plano Event Center, 17-18 September 2025) with the talk 'I Wrote Perfect CloudFormation... Then Learned Infrastructure is Only Half the Battle'. The official DevOpsDays DFW recording on YouTube ('Lightning Talks', published 27 September 2025) includes his talk, starting at 22:40. Photos of the session and the slide deck are attached; the talk was also covered by Digital Journal.",
+      "summary": "Main-stage speaker at DevOpsDays Dallas 2025 (Plano Event Center, 17–18 September 2025) with the talk 'I Wrote Perfect CloudFormation... Then Learned Infrastructure is Only Half the Battle'. The official DevOpsDays DFW recording on YouTube ('Lightning Talks', published 27 September 2025) includes his talk, starting at 22:40. Photos of the session and the slide deck are attached; the talk was also covered by Digital Journal.",
       "impact": "Selected to present to the DevOps community at a curated, community-run conference.",
       "links": [
         "https://www.youtube.com/watch?v=rzQkjrbrA2Y&t=1360s",
@@ -1457,7 +1457,7 @@
       "criterion": "authorship",
       "status": "ready",
       "date": "2025-10-08",
-      "summary": "Nihar is first author. Published in the Proceedings of the 9th International Conference on I-SMAC (IoT in Social, Mobile, Analytics and Cloud), IEEE, ISBN 979-8-3315-7472-7, and presented on 8 October 2025. Certificate of Presentation signed by the conference chairs. Cited by 1 (Google Scholar, Nov 2026). Indexed in IEEE Xplore, pp. 48-53, DOI 10.1109/I-SMAC65734.2025.11597587.",
+      "summary": "Nihar is first author. Published in the Proceedings of the 9th International Conference on I-SMAC (IoT in Social, Mobile, Analytics and Cloud), IEEE, ISBN 979-8-3315-7472-7, and presented on 8 October 2025. Certificate of Presentation signed by the conference chairs. Cited by 1 (Google Scholar, Nov 2026). Indexed in IEEE Xplore, pp. 48–53, DOI 10.1109/I-SMAC65734.2025.11597587.",
       "impact": "Peer-reviewed IEEE conference paper on Kubernetes-based architectures for scalable IoT systems.",
       "links": [
         "https://doi.org/10.1109/I-SMAC65734.2025.11597587",
@@ -1560,7 +1560,7 @@
       "criterion": "authorship",
       "status": "ready",
       "date": "2026-09-25",
-      "summary": "Co-authored with Shalini Sudarsan, Nixalkumar Patel, Anshul Sharma, Dharma Rao Gorja and Biky Chouhan. Published in the proceedings of the 2026 8th International Conference on Cybernetics and Intelligent Systems (ICORIS), Bandung, Indonesia, 25-26 September 2026, and indexed in IEEE Xplore, pp. 1-6, DOI 10.1109/ICORIS71889.2026.11768918.",
+      "summary": "Co-authored with Shalini Sudarsan, Nixalkumar Patel, Anshul Sharma, Dharma Rao Gorja and Biky Chouhan. Published in the proceedings of the 2026 8th International Conference on Cybernetics and Intelligent Systems (ICORIS), Bandung, Indonesia, 25–26 September 2026, and indexed in IEEE Xplore, pp. 1–6, DOI 10.1109/ICORIS71889.2026.11768918.",
       "impact": "Peer-reviewed IEEE conference paper, indexed in IEEE Xplore.",
       "links": [
         "https://doi.org/10.1109/ICORIS71889.2026.11768918",
@@ -1589,7 +1589,7 @@
       "criterion": "authorship",
       "status": "ready",
       "date": "2026-03-15",
-      "summary": "Co-authored with Shalini Sudarsan, Milankumar Rana and Manan Agrawal, presented at IEEE SoutheastCon 2026 (March 2026). Certificate of Appreciation from IEEE SoutheastCon recognizing his contribution as an author. Published in the SoutheastCon 2026 proceedings and indexed in IEEE Xplore, pp. 1-6, DOI 10.1109/SoutheastCon63549.2026.11476139.",
+      "summary": "Co-authored with Shalini Sudarsan, Milankumar Rana and Manan Agrawal, presented at IEEE SoutheastCon 2026 (March 2026). IEEE SoutheastCon issued a Certificate of Appreciation recognizing his contribution as an author. Published in the SoutheastCon 2026 proceedings and indexed in IEEE Xplore, pp. 1–6, DOI 10.1109/SoutheastCon63549.2026.11476139.",
       "impact": "IEEE SoutheastCon is the flagship annual conference of IEEE Region 3.",
       "links": [
         "https://doi.org/10.1109/SoutheastCon63549.2026.11476139",
@@ -1624,7 +1624,7 @@
       "criterion": "authorship",
       "status": "ready",
       "date": "2026",
-      "summary": "Chapter 15 (pp. 247-261), co-authored with Shalini Sudarsan, in the Springer Nature book 'Trustworthy AI Systems: Engineering Secure, Scalable, and Responsible Intelligence for Real Applications' (2026). The book is cited by 4 (Google Scholar, Nov 2026). Published on SpringerLink, DOI 10.1007/978-3-032-15606-8_15.",
+      "summary": "Chapter 15 (pp. 247–261), co-authored with Shalini Sudarsan, in the Springer Nature book 'Trustworthy AI Systems: Engineering Secure, Scalable, and Responsible Intelligence for Real Applications' (2026). The book is cited by 4 (Google Scholar, Nov 2026). Published on SpringerLink, DOI 10.1007/978-3-032-15606-8_15.",
       "impact": "A chapter in a scholarly book from Springer Nature, a major academic publisher.",
       "links": [
         "https://doi.org/10.1007/978-3-032-15606-8_15",
@@ -1740,7 +1740,7 @@
       "criterion": "authorship",
       "status": "ready",
       "date": "2025",
-      "summary": "First author, with RK Agrawal and WMA Tambe. Euro Vantage Journals of Artificial Intelligence (EVJAI) 2(1), 76-94, 2025. Cited by 10 (Google Scholar, Nov 2026). Open access, DOI 10.65923/gb1m1788.",
+      "summary": "First author, with RK Agrawal and WMA Tambe. Euro Vantage Journals of Artificial Intelligence (EVJAI) 2(1), 76–94, 2025. Cited by 10 (Google Scholar, Nov 2026). Open access, DOI 10.65923/gb1m1788.",
       "impact": "Journal article on AI-based cloud resource management, cited by other researchers.",
       "links": [
         "https://doi.org/10.65923/gb1m1788",
@@ -1769,7 +1769,7 @@
       "criterion": "authorship",
       "status": "ready",
       "date": "2026",
-      "summary": "First author, with RK Agrawal, WMA Tambe and A Husain. Journal of Intelligent Decision Making and Information Science 3(15s), 2026. Pages 2457-2488 (eISSN 3079-0875). Received 25 June 2026, revised 5 August 2026 and accepted 15 August 2026 after peer review.",
+      "summary": "First author, with RK Agrawal, WMA Tambe and A Husain. Journal of Intelligent Decision Making and Information Science 3(15s), 2026, pp. 2457–2488 (eISSN 3079-0875). Received 25 June 2026, revised 5 August 2026 and accepted 15 August 2026 after peer review.",
       "impact": "Journal article mapping how agentic AI is being applied to DevOps operations.",
       "links": [
         "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xuB6H7AAAAAJ&citation_for_view=xuB6H7AAAAAJ:abG-DnoFyZgC"
@@ -2022,7 +2022,7 @@
       "group": "Published technical content",
       "status": "collecting",
       "date": "2026-11-22",
-      "summary": "Author of this re:Post article (published November 2026; 83 views in its first week). It explains how to attach a Kiro profile to a member account's Identity Center when Kiro selects the organization-level instance by default. As of 7 December 2026 the article shows 185 views on AWS re:Post, with Nihar named as the author.",
+      "summary": "Author of this re:Post article (published November 2026). It explains how to attach a Kiro profile to a member account's Identity Center when Kiro selects the organization-level instance by default. As of 7 December 2026 the article shows 185 views on AWS re:Post, with Nihar named as the author.",
       "impact": "Original solution for a Kiro identity-configuration problem that the product console does not address.",
       "links": [
         "https://repost.aws/articles/ARnoDSUFAgQkCRquMNCrRGvw/how-to-configure-kiro-with-an-account-level-iam-identity-center-when-an-organization-level-instance-exists"
@@ -2232,7 +2232,7 @@
       "group": "Published technical content",
       "status": "collecting",
       "date": "2024-11-19",
-      "summary": "Author of the official AWS Knowledge Center article on resolving the PHP fatal error 'Call to undefined function sqlsrv_connect()' on Elastic Beanstalk PHP platforms that connect to Microsoft SQL Server. The article provides an .ebextensions script that installs the Microsoft ODBC driver and the SQLSRV/PDO_SQLSRV extensions on Amazon Linux. As of 7 December 2026 the AWS Knowledge Center page shows 2 upvotes; it is published as AWS Official content, so authorship needs a separate record.",
+      "summary": "Author of the official AWS Knowledge Center article on resolving the PHP fatal error 'Call to undefined function sqlsrv_connect()' on Elastic Beanstalk PHP platforms that connect to Microsoft SQL Server. The article provides an .ebextensions script that installs the Microsoft ODBC driver and the SQLSRV/PDO_SQLSRV extensions on Amazon Linux. As of 7 December 2026 the AWS Knowledge Center page shows 2 upvotes. It is published as AWS Official content, which carries no individual byline.",
       "impact": "Official AWS guidance that lets customers connect PHP applications on Elastic Beanstalk to SQL Server.",
       "links": [
         "https://repost.aws/knowledge-center/elastic-beanstalk-deployment-php-sql"
