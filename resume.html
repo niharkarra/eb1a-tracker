@@ -54,7 +54,8 @@
   .body > aside { float: right; width: 2.2in; margin-left: 20px; }
   .body > main { overflow: hidden; }
   h2 { display: flex; align-items: center; gap: 8px; font-size: 8.8pt; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); margin: 12px 0 6px; }
-  h2::after { content: ""; flex: 1; height: 1.5px; background: linear-gradient(90deg, #c7d2fe, transparent); }
+  h2::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--brand) 0%, var(--brand2) 35%, rgb(14 165 233 / 0) 100%); opacity: .55; }
+  h1::after { content: ""; display: block; width: 72px; height: 3px; margin-top: 7px; border-radius: 3px; background: linear-gradient(90deg, #a5f3fc, #fff 60%, rgb(255 255 255 / 0)); }
   main > h2:first-child, aside > h2:first-child { margin-top: 2px; }
   p { margin: 0; }
   .summary { color: #1f2937; }
@@ -222,5 +223,24 @@
 </div>
 <footer>Full evidence portfolio with documents: niharkarra.github.io/eb1a-tracker</footer>
 </div>
+<script>
+// Count the header numbers up on load (screen only; skipped for print, ?static and reduced motion).
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('print').matches || location.search.includes('static')) return;
+  const els = [...document.querySelectorAll('.stat b')].map(el => {
+    const m = /^([\d,]+)(.*)$/.exec(el.textContent); if (!m) return null;
+    return { el, to: +m[1].replace(/,/g, ''), tail: m[2], final: el.textContent };
+  }).filter(Boolean);
+  const done = () => els.forEach(s => { s.el.textContent = s.final; });
+  addEventListener('beforeprint', done);
+  const t0 = performance.now(), dur = 1200;
+  const step = t => {
+    const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    els.forEach(s => { s.el.textContent = Math.round(s.to * e).toLocaleString('en-US') + s.tail; });
+    k < 1 ? requestAnimationFrame(step) : done();
+  };
+  requestAnimationFrame(step);
+})();
+</script>
 </body>
 </html>
