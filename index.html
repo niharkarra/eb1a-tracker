@@ -13,6 +13,10 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="canonical" href="https://niharkarra.github.io/eb1a-tracker/">
+<script>
+// Start the data downloads right away, before the page script runs.
+window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).catch(() => null), citations: fetch('data/citations.json', { cache: 'no-cache' }).catch(() => null) };
+</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nihar Reddy Karra · EB-1A Evidence Portfolio">
 <meta property="og:title" content="Nihar Reddy Karra · EB-1A Evidence Portfolio">
@@ -499,6 +503,10 @@
     .notes-list a:hover { box-shadow: var(--shadow-sm); }
     .notes-list a:hover span, .notes-list a:focus-visible span { white-space: normal; overflow: visible; }
   }
+  /* ---------- Let the browser skip off-screen sections until they are near ---------- */
+  @media screen {
+    #tab-invites, .wip, .notes, .site-footer { content-visibility: auto; contain-intrinsic-size: auto 600px; }
+  }
   /* ---------- Equal spacing between sections (36px everywhere) ---------- */
   @media screen {
     #tab-invites { margin-top: 0; }
@@ -686,7 +694,7 @@
     </div>
   </div>
   <div class="hero-links">
-    <nav class="profiles" aria-label="Profiles"><a href="https://www.linkedin.com/in/niharkarra/" target="_blank" rel="noopener noreferrer"><img src="assets/icons/linkedin.png" alt="" width="16" height="16">LinkedIn ↗</a><a href="https://scholar.google.com/citations?user=xuB6H7AAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><img src="assets/icons/scholar.png" alt="" width="16" height="16">Google Scholar ↗</a><a href="https://orcid.org/0009-0006-6051-7142" target="_blank" rel="noopener noreferrer"><img src="assets/icons/orcid.png" alt="" width="16" height="16">ORCID ↗</a><a href="https://www.researchgate.net/profile/Nihar-Karra/research" target="_blank" rel="noopener noreferrer"><img src="assets/icons/researchgate.png" alt="" width="16" height="16">ResearchGate ↗</a><a href="https://www.webofscience.com/wos/author/record/NOE-6170-2025" target="_blank" rel="noopener noreferrer"><img src="assets/icons/wos.png" alt="" width="16" height="16">Web of Science ↗</a><a href="https://portablegeneratorsreview.academia.edu/NIHARKARRA" target="_blank" rel="noopener noreferrer"><img src="assets/icons/academia.png" alt="" width="16" height="16">Academia ↗</a><a href="https://scholarprofiles.com/0000-9502-8441" target="_blank" rel="noopener noreferrer"><img src="assets/icons/scholarprofiles.png" alt="" width="16" height="16">ScholarProfiles ↗</a><a href="https://www.credly.com/users/nihar-karra" target="_blank" rel="noopener noreferrer"><img src="assets/icons/credly.png" alt="" width="16" height="16">Credly ↗</a></nav>
+    <nav class="profiles" aria-label="Profiles"><a href="https://www.linkedin.com/in/niharkarra/" target="_blank" rel="noopener noreferrer"><img src="assets/icons/linkedin.png" alt="" width="16" height="16" decoding="async">LinkedIn ↗</a><a href="https://scholar.google.com/citations?user=xuB6H7AAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><img src="assets/icons/scholar.png" alt="" width="16" height="16" decoding="async">Google Scholar ↗</a><a href="https://orcid.org/0009-0006-6051-7142" target="_blank" rel="noopener noreferrer"><img src="assets/icons/orcid.png" alt="" width="16" height="16" decoding="async">ORCID ↗</a><a href="https://www.researchgate.net/profile/Nihar-Karra/research" target="_blank" rel="noopener noreferrer"><img src="assets/icons/researchgate.png" alt="" width="16" height="16" decoding="async">ResearchGate ↗</a><a href="https://www.webofscience.com/wos/author/record/NOE-6170-2025" target="_blank" rel="noopener noreferrer"><img src="assets/icons/wos.png" alt="" width="16" height="16" decoding="async">Web of Science ↗</a><a href="https://portablegeneratorsreview.academia.edu/NIHARKARRA" target="_blank" rel="noopener noreferrer"><img src="assets/icons/academia.png" alt="" width="16" height="16" decoding="async">Academia ↗</a><a href="https://scholarprofiles.com/0000-9502-8441" target="_blank" rel="noopener noreferrer"><img src="assets/icons/scholarprofiles.png" alt="" width="16" height="16" decoding="async">ScholarProfiles ↗</a><a href="https://www.credly.com/users/nihar-karra" target="_blank" rel="noopener noreferrer"><img src="assets/icons/credly.png" alt="" width="16" height="16" decoding="async">Credly ↗</a></nav>
   </div>
 </header>
 <div class="stats" id="stats" aria-label="Summary"></div>
@@ -701,7 +709,7 @@
           <summary><span class="about-sub">Professional experience</span><span class="about-hint">6 roles</span><span class="chev" aria-hidden="true"></span></summary>
         <ol class="timeline">
           <li class="tl-item current" style="--c:#ff9900">
-            <span class="tl-logo has-img" aria-hidden="true"><img src="assets/logos/aws.png" alt=""></span>
+            <span class="tl-logo has-img" aria-hidden="true"><img src="assets/logos/aws.png" alt="" decoding="async"></span>
             <div>
               <div class="tl-role">Cloud Support Engineer II, <span style="white-space:nowrap">Deployment-DevOps</span><span class="tl-now">Current</span></div>
               <div class="tl-org"><a class="org-link" href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer">Amazon Web Services</a> · Dallas–Fort Worth, Texas</div>
@@ -709,7 +717,7 @@
             </div>
           </li>
           <li class="tl-item" style="--c:#0078d2">
-            <span class="tl-logo has-img" aria-hidden="true"><img src="assets/logos/aa.png" alt=""></span>
+            <span class="tl-logo has-img" aria-hidden="true"><img src="assets/logos/aa.png" alt="" decoding="async"></span>
             <div>
               <div class="tl-role">Senior DevSecOps Engineer</div>
               <div class="tl-org"><a class="org-link" href="https://www.aa.com/" target="_blank" rel="noopener noreferrer">American Airlines</a> · Fort Worth, Texas (through <a class="org-link" href="https://www.sapphiresoftwaresolutions.com/" target="_blank" rel="noopener noreferrer">Sapphire Software Solutions</a>)</div>
@@ -717,7 +725,7 @@
             </div>
           </li>
           <li class="tl-item" style="--c:#475569">
-            <span class="tl-logo has-img" aria-hidden="true"><img src="assets/logos/xylo.png" alt=""></span>
+            <span class="tl-logo has-img" aria-hidden="true"><img src="assets/logos/xylo.jpg" alt="" decoding="async"></span>
             <div>
               <div class="tl-role">Information Security Systems Analyst</div>
               <div class="tl-org"><a class="org-link" href="https://xyloconsultingllc.com/" target="_blank" rel="noopener noreferrer">Xylo Consulting LLC</a></div>
@@ -725,7 +733,7 @@
             </div>
           </li>
           <li class="tl-item" style="--c:#0071ce">
-            <span class="tl-logo has-img" aria-hidden="true"><img src="assets/logos/walmart.png" alt=""></span>
+            <span class="tl-logo has-img" aria-hidden="true"><img src="assets/logos/walmart.png" alt="" decoding="async"></span>
             <div>
               <div class="tl-role">Technology Lead / Release Manager, DevOps</div>
               <div class="tl-org"><a class="org-link" href="https://corporate.walmart.com/" target="_blank" rel="noopener noreferrer">Walmart</a> · Bentonville, Arkansas (through <a class="org-link" href="https://www.infosys.com/" target="_blank" rel="noopener noreferrer">Infosys</a>)</div>
@@ -733,7 +741,7 @@
             </div>
           </li>
           <li class="tl-item" style="--c:#64748b">
-            <span class="tl-logo has-img" aria-hidden="true"><img src="assets/logos/smartworks.png" alt=""></span>
+            <span class="tl-logo has-img" aria-hidden="true"><img src="assets/logos/smartworks.jpg" alt="" decoding="async"></span>
             <div>
               <div class="tl-role">Programmer Intern</div>
               <div class="tl-org"><a class="org-link" href="https://smtworks.com/" target="_blank" rel="noopener noreferrer">SmartWorks, LLC</a></div>
@@ -763,19 +771,19 @@
         <details class="about-sec">
           <summary><span class="about-sub">Certifications</span><span class="about-hint">5 certifications</span><span class="chev" aria-hidden="true"></span></summary>
         <ul class="cert-list">
-          <li class="has-logo"><img src="assets/logos/aws.png" alt=""><div><strong><a class="badge-link" href="https://www.credly.com/badges/9fda21a2-661e-4388-89aa-b685754cdfe9" target="_blank" rel="noopener noreferrer" title="Verify on Credly">AWS Certified DevOps Engineer – Professional</a></strong><span>Amazon Web Services · 2023</span></div></li>
-          <li class="has-logo"><img src="assets/logos/linuxfoundation.png" alt=""><div><strong><a class="badge-link" href="https://www.credly.com/badges/97382521-5749-4e9f-83d9-58987a3fcb77" target="_blank" rel="noopener noreferrer" title="Verify on Credly">Certified Kubernetes Administrator (CKA)</a></strong><span>The Linux Foundation · 2023</span></div></li>
-          <li class="has-logo"><img src="assets/logos/linuxfoundation.png" alt=""><div><strong><a class="badge-link" href="https://www.credly.com/badges/441a4e64-f14c-4016-a74d-0da871917f48" target="_blank" rel="noopener noreferrer" title="Verify on Credly">Certified Kubernetes Application Developer (CKAD)</a></strong><span>The Linux Foundation · 2023</span></div></li>
-          <li class="has-logo"><img src="assets/logos/aws.png" alt=""><div><strong><a class="badge-link" href="https://www.credly.com/badges/96a9d83e-f413-46b4-9daf-1a7b23ceaad5" target="_blank" rel="noopener noreferrer" title="Verify on Credly">Elastic Beanstalk Subject Matter Expert</a></strong><span>AWS Support Engineering · 2025</span></div></li>
-          <li class="has-logo"><img src="assets/logos/redhat.png" alt=""><div><strong>Red Hat Certified Specialist in Ansible Automation</strong><span>Linux Academy</span></div></li>
+          <li class="has-logo"><img src="assets/logos/aws.png" alt="" decoding="async"><div><strong><a class="badge-link" href="https://www.credly.com/badges/9fda21a2-661e-4388-89aa-b685754cdfe9" target="_blank" rel="noopener noreferrer" title="Verify on Credly">AWS Certified DevOps Engineer – Professional</a></strong><span>Amazon Web Services · 2023</span></div></li>
+          <li class="has-logo"><img src="assets/logos/linuxfoundation.png" alt="" decoding="async"><div><strong><a class="badge-link" href="https://www.credly.com/badges/97382521-5749-4e9f-83d9-58987a3fcb77" target="_blank" rel="noopener noreferrer" title="Verify on Credly">Certified Kubernetes Administrator (CKA)</a></strong><span>The Linux Foundation · 2023</span></div></li>
+          <li class="has-logo"><img src="assets/logos/linuxfoundation.png" alt="" decoding="async"><div><strong><a class="badge-link" href="https://www.credly.com/badges/441a4e64-f14c-4016-a74d-0da871917f48" target="_blank" rel="noopener noreferrer" title="Verify on Credly">Certified Kubernetes Application Developer (CKAD)</a></strong><span>The Linux Foundation · 2023</span></div></li>
+          <li class="has-logo"><img src="assets/logos/aws.png" alt="" decoding="async"><div><strong><a class="badge-link" href="https://www.credly.com/badges/96a9d83e-f413-46b4-9daf-1a7b23ceaad5" target="_blank" rel="noopener noreferrer" title="Verify on Credly">Elastic Beanstalk Subject Matter Expert</a></strong><span>AWS Support Engineering · 2025</span></div></li>
+          <li class="has-logo"><img src="assets/logos/redhat.png" alt="" decoding="async"><div><strong>Red Hat Certified Specialist in Ansible Automation</strong><span>Linux Academy</span></div></li>
         </ul>
         </details>
         <details class="about-sec">
           <summary><span class="about-sub">Memberships</span><span class="about-hint">3 memberships</span><span class="chev" aria-hidden="true"></span></summary>
         <ul class="cert-list">
-          <li class="has-logo"><img src="assets/logos/ieee.jpg" alt=""><div><strong>IEEE Senior Member</strong><span>Institute of Electrical and Electronics Engineers · Dallas Section, Region 5</span></div></li>
-          <li class="has-logo"><img src="assets/logos/ieee.jpg" alt=""><div><strong>Member, Technical Council on Software Engineering (TCSE)</strong><span>IEEE Computer Society</span></div></li>
-          <li class="has-logo"><img src="assets/logos/iaeng.png" alt=""><div><strong>Member</strong><span>International Association of Engineers (IAENG)</span></div></li>
+          <li class="has-logo"><img src="assets/logos/ieee.jpg" alt="" decoding="async"><div><strong>IEEE Senior Member</strong><span>Institute of Electrical and Electronics Engineers · Dallas Section, Region 5</span></div></li>
+          <li class="has-logo"><img src="assets/logos/ieee.jpg" alt="" decoding="async"><div><strong>Member, Technical Council on Software Engineering (TCSE)</strong><span>IEEE Computer Society</span></div></li>
+          <li class="has-logo"><img src="assets/logos/iaeng.png" alt="" decoding="async"><div><strong>Member</strong><span>International Association of Engineers (IAENG)</span></div></li>
         </ul>
         </details>
         <details class="about-sec">
@@ -866,7 +874,7 @@
     </div>
     <div class="cc-actions">
       <a class="cc-btn" href="mailto:niharreddyk9@gmail.com"><span aria-hidden="true">✉️</span><span><b>Email</b><small>niharreddyk9@gmail.com</small></span></a>
-      <a class="cc-btn" href="https://www.linkedin.com/in/niharkarra/" target="_blank" rel="noopener noreferrer"><img src="assets/icons/linkedin.png" alt="" width="18" height="18"><span><b>LinkedIn</b><small>linkedin.com/in/niharkarra</small></span></a>
+      <a class="cc-btn" href="https://www.linkedin.com/in/niharkarra/" target="_blank" rel="noopener noreferrer"><img src="assets/icons/linkedin.png" alt="" width="18" height="18" decoding="async"><span><b>LinkedIn</b><small>linkedin.com/in/niharkarra</small></span></a>
       <a class="cc-btn" href="resume.html"><span aria-hidden="true">📄</span><span><b>Resume</b><small>View online or download PDF</small></span></a>
     </div>
   </section>
@@ -1121,7 +1129,7 @@ function repoFiles(files, ownerId) {
 }
 async function loadRepoData() {
   try {
-    const r = await fetch('data/entries.json', { cache: 'no-cache' });
+    const r = (await window.__early?.entries) || await fetch('data/entries.json', { cache: 'no-cache' });
     const lm = r.headers.get('last-modified');
     if (lm && !isNaN(Date.parse(lm))) {
       const el = document.getElementById('updated');
@@ -1148,7 +1156,7 @@ let citations = null;
 const REDUCED_CITES = matchMedia('(prefers-reduced-motion: reduce)').matches;
 async function loadCitations() {
   try {
-    const r = await fetch('data/citations.json', { cache: 'no-cache' });
+    const r = (await window.__early?.citations) || await fetch('data/citations.json', { cache: 'no-cache' });
     if (!r.ok) return;
     const c = await r.json();
     const n = v => Number.isInteger(v) && v >= 0 && v < 1e6;
@@ -1160,7 +1168,7 @@ async function loadCitations() {
       h('span', { class: 'cs-num', 'data-to': String(v) }, String(v)), h('span', { class: 'cs-lbl' }, label));
     el.replaceChildren(
       h('span', { class: 'src' },
-        h('span', { class: 'src-name' }, h('img', { src: 'assets/icons/scholar.png', alt: '', width: 18, height: 18 }), 'Google Scholar'),
+        h('span', { class: 'src-name' }, h('img', { src: 'assets/icons/scholar.png', alt: '', width: 18, height: 18, decoding: 'async' }), 'Google Scholar'),
         asOf ? h('span', { class: 'as-of' }, 'as of ' + asOf) : null),
       stat(c.citations, 'Citations', true), stat(c.h_index, 'h-index'), stat(c.i10_index, 'i10-index'),
       h('span', { class: 'arrow', 'aria-hidden': 'true' }, '↗'));
@@ -1265,7 +1273,7 @@ const JUDGE_SECTIONS = [
 const hasThumb = f => f.path && (isImg(f) || f.preview);
 function thumbLink(f) {
   return h('a', { href: f.path, target: '_blank', rel: 'noopener', title: f.preview ? `${f.name} (PDF, opens in a new tab)` : f.name, class: f.preview ? 'pdf-thumb' : null },
-    h('img', { src: f.preview || f.path, alt: `Preview of ${f.name}`, loading: 'lazy' }), f.preview ? h('span', { class: 'pdf-tag' }, 'PDF') : null);
+    h('img', { src: f.preview || f.path, alt: `Preview of ${f.name}`, loading: 'lazy', decoding: 'async' }), f.preview ? h('span', { class: 'pdf-tag' }, 'PDF') : null);
 }
 function fileChip(f) {
   return h('button', { type: 'button', class: 'chip', title: `${f.name} (${fmtSize(f.size)})`, onclick: () => openFile(f, false) },
@@ -1568,7 +1576,7 @@ function thumbs(files) {
   const imgs = (files || []).filter(f => f.path && /\.(png|jpe?g|gif|webp)$/i.test(f.path));
   if (!imgs.length) return null;
   return h('div', { class: 'thumbs' }, imgs.map(f => h('a', { href: f.path, target: '_blank', rel: 'noopener' },
-    h('img', { src: f.path, alt: `Preview of ${f.name}`, loading: 'lazy' }))));
+    h('img', { src: f.path, alt: `Preview of ${f.name}`, loading: 'lazy', decoding: 'async' }))));
 }
 
 function fileList(files) {
