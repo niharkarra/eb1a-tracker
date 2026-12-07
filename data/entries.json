@@ -1131,6 +1131,44 @@
       "group": "Industry awards judge"
     },
     {
+      "id": "big-innovation-2027-judge",
+      "title": "2027 BIG Innovation Awards (Business Intelligence Group)",
+      "criterion": "judging",
+      "status": "collecting",
+      "date": "2026-12-07",
+      "summary": "Judge for the 2027 BIG Innovation Awards, run by the Business Intelligence Group. On 7 December 2026 Russ Fordyce, Chief Recognition Officer, assigned Nihar a set of 10 nominations to score against the program's criteria, with scoring due 14 December 2026. Winners are chosen from the combined scores of the judging panel. His public judge profile is listed on the Business Intelligence Group judges site.",
+      "impact": "Second judging role with the Business Intelligence Group, scoring nominations for an international innovation awards program.",
+      "links": [
+        "https://judges.bintelligence.com/nihar-karra"
+      ],
+      "tags": [
+        "awards judge",
+        "Business Intelligence Group",
+        "innovation"
+      ],
+      "files": [
+        {
+          "name": "BIG-Innovation-2027-Judge-Assignment-2026-12-07-p1.jpg",
+          "type": "image/jpeg",
+          "size": 186747,
+          "path": "evidence/judging/BIG-Innovation-2027-Judge-Assignment-2026-12-07-p1.jpg"
+        },
+        {
+          "name": "BIG-Innovation-2027-Judge-Assignment-2026-12-07-p2.jpg",
+          "type": "image/jpeg",
+          "size": 207662,
+          "path": "evidence/judging/BIG-Innovation-2027-Judge-Assignment-2026-12-07-p2.jpg"
+        },
+        {
+          "name": "BIG-Innovation-2027-Judge-Assignment-2026-12-07-p3.jpg",
+          "type": "image/jpeg",
+          "size": 234359,
+          "path": "evidence/judging/BIG-Innovation-2027-Judge-Assignment-2026-12-07-p3.jpg"
+        }
+      ],
+      "group": "Industry awards judge"
+    },
+    {
       "id": "globee-2025-technology-judge",
       "title": "2025 Globee Awards for Technology",
       "criterion": "judging",
