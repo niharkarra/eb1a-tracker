@@ -479,13 +479,11 @@
     background-image: radial-gradient(var(--grid-dot) 1px, transparent 1.4px); background-size: 22px 22px;
     -webkit-mask-image: linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent);
             mask-image: linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent); }
-  /* Soft color carry-over from the hero into the page. */
-  main { position: relative; }
-  main::before { content: ""; position: absolute; left: 50%; top: 0; width: 100vw; height: 220px; transform: translateX(-50%); z-index: -1; pointer-events: none;
-    background: linear-gradient(180deg, color-mix(in srgb, #4f46e5 14%, transparent), transparent); }
+  /* Soft color carry-over from the hero into the page, with no hard edge. */
+  body { background: linear-gradient(180deg, color-mix(in srgb, #4f46e5 16%, var(--bg)) 0, color-mix(in srgb, #4f46e5 16%, var(--bg)) 300px, var(--bg) 900px) no-repeat, var(--bg); }
   /* Cards float slightly over the aurora. */
   .about-card, .crit, .wip-list li, .notes-list a, #inv-list > li { background: color-mix(in srgb, var(--surface) 86%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-  @media print { body::before, body::after, main::before { display: none !important; } }
+  @media print { body::before, body::after { display: none !important; } }
   section > h2 { position: relative; padding-left: 14px; }
   section > h2::before { content: ""; position: absolute; left: 0; top: .2em; bottom: .2em; width: 4px; border-radius: 4px; background: linear-gradient(#4f46e5, #0ea5e9); }
 
