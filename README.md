@@ -11,9 +11,11 @@ A portfolio of Nihar Reddy Karra's judging, publications, awards and contributio
 
 ## What a reviewer can do
 
+- **See the headline numbers.** The banner shows Google Scholar citations, h-index and i10-index with the date they were checked, and links to Nihar's profiles (LinkedIn, Google Scholar, ORCID, ResearchGate, Web of Science, Academia, ScholarProfiles, Credly).
 - **Read the case overview.** Each criterion shows its regulation clause, whether it is claimed, a one-sentence claim, a breakdown by type and links to the strongest evidence.
-- **Open any item** to see its summary, significance, documents (with previews of certificates and letters) and source links.
+- **Open any item** to see its summary, significance, documents (with previews of certificates, letters and paper first pages) and source links such as DOIs. Each item has a shareable link.
 - **Search, filter and sort** across all evidence.
+- **See invitations, work in progress and notes.** Invitations received to review, judge or speak are listed for reference and are not counted as evidence until the work is completed and documented.
 - **Download everything** as one ZIP, organized by criterion and group, with an index file per criterion.
 - **Print or save as PDF** with a print layout that keeps each criterion together.
 
@@ -25,8 +27,9 @@ A portfolio of Nihar Reddy Karra's judging, publications, awards and contributio
 |---|---|
 | `index.html` | The whole site: markup, styles and scripts in one file, no build step or dependencies |
 | `resume.html` | Online resume; `assets/Nihar-Reddy-Karra-Resume.pdf` is printed from it |
-| `data/entries.json` | One record per evidence item (title, criterion, group, status, date, summary, significance, links, files) |
+| `data/entries.json` | One record per evidence item (title, criterion, group, status, date, summary, significance, links, files), plus an `invites` list for invitations |
 | `evidence/<criterion>/` | The documents. Folders: `awards`, `membership`, `press`, `judging`, `contributions`, `authorship`, `leading`, `salary`, `other` |
+| `evidence/invitations/` | Invitation emails and letters shown in the Invitations section |
 | `evidence/<criterion>/previews/` | First-page images of certificate and letter PDFs |
 | `assets/` | Profile icons, company logos and the resume PDF |
 | `scripts/validate.py` | Checks the data against the evidence folder |
@@ -64,6 +67,27 @@ A portfolio of Nihar Reddy Karra's judging, publications, awards and contributio
 
    Then open http://127.0.0.1:8000/.
 4. Open a pull request. The **Validate evidence** workflow runs the same checks, and GitHub Pages publishes `main` after merge.
+
+### Adding an invitation
+
+Put the email or letter in `evidence/invitations/` and add a record to the `invites` list in `data/entries.json`:
+
+```json
+{
+  "id": "venue-2026-reviewer-invitation",
+  "title": "Peer Reviewer, Example Journal",
+  "type": "journal-review",
+  "response": "accepted",
+  "venue": "Example Journal (ISSN 1234-5678)",
+  "publisher": "Example Publisher",
+  "received": "2026-10-05",
+  "link": "https://example.org/about",
+  "notes": "Who invited Nihar and for what, in the third person.",
+  "files": [{ "name": "Example-Invitation-2026-10-05.pdf", "type": "application/pdf", "size": 123456, "path": "evidence/invitations/Example-Invitation-2026-10-05.pdf" }]
+}
+```
+
+`type` is one of `journal-review`, `conference-review`, `program-committee`, `award-judge`, `hackathon-judge`, `grant-review`, `editorial`, `speaker`, `panel` or `other`. `response` is `pending`, `accepted`, `completed` or `declined`. When the review is done and documented, add it as a Judging entry.
 
 ## What is not published
 
