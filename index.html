@@ -280,7 +280,21 @@
   .about-sub { font-size: .78rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
   .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
   .tl-item { --c: var(--accent); display: grid; grid-template-columns: 44px 1fr; gap: 14px; position: relative; }
-  .tl-item:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 48px; bottom: -14px; width: 2px; background: var(--border); }
+  .tl-item:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 48px; bottom: -14px; width: 2px; background: linear-gradient(var(--c), color-mix(in srgb, var(--c) 20%, var(--border))); border-radius: 2px; }
+  /* Pulsing "current role" dot on the AWS logo. */
+  .tl-item.current::before { content: ""; position: absolute; left: 35px; top: -3px; width: 11px; height: 11px; border-radius: 50%; background: #22c55e; border: 2px solid var(--surface); z-index: 1; box-shadow: 0 0 0 0 rgb(34 197 94 / .55); animation: tl-pulse 2.2s ease-out infinite; }
+  @keyframes tl-pulse { 0% { box-shadow: 0 0 0 0 rgb(34 197 94 / .55); } 70%, 100% { box-shadow: 0 0 0 9px rgb(34 197 94 / 0); } }
+  .tl-now { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 999px; font-size: .7rem; font-weight: 700; vertical-align: 2px; background: color-mix(in srgb, #22c55e 16%, transparent); color: color-mix(in srgb, #15803d 80%, var(--text)); }
+  /* Progress ring on each criterion tile: share of items documented. */
+  .crit-ring { --p: 0; width: 46px; height: 46px; flex: none; position: relative; display: grid; place-items: center; }
+  .crit-ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+  .crit-ring circle { fill: none; stroke-width: 4.5; }
+  .crit-ring .bg { stroke: var(--chip-bg); }
+  .crit-ring .fg { stroke: var(--c); stroke-linecap: round; stroke-dasharray: 113.1; stroke-dashoffset: calc(113.1 * (1 - var(--p) / 100)); transition: stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1); }
+  .crit.reveal:not(.in) .crit-ring .fg { stroke-dashoffset: 113.1; }
+  .crit-ring b { font-size: .7rem; font-weight: 750; color: var(--text); }
+  .crit-stats-row { display: flex; align-items: center; gap: 10px; }
+  .crit-head .crit-bar { display: none; }
   .tl-logo { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; font-size: .85rem; color: #fff; background: var(--c); }
   .tl-logo.has-img { background: #fff; border: 1px solid var(--border); overflow: hidden; }
   .tl-logo img { width: 30px; height: 30px; object-fit: contain; }
@@ -446,6 +460,8 @@
   .hero h1 { background: linear-gradient(90deg, #fff 0%, #e0e7ff 60%, #a5f3fc 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
   .reveal.in { opacity: 1; transform: none; }
+  .reveal.reveal-ev { transform: translateY(10px) scale(.985); transition: opacity .5s ease, transform .5s cubic-bezier(.2,.8,.2,1), border-color .15s, box-shadow .15s; }
+  .reveal.reveal-ev.in { transform: none; }
   .crit { transition: box-shadow .25s, transform .25s, border-color .25s; }
   .crit:not(.open):hover { box-shadow: 0 10px 28px color-mix(in srgb, var(--c) 22%, transparent); border-color: color-mix(in srgb, var(--c) 45%, var(--border)); }
   .ov-break li { transition: transform .15s, background .15s; }
@@ -477,7 +493,7 @@
   }
   @media print {
     .reveal { opacity: 1 !important; transform: none !important; }
-    .scroll-progress, .to-top, .hero::before, .hero::after { display: none !important; }
+    .scroll-progress, .to-top, .hero::before, .hero::after, .tl-item.current::before { display: none !important; }
     .hero h1 { background: none; color: #000; }
     .updated { color: #333; }
     .cites { color: #111; background: none; border-color: #bbb; box-shadow: none; backdrop-filter: none; }
@@ -588,10 +604,10 @@
         <details class="about-sec">
           <summary><span class="about-sub">Professional experience</span><span class="about-hint">6 roles</span><span class="chev" aria-hidden="true"></span></summary>
         <ol class="timeline">
-          <li class="tl-item" style="--c:#ff9900">
+          <li class="tl-item current" style="--c:#ff9900">
             <span class="tl-logo has-img" aria-hidden="true"><img src="assets/logos/aws.png" alt=""></span>
             <div>
-              <div class="tl-role">Cloud Support Engineer II</div>
+              <div class="tl-role">Cloud Support Engineer II<span class="tl-now">Current</span></div>
               <div class="tl-org"><a class="org-link" href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer">Amazon Web Services</a> · Dallas–Fort Worth, Texas</div>
               <div class="tl-when">July 2020 – present</div>
             </div>
@@ -1110,6 +1126,15 @@ const completedJudging = () => visibleInvites().filter(v => v.response === 'comp
 // Which criteria are expanded; kept across re-renders so saving an entry doesn't collapse the panel.
 const openCrit = new Set();
 
+// Small ring showing the share of a criterion's items that are documented.
+function critRing(pct) {
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 46 46'); svg.setAttribute('aria-hidden', 'true');
+  for (const cls of ['bg', 'fg']) { const c = document.createElementNS(NS, 'circle'); c.setAttribute('class', cls); c.setAttribute('cx', '23'); c.setAttribute('cy', '23'); c.setAttribute('r', '18'); svg.append(c); }
+  const ring = h('span', { class: 'crit-ring no-print', title: `${pct}% documented`, style: `--p:${pct}` }, h('b', {}, pct + '%'));
+  ring.prepend(svg);
+  return ring;
+}
 function toggleCrit(id, el) {
   const open = !openCrit.has(id);
   open ? openCrit.add(id) : openCrit.delete(id);
@@ -1292,7 +1317,9 @@ function renderCriteria() {
           summary ? null : h('span', { class: 'crit-desc' }, c.desc),
           h('span', { class: 'crit-bar', 'aria-hidden': 'true' }, h('span', { style: `width:${total ? Math.round(ready / total * 100) : 0}%` }))),
         h('span', { class: 'crit-stats' },
-          h('span', { class: 'crit-count' }, String(total), h('small', {}, `${ready} documented`)),
+          h('span', { class: 'crit-stats-row' },
+            total ? critRing(Math.round(ready / total * 100)) : null,
+            h('span', { class: 'crit-count' }, String(total), h('small', {}, `${ready} documented`))),
           isMet ? h('span', { class: 'crit-badge' }, '✓ Claimed') : (summary ? h('span', { class: 'crit-badge sup' }, 'Supporting') : null),
           h('span', { class: 'chev', 'aria-hidden': 'true' }))),
       summary,
@@ -1830,7 +1857,7 @@ function renderOverview() {
 // ---------- Motion: reveal on scroll, count-up numbers, scroll progress, back-to-top ----------
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const revealIO = 'IntersectionObserver' in window && !REDUCED ? new IntersectionObserver(es => {
-  for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); countUp(e.target); }
+  for (const e of es) if (e.isIntersecting) { const t = e.target; t.classList.add('in'); revealIO.unobserve(t); countUp(t); setTimeout(() => { t.style.transitionDelay = ''; }, 900); }
 }, { rootMargin: '0px 0px -8% 0px' }) : null;
 function countUp(root) {
   if (REDUCED) return;
@@ -1848,6 +1875,11 @@ function applyReveal() {
   document.querySelectorAll('.about-card, .crit, .wip-list li, .contact-card, .notice-item, #overview-heading, #about-heading, #wip-heading').forEach((el, k) => {
     if (revealed.has(el)) return; revealed.add(el);
     el.classList.add('reveal'); el.style.transitionDelay = `${Math.min(k % 6, 5) * 60}ms`; revealIO.observe(el);
+  });
+  // Evidence cards fade in as they scroll into view (or as their criterion is opened).
+  document.querySelectorAll('.crit-inner .ev').forEach((el, k) => {
+    if (revealed.has(el)) return; revealed.add(el);
+    el.classList.add('reveal', 'reveal-ev'); el.style.transitionDelay = `${(k % 4) * 50}ms`; revealIO.observe(el);
   });
 }
 addEventListener('beforeprint', () => document.querySelectorAll('.reveal').forEach(el => el.classList.add('in')));
