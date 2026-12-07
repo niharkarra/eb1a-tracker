@@ -203,10 +203,10 @@
   .profiles a::after, .hero .toolbar .hero-action::after, .cc-btn::after, .nav-pill::after {
     content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; transform: translateX(-110%);
     background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .28) 50%, transparent 70%); }
-  .hero .toolbar .hero-action.solid::after, .cc-btn.solid::after, .nav-pill::after {
+  .hero .toolbar .hero-action.solid::after, .nav-pill::after {
     background: linear-gradient(110deg, transparent 30%, rgb(79 70 229 / .14) 50%, transparent 70%); }
   .profiles a:hover, .hero .toolbar .hero-action:hover, .cc-btn:hover { transform: translateY(-2px); border-color: rgb(255 255 255 / .6); box-shadow: 0 10px 24px rgb(15 23 42 / .28); }
-  .hero .toolbar .hero-action.solid:hover, .cc-btn.solid:hover { border-color: #fff; }
+  .hero .toolbar .hero-action.solid:hover { border-color: #fff; }
   .profiles a:hover::after, .hero .toolbar .hero-action:hover::after, .cc-btn:hover::after, .nav-pill:hover::after { transform: translateX(110%); transition: transform .9s ease; }
   .profiles a:focus-visible, .hero .toolbar .hero-action:focus-visible, .cc-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) {
@@ -400,8 +400,6 @@
   .cc-actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .cc-btn { display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; text-decoration: none; color: #fff; background: rgb(255 255 255 / .12); border: 1px solid rgb(255 255 255 / .35); transition: background .15s, transform .15s; }
   .cc-btn:hover { background: rgb(255 255 255 / .22); transform: translateY(-1px); }
-  .cc-btn.solid { background: #fff; color: #312e81; border-color: #fff; }
-  .cc-btn.solid:hover { background: #eef2ff; }
   .cc-btn img { border-radius: 4px; background: #fff; }
   .cc-btn > span:last-child { display: flex; flex-direction: column; line-height: 1.2; }
   .cc-btn b { font-size: .92rem; }
@@ -756,7 +754,7 @@
       <p class="cc-loc"><span aria-hidden="true">📍</span> Dallas–Fort Worth, Texas, USA</p>
     </div>
     <div class="cc-actions">
-      <a class="cc-btn solid" href="mailto:niharreddyk9@gmail.com"><span aria-hidden="true">✉️</span><span><b>Email</b><small>niharreddyk9@gmail.com</small></span></a>
+      <a class="cc-btn" href="mailto:niharreddyk9@gmail.com"><span aria-hidden="true">✉️</span><span><b>Email</b><small>niharreddyk9@gmail.com</small></span></a>
       <a class="cc-btn" href="https://www.linkedin.com/in/niharkarra/" target="_blank" rel="noopener noreferrer"><img src="assets/icons/linkedin.png" alt="" width="18" height="18"><span><b>LinkedIn</b><small>linkedin.com/in/niharkarra</small></span></a>
       <a class="cc-btn" href="resume.html"><span aria-hidden="true">📄</span><span><b>Resume</b><small>View online or download PDF</small></span></a>
     </div>
