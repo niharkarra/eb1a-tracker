@@ -83,6 +83,13 @@
   .chips span { font-size: 7.9pt; background: #fff; border: 1px solid #dbe3f4; border-radius: 999px; padding: 1px 7px; color: #1f2937; }
   .grp { font-size: 7.6pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); margin: 6px 0 3px; }
   .grp:first-child { margin-top: 0; }
+  .skills .sg { padding: 5px 0 6px; border-top: 1px dashed #e2e8f0; break-inside: avoid; }
+  .skills .sg:first-child { border-top: 0; padding-top: 0; }
+  .skills .sg:last-child { padding-bottom: 0; }
+  .skills .grp { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; color: rgb(var(--g)); }
+  .skills .grp::before { content: ""; width: 6px; height: 6px; border-radius: 1.5px; background: rgb(var(--g)); transform: rotate(45deg); flex: none; }
+  .skills .chips span { background: rgb(var(--g) / .07); border-color: rgb(var(--g) / .3); color: #1f2937; transition: background .15s, transform .15s; }
+  .skills .chips span:hover { background: rgb(var(--g) / .16); transform: translateY(-1px); }
   .cert { display: grid; grid-template-columns: 18px 1fr; gap: 7px; align-items: center; margin-bottom: 5px; }
   .cert img { width: 18px; height: 18px; object-fit: contain; }
   .cert b { display: block; font-size: 8.6pt; line-height: 1.25; }
@@ -151,13 +158,13 @@
   </div>
 
   <h2>Skills</h2>
-  <div class="box">
-    <div class="grp">Cloud</div><div class="chips"><span>AWS</span><span>EC2 · S3 · VPC</span><span>IAM</span><span>Route 53</span><span>Lambda</span><span>Elastic Beanstalk</span><span>Azure</span></div>
-    <div class="grp">DevOps &amp; CI/CD</div><div class="chips"><span>Jenkins</span><span>AWS Code services</span><span>Azure DevOps</span><span>GitHub</span><span>Nexus</span><span>Artifactory</span><span>SonarQube</span></div>
-    <div class="grp">Containers</div><div class="chips"><span>Docker</span><span>Kubernetes</span><span>Helm</span><span>Amazon EKS</span><span>OpenShift</span></div>
-    <div class="grp">Infrastructure as code</div><div class="chips"><span>CloudFormation</span><span>Terraform</span><span>Ansible</span></div>
-    <div class="grp">Languages</div><div class="chips"><span>Python</span><span>Bash</span><span>Groovy</span><span>Java</span><span>Node.js</span><span>TypeScript</span></div>
-    <div class="grp">Security &amp; observability</div><div class="chips"><span>Vault</span><span>Venafi</span><span>JFrog Xray</span><span>Coverity</span><span>Splunk</span><span>Datadog</span><span>CloudWatch</span></div>
+  <div class="box skills">
+    <div class="sg" style="--g:217 119 6"><div class="grp">Cloud</div><div class="chips"><span>AWS</span><span>EC2 · S3 · VPC</span><span>IAM</span><span>Route 53</span><span>Lambda</span><span>Elastic Beanstalk</span><span>Azure</span></div></div>
+    <div class="sg" style="--g:67 56 202"><div class="grp">DevOps &amp; CI/CD</div><div class="chips"><span>Jenkins</span><span>AWS Code services</span><span>Azure DevOps</span><span>GitHub</span><span>Nexus</span><span>Artifactory</span><span>SonarQube</span></div></div>
+    <div class="sg" style="--g:14 165 233"><div class="grp">Containers</div><div class="chips"><span>Docker</span><span>Kubernetes</span><span>Helm</span><span>Amazon EKS</span><span>OpenShift</span></div></div>
+    <div class="sg" style="--g:124 58 237"><div class="grp">Infrastructure as code</div><div class="chips"><span>CloudFormation</span><span>Terraform</span><span>Ansible</span></div></div>
+    <div class="sg" style="--g:5 150 105"><div class="grp">Programming &amp; scripting</div><div class="chips"><span>Python</span><span>Bash</span><span>Groovy</span><span>Java</span><span>Node.js</span><span>TypeScript</span></div></div>
+    <div class="sg" style="--g:225 29 72"><div class="grp">Security &amp; observability</div><div class="chips"><span>Vault</span><span>Venafi</span><span>JFrog Xray</span><span>Coverity</span><span>Splunk</span><span>Datadog</span><span>CloudWatch</span></div></div>
   </div>
 
   <h2>Memberships</h2>
