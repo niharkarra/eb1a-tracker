@@ -67,10 +67,11 @@
   .toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
   .hero .toolbar button { background: rgb(255 255 255 / .14); color: #fff; border-color: rgb(255 255 255 / .28); backdrop-filter: blur(6px); }
   .hero .toolbar button:hover { background: rgb(255 255 255 / .24); }
-  .profiles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-  .profiles a { color: #fff; text-decoration: none; font-size: .85rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: rgb(255 255 255 / .14); border: 1px solid rgb(255 255 255 / .28); transition: background .15s; }
+  .profiles { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .hero-links { max-width: 1180px; margin: 0 auto; }
+  .profiles a { color: #fff; text-decoration: none; font-size: .85rem; font-weight: 600; padding: 5px 11px; border-radius: 999px; background: rgb(255 255 255 / .14); border: 1px solid rgb(255 255 255 / .28); transition: background .15s; }
   .profiles a:hover { background: rgb(255 255 255 / .26); }
-  .profiles a { display: inline-flex; align-items: center; gap: 7px; }
+  .profiles a { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
   .profiles img { width: 16px; height: 16px; border-radius: 4px; background: #fff; padding: 1px; flex: none; }
   @media print { .profiles a { color: #000; border-color: #999; background: none; } }
   .hero .toolbar .hero-link { display: inline-flex; align-items: center; background: rgb(255 255 255 / .14); color: #fff; border: 1px solid rgb(255 255 255 / .28); text-decoration: none; }
@@ -541,7 +542,6 @@
       <div class="sub small">A portfolio of Nihar's judging, publications, awards and contributions, organized by the EB-1A criteria. Select a criterion to see each item and its supporting documents.</div>
       <div class="updated" id="updated" hidden></div>
       <a class="cites" id="cites" hidden target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/citations?user=xuB6H7AAAAAJ&amp;hl=en"></a>
-      <nav class="profiles" aria-label="Profiles"><a href="https://www.linkedin.com/in/niharkarra/" target="_blank" rel="noopener noreferrer"><img src="assets/icons/linkedin.png" alt="" width="16" height="16">LinkedIn ↗</a><a href="https://scholar.google.com/citations?user=xuB6H7AAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><img src="assets/icons/scholar.png" alt="" width="16" height="16">Google Scholar ↗</a><a href="https://orcid.org/0009-0006-6051-7142" target="_blank" rel="noopener noreferrer"><img src="assets/icons/orcid.png" alt="" width="16" height="16">ORCID ↗</a><a href="https://www.researchgate.net/profile/Nihar-Karra/research" target="_blank" rel="noopener noreferrer"><img src="assets/icons/researchgate.png" alt="" width="16" height="16">ResearchGate ↗</a><a href="https://www.webofscience.com/wos/author/record/NOE-6170-2025" target="_blank" rel="noopener noreferrer"><img src="assets/icons/wos.png" alt="" width="16" height="16">Web of Science ↗</a><a href="https://portablegeneratorsreview.academia.edu/NIHARKARRA" target="_blank" rel="noopener noreferrer"><img src="assets/icons/academia.png" alt="" width="16" height="16">Academia ↗</a><a href="https://scholarprofiles.com/0000-9502-8441" target="_blank" rel="noopener noreferrer"><img src="assets/icons/scholarprofiles.png" alt="" width="16" height="16">ScholarProfiles ↗</a><a href="https://www.credly.com/users/nihar-karra" target="_blank" rel="noopener noreferrer"><img src="assets/icons/credly.png" alt="" width="16" height="16">Credly ↗</a></nav>
     </div>
     <div class="toolbar">
       <button type="button" class="primary owner-only" id="btn-add">+ Add entry</button>
@@ -552,6 +552,9 @@
       <button type="button" id="btn-zip" class="hero-action solid" title="Download every evidence file, organized in a folder per criterion"><span aria-hidden="true">⬇️</span> Download all evidence (ZIP)</button>
       <input type="file" id="import-input" accept="application/json,.json" hidden>
     </div>
+  </div>
+  <div class="hero-links">
+    <nav class="profiles" aria-label="Profiles"><a href="https://www.linkedin.com/in/niharkarra/" target="_blank" rel="noopener noreferrer"><img src="assets/icons/linkedin.png" alt="" width="16" height="16">LinkedIn ↗</a><a href="https://scholar.google.com/citations?user=xuB6H7AAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><img src="assets/icons/scholar.png" alt="" width="16" height="16">Google Scholar ↗</a><a href="https://orcid.org/0009-0006-6051-7142" target="_blank" rel="noopener noreferrer"><img src="assets/icons/orcid.png" alt="" width="16" height="16">ORCID ↗</a><a href="https://www.researchgate.net/profile/Nihar-Karra/research" target="_blank" rel="noopener noreferrer"><img src="assets/icons/researchgate.png" alt="" width="16" height="16">ResearchGate ↗</a><a href="https://www.webofscience.com/wos/author/record/NOE-6170-2025" target="_blank" rel="noopener noreferrer"><img src="assets/icons/wos.png" alt="" width="16" height="16">Web of Science ↗</a><a href="https://portablegeneratorsreview.academia.edu/NIHARKARRA" target="_blank" rel="noopener noreferrer"><img src="assets/icons/academia.png" alt="" width="16" height="16">Academia ↗</a><a href="https://scholarprofiles.com/0000-9502-8441" target="_blank" rel="noopener noreferrer"><img src="assets/icons/scholarprofiles.png" alt="" width="16" height="16">ScholarProfiles ↗</a><a href="https://www.credly.com/users/nihar-karra" target="_blank" rel="noopener noreferrer"><img src="assets/icons/credly.png" alt="" width="16" height="16">Credly ↗</a></nav>
   </div>
 </header>
 <div class="stats" id="stats" aria-label="Summary"></div>
