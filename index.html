@@ -244,6 +244,8 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
   .wip .wip-sub { margin-top: 22px; }
   .wip-list .wip-due { margin-top: 4px; font-size: .78rem; font-weight: 650; color: var(--warn-text); }
   .wip-list .wip-due a { color: var(--accent); font-weight: 600; margin-left: 6px; }
+  .wip-list .wip-contact { margin-top: 2px; font-size: .76rem; color: var(--muted); }
+  .wip-list .wip-contact a { color: var(--accent); }
   .notes { margin-top: 8px; }
   .notes-sub { margin: 4px 0 10px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
   .notes-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
@@ -839,9 +841,9 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
     <div id="progress" class="progress" aria-hidden="true" hidden></div>
     <nav id="crit-nav" class="crit-nav no-print" aria-label="Jump to a criterion"></nav>
     <div class="filters no-print">
-      <label>Search evidence <input type="search" id="f-q" placeholder="Search titles, venues, topics…"></label>
-      <label>Status <select id="f-status"><option value="">All statuses</option></select></label>
-      <label>Sort entries <select id="f-sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">Title A to Z</option><option value="docs">Most documents</option></select></label>
+      <label>Search evidence <input type="search" id="f-q" autocomplete="off" placeholder="Search titles, venues, topics…"></label>
+      <label>Status <select id="f-status" autocomplete="off"><option value="">All statuses</option></select></label>
+      <label>Sort entries <select id="f-sort" autocomplete="off"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">Title A to Z</option><option value="docs">Most documents</option></select></label>
       <button type="button" id="f-clear">Clear</button>
       <span id="count" class="muted" aria-live="polite"></span>
       <span class="legend" aria-hidden="true"><span><i class="dot ready"></i>Documented</span><span><i class="dot collecting"></i>Documentation in progress</span><span><i class="dot idea"></i>Supporting</span></span>
@@ -881,7 +883,7 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
     <h3 class="notes-sub wip-sub">Waiting on evidence</h3>
     <p class="ov-intro">Work that is done and waiting on a certificate or letter from the organizer.</p>
     <ul class="wip-list">
-      <li><span class="wip-icon" aria-hidden="true">📨</span><div><em>Action item</em><strong>ICICAIEECE 2027 reviewer certificate</strong><span>All 5 assigned reviews are submitted. After the conference (21–22 January 2027), email the organizers for the reviewer certificate.</span><small class="wip-due">📅 Reach out from 23 January 2027 <a href="https://conference.ukfcet.ac.in/" target="_blank" rel="noopener noreferrer">Conference site ↗</a></small></div></li>
+      <li><span class="wip-icon" aria-hidden="true">📨</span><div><em>Action item</em><strong>ICICAIEECE 2027 reviewer certificate</strong><span>All 5 assigned reviews are submitted. After the conference (21–22 January 2027), email the organizers for the reviewer certificate.</span><small class="wip-due">📅 Reach out from 23 January 2027 <a href="https://conference.ukfcet.ac.in/" target="_blank" rel="noopener noreferrer">Conference site ↗</a></small><small class="wip-contact">✉ <a href="mailto:conference@ukfcet.ac.in">conference@ukfcet.ac.in</a> (general inquiries) · <a href="mailto:drearun@ukfcet.ac.in">drearun@ukfcet.ac.in</a> (Dr. Arun E., Conference Chair)</small></div></li>
     </ul>
   </section>
   <section class="notes" aria-labelledby="notes-heading">
@@ -2148,7 +2150,9 @@ async function init() {
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   await loadRepoData();
   await refresh();
-  openFromHash();
+  // A shared #item- link opens that entry once. Drop the hash afterwards so a
+  // refresh starts with every criterion collapsed again.
+  if (/^#item-/.test(location.hash)) { openFromHash(); history.replaceState(null, '', location.pathname + location.search); }
 }
 init();
 </script>
