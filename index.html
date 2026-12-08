@@ -1351,6 +1351,8 @@ const VENUE_LINKS = {
   'I-SMAC': 'https://i-smac.org/',
   'IEEE SoutheastCon 2026': 'https://ieeesoutheastcon.org/',
   'ICORIS': 'https://icoris.org/',
+  // The 2025 site (amity.edu/iipem2025) is offline; this is its Internet Archive copy.
+  'International Conference on Intelligent & Innovative Practices in Engineering & Management (IIPEM)': 'https://web.archive.org/web/20260616132912/https://www.amity.edu/iipem2025/Default.asp',
   'ETNCC 2025': 'https://etncc.nust.na/',
   'ETNCC 2026': 'https://etncc.nust.na/',
   'KDD 2025 Workshop on Evaluating Agentic & Generative AI Systems': 'https://kdd-eval-workshop.github.io/genai-evaluation-kdd2025/',
@@ -1369,6 +1371,7 @@ const VENUE_SHORT = {
   'KDD 2025 Workshop on Evaluating Agentic & Generative AI Systems': 'KDD 2025 workshop',
   'International Conference on Artificial Intelligence and Technological Solutions (ICAITech)': 'ICAITech',
   'International Conference on Big Data Analytics & Applications': 'BDAA',
+  'International Conference on Intelligent & Innovative Practices in Engineering & Management (IIPEM)': 'IIPEM 2025',
   'IEEE/CCAE Symposium on Advanced Electrification Systems (SAES 2026)': 'SAES 2026',
 };
 const VENUE_RE = new RegExp(Object.keys(VENUE_LINKS).sort((a, b) => b.length - a.length)
