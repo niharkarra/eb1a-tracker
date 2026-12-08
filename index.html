@@ -711,9 +711,9 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
       <button type="button" class="primary owner-only" id="btn-add">+ Add entry</button>
       <button type="button" class="owner-only" id="btn-export">Export backup</button>
       <button type="button" class="owner-only" id="btn-import">Import backup</button>
-      <a class="hero-action hero-resume" href="resume.html"><span aria-hidden="true">📄</span> Resume (PDF)</a>
-      <button type="button" id="btn-print" class="hero-action"><span aria-hidden="true">🖨️</span> Print or save as PDF</button>
-      <button type="button" id="btn-zip" class="hero-action solid" title="Download every evidence file, organized in a folder per criterion"><span aria-hidden="true">⬇️</span> Download all evidence (ZIP)</button>
+      <a class="hero-action hero-resume" href="resume.html"><span aria-hidden="true">📄</span> Resume</a>
+      <button type="button" id="btn-print" class="hero-action"><span aria-hidden="true">🖨️</span> Print or Save as PDF</button>
+      <button type="button" id="btn-zip" class="hero-action" title="Download every evidence file, organized in a folder per criterion"><span aria-hidden="true">⬇️</span> Download All Evidence (ZIP)</button>
       <input type="file" id="import-input" accept="application/json,.json" hidden>
     </div>
   </div>
@@ -1339,6 +1339,7 @@ const VENUE_LINKS = {
   'International Conference on Big Data Analytics & Applications': 'https://bdaa-conference.com/',
   'IEEE/CCAE Symposium on Advanced Electrification Systems (SAES 2026)': 'https://www.columbia.edu/content/events/2026-ieeeccae-symposium-advanced-electrification-systems',
   'DevOpsDays Dallas 2025': 'https://devopsdays.org/events/2025-dallas/welcome/',
+  'ICICAIEECE 2027': 'https://conference.ukfcet.ac.in/',
 };
 // Short names for the tile chips; full names stay in the summary text.
 const VENUE_SHORT = {
