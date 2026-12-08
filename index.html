@@ -1374,6 +1374,7 @@ const VENUE_LINKS = {
   'IEEE/CCAE Symposium on Advanced Electrification Systems (SAES 2026)': 'https://www.columbia.edu/content/events/2026-ieeeccae-symposium-advanced-electrification-systems',
   'DevOpsDays Dallas 2025': 'https://devopsdays.org/events/2025-dallas/welcome/',
   'ICICAIEECE 2027': 'https://conference.ukfcet.ac.in/',
+  'Universitas: Journal of Global Research and Innovation': 'https://universitasjournal.com/index.php/about',
   // Book publishers, review panels, awards and hackathons (judging entries).
   'Manning Publications': 'https://www.manning.com/',
   'BPB Publications': 'https://bpbonline.com/',
@@ -1405,6 +1406,7 @@ const VENUE_SHORT = {
   'Globee Awards for Technology': 'Globee Awards',
   'Solaris 2025': 'Solaris 2025 (DoraHacks)',
   'CodeKong 2025': 'CodeKong 2025 (Devpost)',
+  'Universitas: Journal of Global Research and Innovation': 'Universitas journal',
 };
 const VENUE_RE = new RegExp(Object.keys(VENUE_LINKS).sort((a, b) => b.length - a.length)
   .map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
@@ -1437,6 +1439,11 @@ function venueChip(i) {
   // Knowledge Center articles get an AWS re:Post chip with its icon.
   const rp = (i.links || []).filter(safeUrl).find(l => /^https:\/\/repost\.aws\//.test(l));
   if (rp) chips.push(linkChip(rp, ''));
+  // No named venue matched: fall back to the entry's own website link, so no tile with a site is left without one.
+  if (!m && !chips.length) {
+    const site = (i.links || []).filter(safeUrl).find(l => !LINK_KINDS.some(([re]) => re.test(l)));
+    if (site) chips.push(linkChip(site, ''));
+  }
   return chips.length ? h('div', { class: 'ev-venue' }, chips) : null;
 }
 // Waiting-on-evidence cards: click (or Enter/Space) to show the organizer contacts.
