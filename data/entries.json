@@ -39,7 +39,9 @@
       "date": "2025-06-18",
       "summary": "Member of the International Association of Engineers (IAENG), member #520918 since 18 June 2025, confirmed by an official letter from the IAENG Secretariat.",
       "impact": "Membership in an international non-profit association of engineers and computer scientists.",
-      "links": [],
+      "links": [
+        "https://www.iaeng.org/"
+      ],
       "tags": [
         "membership",
         "IAENG",
@@ -120,7 +122,9 @@
       "date": "",
       "summary": "IEEE membership record (May 2025): member #101379488, Region 5 (Southwestern USA), Dallas Section. Nihar has since been elevated to Senior Member.",
       "impact": "Shows continuous IEEE membership before elevation to Senior Member.",
-      "links": [],
+      "links": [
+        "https://www.ieee.org/membership/"
+      ],
       "tags": [
         "IEEE",
         "membership"
@@ -143,7 +147,9 @@
       "date": "",
       "summary": "Member of the IEEE Computer Society Technical Council on Software Engineering (TCSE), which co-sponsors the International Conference on Software Engineering and develops proposals for IEEE software-engineering standards.",
       "impact": "Engagement with IEEE's software-engineering technical community.",
-      "links": [],
+      "links": [
+        "https://tc.computer.org/tcse/"
+      ],
       "tags": [
         "IEEE",
         "TCSE",
@@ -168,7 +174,9 @@
       "date": "",
       "summary": "Selected as an IEEE Day 2025 Ambassador (ID IEEEDay25473, Region 5, Dallas Section), one of about 935 ambassadors chosen from 1,780+ applicants and listed on IEEE's official ambassador page. Certificate of Appreciation signed by Kathleen A. Kramer (2025 IEEE President & CEO), Antonio Luque (2025 IEEE Vice President, Member and Geographic Activities) and Abdul Halik M I (2025 IEEE Day Chair).",
       "impact": "Selected by IEEE to represent the organization and promote engineering in his region.",
-      "links": [],
+      "links": [
+        "https://ieeeday.org/"
+      ],
       "tags": [
         "IEEE",
         "volunteer",
@@ -217,7 +225,9 @@
       "date": "2025-10-25",
       "summary": "Volunteer proctor for IEEEXtreme 19.0, IEEE's global 24-hour programming competition with 19,000+ participants (25 October 2025). Certificate of Appreciation signed by Kathleen A. Kramer, IEEE President 2025.",
       "impact": "Service to one of IEEE's largest international student competitions.",
-      "links": [],
+      "links": [
+        "https://ieeextreme.org/"
+      ],
       "tags": [
         "IEEE",
         "IEEEXtreme",
@@ -420,7 +430,9 @@
       "date": "2025-07-04",
       "summary": "Selected as a mentor in the IEEE Power & Energy Society Students & Young Professionals Global Mentoring Initiative (July 2025).",
       "impact": "Mentoring early-career engineers through an IEEE program.",
-      "links": [],
+      "links": [
+        "https://ieee-pes.org/"
+      ],
       "tags": [
         "IEEE",
         "PES",
@@ -1374,7 +1386,9 @@
       "date": "2025-09-15",
       "summary": "Completed 'Focus on Peer Review', a Nature Masterclasses course on reviewing scholarly manuscripts (15 September 2025).",
       "impact": "Formal training in scholarly peer review.",
-      "links": [],
+      "links": [
+        "https://www.nature.com/masterclasses/"
+      ],
       "tags": [
         "course",
         "peer review",
@@ -1494,7 +1508,9 @@
       "date": "",
       "summary": "Featured on a Dream Outdoor digital billboard in Times Square, New York, alongside 'Your Insider's Guide to Getting Hired at Amazon'.",
       "impact": "Public visibility as an Amazon engineer and career mentor.",
-      "links": [],
+      "links": [
+        "https://www.dreamoutdoor.com/"
+      ],
       "tags": [
         "media",
         "billboard",
@@ -1797,7 +1813,9 @@
       "date": "2025-07-01",
       "summary": "Approved as a contributing author for freeCodeCamp News (1 July 2025). freeCodeCamp's editorial team approves only a small share of applicants after reviewing their past articles. No articles have been published there yet.",
       "impact": "Recognition by freeCodeCamp's editorial team as a technical author.",
-      "links": [],
+      "links": [
+        "https://www.freecodecamp.org/news/"
+      ],
       "tags": [
         "freeCodeCamp",
         "technical writing"
@@ -1821,7 +1839,9 @@
       "date": "2025-05-30",
       "summary": "Volunteer mentor with One to World, advising international students on internships and job searching in Amazon-hosted sessions (May 2025).",
       "impact": "Community service supporting international students.",
-      "links": [],
+      "links": [
+        "https://www.onetoworld.org/"
+      ],
       "tags": [
         "volunteer",
         "mentoring",
