@@ -1298,11 +1298,47 @@ function judgingSections(i) {
   });
 }
 
+// Journal and conference names in summaries link to the venue's own site.
+// Only names whose official site was checked are listed; each is linked once per summary.
+const VENUE_LINKS = {
+  'AI and Ethics': 'https://link.springer.com/journal/43681',
+  'International Journal of Research and Innovation in Social Science': 'https://rsisinternational.org/journals/ijriss/',
+  'Euro Vantage Journals of Artificial Intelligence (EVJAI)': 'https://evjai.com/index.php/evjai',
+  'Journal of Intelligent Decision Making and Information Science': 'https://www.jidmis.org/index.php/jidmis',
+  'I-SMAC': 'https://i-smac.org/',
+  'IEEE SoutheastCon 2026': 'https://ieeesoutheastcon.org/',
+  'ICORIS': 'https://icoris.org/',
+  'ETNCC 2025': 'https://etncc.nust.na/',
+  'ETNCC 2026': 'https://etncc.nust.na/',
+  'KDD 2025 Workshop on Evaluating Agentic & Generative AI Systems': 'https://kdd-eval-workshop.github.io/genai-evaluation-kdd2025/',
+  'ACM SIGKDD 2025': 'https://kdd.org/kdd2025/',
+  'International Conference on Artificial Intelligence and Technological Solutions (ICAITech)': 'https://icaitech.org/',
+  'International Conference on Big Data Analytics & Applications': 'https://bdaa-conference.com/',
+  'IEEE/CCAE Symposium on Advanced Electrification Systems (SAES 2026)': 'https://www.columbia.edu/content/events/2026-ieeeccae-symposium-advanced-electrification-systems',
+  'DevOpsDays Dallas 2025': 'https://devopsdays.org/events/2025-dallas/welcome/',
+};
+const VENUE_RE = new RegExp(Object.keys(VENUE_LINKS).sort((a, b) => b.length - a.length)
+  .map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
+function linkVenues(text) {
+  const out = [], seen = new Set();
+  let last = 0;
+  for (const m of text.matchAll(VENUE_RE)) {
+    const url = VENUE_LINKS[m[0]];
+    if (seen.has(url)) continue;
+    seen.add(url);
+    out.push(text.slice(last, m.index),
+      h('a', { class: 'org-link', href: url, target: '_blank', rel: 'noopener noreferrer' }, m[0]));
+    last = m.index + m[0].length;
+  }
+  out.push(text.slice(last));
+  return out;
+}
+
 function evidenceDetail(i) {
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
   if (i.criterion === 'judging' && (i.files || []).length) {
     return h('div', { class: 'ev-body' },
-      i.summary ? h('p', {}, i.summary) : null,
+      i.summary ? h('p', {}, linkVenues(i.summary)) : null,
       i.impact ? h('div', { class: 'why' }, h('strong', {}, 'Significance'), i.impact) : null,
       ...judgingSections(i),
       (i.links || []).length ? h('div', { class: 'card-foot' },
@@ -1317,7 +1353,7 @@ function evidenceDetail(i) {
   const docs = (i.files || []).filter(f => !(f.path && isImg(f)));
   return h('div', { class: 'ev-body' },
     imgs.length ? h('div', { class: 'gallery' }, imgs.map(thumbLink)) : null,
-    i.summary ? h('p', {}, i.summary) : null,
+    i.summary ? h('p', {}, linkVenues(i.summary)) : null,
     i.impact ? h('div', { class: 'why' }, h('strong', {}, 'Significance'), i.impact) : null,
     docs.length || (i.links || []).length ? h('div', { class: 'card-foot' },
       ...docs.map(f => h('button', { type: 'button', class: 'chip', title: `${f.name} (${fmtSize(f.size)})`, onclick: () => openFile(f, false) },
