@@ -1524,7 +1524,7 @@
     },
     {
       "id": "aws-knowledge-center-beanstalk-article",
-      "title": "Why is my AWS Elastic Beanstalk environment in a non-operational/invalid state?",
+      "title": "Why is my Elastic Beanstalk environment in a non-operational state?",
       "criterion": "contributions",
       "status": "collecting",
       "date": "",
