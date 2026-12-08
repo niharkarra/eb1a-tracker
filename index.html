@@ -376,6 +376,12 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
   body:not(.owner) .owner-only { display: none !important; }
   .grp { margin-top: 16px; }
   .grp-title { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: .78rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--c); }
+  /* Sub-heading inside a group (e.g. the HackerNoon writer profile above its stories). */
+  .grp-lead { margin: 2px 0 10px; }
+  .grp-lead-title { display: flex; align-items: center; gap: 8px; font-size: .92rem; font-weight: 700; }
+  .grp-lead-title img { border-radius: 4px; flex: none; }
+  .grp-lead-title a { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
+  .grp-lead-sum { margin: 4px 0 0; font-size: .8rem; color: var(--muted, #64748b); max-width: 80ch; }
   .grp-title::after { content: ""; flex: 1; height: 1px; background: color-mix(in srgb, var(--c) 25%, var(--border)); }
   .grp-count { background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); border-radius: 999px; padding: 0 8px; font-size: .74rem; letter-spacing: 0; }
   .grp .mini-list { margin: 0; }
@@ -1068,9 +1074,23 @@ function groupedList(list, c) {
   const rank = g => g === '' ? 1e9 : (GROUP_ORDER.indexOf(g) + 1 || 1e6);
   const keys = [...groups.keys()].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
   if (keys.length === 1 && keys[0] === '') return h('ul', { class: 'mini-list', 'aria-label': `${c.name} entries` }, list.map(miniEntry));
-  return keys.map(g => h('div', { class: 'grp' },
-    h('h4', { class: 'grp-title' }, g || 'Other', h('span', { class: 'grp-count' }, String(groups.get(g).length))),
-    h('ul', { class: 'mini-list', 'aria-label': `${c.name}: ${g || 'Other'}` }, groups.get(g).map(miniEntry))));
+  return keys.map(g => {
+    // An entry marked "lead" (e.g. the HackerNoon writer profile) is shown as a sub-heading,
+    // with the group's other entries (its stories) as tiles below it.
+    const all = groups.get(g), leads = all.filter(i => i.lead), rest = all.filter(i => !i.lead);
+    return h('div', { class: 'grp' },
+      h('h4', { class: 'grp-title' }, g || 'Other', h('span', { class: 'grp-count' }, String(rest.length))),
+      leads.map(leadHead),
+      h('ul', { class: 'mini-list', 'aria-label': `${c.name}: ${g || 'Other'}` }, rest.map(miniEntry)));
+  });
+}
+function leadHead(i) {
+  const url = paperUrl(i), k = url && LINK_KINDS.find(([re]) => re.test(url));
+  return h('div', { class: 'grp-lead' },
+    h('div', { class: 'grp-lead-title' },
+      k ? h('img', { src: k[1], alt: '', width: 18, height: 18, decoding: 'async' }) : null,
+      url ? h('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, i.title + ' ↗') : i.title),
+    i.summary ? h('p', { class: 'grp-lead-sum' }, i.summary) : null);
 }
 const STATUSES = [
   { id: 'idea', label: 'Supporting' },
@@ -1201,6 +1221,7 @@ async function loadRepoData() {
       rec.id = 'repo-' + rec.id;
       rec.repo = true;
       if (e.pinned === true) rec.pinned = true;
+      if (e.lead === true) rec.lead = true;
       rec.files = repoFiles(e.files, rec.id);
       return rec;
     }).filter(Boolean);
@@ -1419,6 +1440,7 @@ const LINK_KINDS = [
   [/scholar\.google\./, 'assets/icons/scholar.png', 'Google Scholar'],
   [/researchgate\.net/, 'assets/icons/researchgate.png', 'ResearchGate'],
   [/^https:\/\/repost\.aws\//, 'assets/icons/repost.png', 'AWS re:Post'],
+  [/^https:\/\/hackernoon\.com\//, 'assets/icons/hackernoon.png', 'HackerNoon'],
 ];
 function linkChip(l, cls) {
   const k = LINK_KINDS.find(([re]) => re.test(l));
@@ -1435,7 +1457,8 @@ function venueChip(i) {
   if (m) chips.push(h('a', { href: VENUE_LINKS[m[0]], target: '_blank', rel: 'noopener noreferrer', title: `${m[0]}: open the website` }, '🔗 ' + (VENUE_SHORT[m[0]] || m[0]) + ' website ↗'));
   if (i.criterion === 'authorship') {
     const links = (i.links || []).filter(safeUrl);
-    for (const re of [LINK_KINDS[0][0], LINK_KINDS[1][0]]) { const l = links.find(x => re.test(x)); if (l) chips.push(linkChip(l, '')); }
+    // DOI, Google Scholar and HackerNoon chips, each with its own icon.
+    for (const re of [LINK_KINDS[0][0], LINK_KINDS[1][0], LINK_KINDS[4][0]]) { const l = links.find(x => re.test(x)); if (l) chips.push(linkChip(l, '')); }
   }
   // Entries' own links (articles, badges, organization sites) are on the title, so no chip repeats them.
   return chips.length ? h('div', { class: 'ev-venue' }, chips) : null;
