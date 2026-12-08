@@ -328,6 +328,23 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
   .nav-n { min-width: 22px; text-align: center; border-radius: 999px; padding: 0 7px; font-size: .76rem; background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); }
   .ev-snip { display: block; margin-top: 2px; font-weight: 400; font-size: .84rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ev.open .ev-snip { display: none; }
+  /* Entries as tiles (screen only): equal-height cards in a responsive grid.
+     An opened tile spans the full row so its details have room. Print keeps the list layout. */
+  @media screen {
+    .crit-body .mini-list:has(> .ev) { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+    .mini-list > .ev { display: flex; flex-direction: column; border-left: 3px solid color-mix(in srgb, var(--c) 55%, var(--border)); }
+    .mini-list > .ev:hover:not(.open) { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .mini-list > .ev { transition: border-color .15s, box-shadow .15s, transform .15s; }
+    .mini-list > .ev.open { grid-column: 1 / -1; }
+    .mini-list > .ev .ev-head { flex: 1; display: grid; grid-template-columns: auto 1fr; grid-template-areas: "dot meta" "title title"; align-content: start; gap: 8px; padding: 12px 14px 14px; }
+    .mini-list > .ev .ev-head > .dot { grid-area: dot; }
+    .mini-list > .ev .ev-head > .ev-meta { grid-area: meta; justify-self: end; }
+    .mini-list > .ev .ev-head > .ev-title { grid-area: title; }
+    .mini-list > .ev:not(.open) .ev-title { font-size: .88rem; }
+    .mini-list > .ev:not(.open) .ev-snip { margin-top: 6px; font-size: .8rem; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .mini-list > .ev.open .ev-head { grid-template-columns: auto 1fr auto; grid-template-areas: "dot title meta"; align-items: center; }
+  }
+  @media screen and (prefers-reduced-motion: reduce) { .mini-list > .ev:hover:not(.open) { transform: none; } }
   .crit { scroll-margin-top: 90px; }
   main .filters.no-print { position: sticky; top: 8px; z-index: 5; background: var(--surface); box-shadow: var(--shadow-md); backdrop-filter: none; }
   .crit, .ev { scroll-margin-top: 150px; }
