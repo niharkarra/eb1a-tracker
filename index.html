@@ -1397,6 +1397,7 @@ const LINK_KINDS = [
   [/^https:\/\/doi\.org\//, 'assets/icons/doi.svg', 'DOI'],
   [/scholar\.google\./, 'assets/icons/scholar.png', 'Google Scholar'],
   [/researchgate\.net/, 'assets/icons/researchgate.png', 'ResearchGate'],
+  [/^https:\/\/repost\.aws\//, 'assets/icons/repost.png', 'AWS re:Post'],
 ];
 function linkChip(l, cls) {
   const k = LINK_KINDS.find(([re]) => re.test(l));
@@ -1415,6 +1416,9 @@ function venueChip(i) {
     const links = (i.links || []).filter(safeUrl);
     for (const re of [LINK_KINDS[0][0], LINK_KINDS[1][0]]) { const l = links.find(x => re.test(x)); if (l) chips.push(linkChip(l, '')); }
   }
+  // Knowledge Center articles get an AWS re:Post chip with its icon.
+  const rp = (i.links || []).filter(safeUrl).find(l => /^https:\/\/repost\.aws\//.test(l));
+  if (rp) chips.push(linkChip(rp, ''));
   return chips.length ? h('div', { class: 'ev-venue' }, chips) : null;
 }
 // Waiting-on-evidence cards: click (or Enter/Space) to show the organizer contacts.
@@ -1472,8 +1476,9 @@ function evidenceDetail(i) {
 
 // Published papers: the title links to the DOI (or the article page when there is no DOI).
 function paperUrl(i) {
-  if (i.criterion !== 'authorship') return null;
   const links = (i.links || []).filter(safeUrl);
+  // AWS re:Post Knowledge Center articles: the title links to the article.
+  if (i.criterion !== 'authorship') return links.find(l => /^https:\/\/repost\.aws\/knowledge-center\//.test(l)) || null;
   return links.find(l => /^https:\/\/doi\.org\//.test(l)) || links.find(l => !/scholar\.google\./.test(l)) || null;
 }
 
@@ -1496,7 +1501,7 @@ function miniEntry(i) {
       onkeydown: e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); e.currentTarget.click(); } } },
       h('span', { class: 'dot ' + i.status, title: statusLabel(i.status), 'aria-label': statusLabel(i.status), role: 'img' }),
       h('span', { class: 'ev-title' }, paperUrl(i)
-          ? h('a', { class: 'ev-title-link', href: paperUrl(i), target: '_blank', rel: 'noopener noreferrer', title: 'Open the published paper' }, i.title)
+          ? h('a', { class: 'ev-title-link', href: paperUrl(i), target: '_blank', rel: 'noopener noreferrer', title: 'Open the published ' + (i.criterion === 'authorship' ? 'paper' : 'article') }, i.title)
           : i.title,
         i.summary ? h('span', { class: 'ev-snip' }, snippet(i.summary)) : null),
       h('span', { class: 'ev-meta' },
