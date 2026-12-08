@@ -1200,6 +1200,7 @@ async function loadRepoData() {
       if (!rec) return null;
       rec.id = 'repo-' + rec.id;
       rec.repo = true;
+      if (e.pinned === true) rec.pinned = true;
       rec.files = repoFiles(e.files, rec.id);
       return rec;
     }).filter(Boolean);
@@ -1436,14 +1437,7 @@ function venueChip(i) {
     const links = (i.links || []).filter(safeUrl);
     for (const re of [LINK_KINDS[0][0], LINK_KINDS[1][0]]) { const l = links.find(x => re.test(x)); if (l) chips.push(linkChip(l, '')); }
   }
-  // Knowledge Center articles get an AWS re:Post chip with its icon.
-  const rp = (i.links || []).filter(safeUrl).find(l => /^https:\/\/repost\.aws\//.test(l));
-  if (rp) chips.push(linkChip(rp, ''));
-  // No named venue matched: fall back to the entry's own website link, so no tile with a site is left without one.
-  if (!m && !chips.length) {
-    const site = (i.links || []).filter(safeUrl).find(l => !LINK_KINDS.some(([re]) => re.test(l)));
-    if (site) chips.push(linkChip(site, ''));
-  }
+  // Entries' own links (articles, badges, organization sites) are on the title, so no chip repeats them.
   return chips.length ? h('div', { class: 'ev-venue' }, chips) : null;
 }
 // Waiting-on-evidence cards: click (or Enter/Space) to show the organizer contacts.
@@ -1502,8 +1496,12 @@ function evidenceDetail(i) {
 // Published papers: the title links to the DOI (or the article page when there is no DOI).
 function paperUrl(i) {
   const links = (i.links || []).filter(safeUrl);
-  // AWS re:Post Knowledge Center articles: the title links to the article.
-  if (i.criterion !== 'authorship') return links.find(l => /^https:\/\/repost\.aws\/knowledge-center\//.test(l)) || null;
+  // Other entries: the title links to the entry's own page (article, badge, talk video, organization site).
+  // A Credly profile page is a fallback only; the badge itself is the better link.
+  if (i.criterion !== 'authorship') {
+    const own = links.filter(l => !/credly\.com\/users\//.test(l));
+    return own.find(l => /repost\.aws|credly\.com\/badges|youtube\.com|digitaljournal\.com/.test(l)) || own[0] || links[0] || null;
+  }
   return links.find(l => /^https:\/\/doi\.org\//.test(l)) || links.find(l => !/scholar\.google\./.test(l)) || null;
 }
 
@@ -1526,7 +1524,7 @@ function miniEntry(i) {
       onkeydown: e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); e.currentTarget.click(); } } },
       h('span', { class: 'dot ' + i.status, title: statusLabel(i.status), 'aria-label': statusLabel(i.status), role: 'img' }),
       h('span', { class: 'ev-title' }, paperUrl(i)
-          ? h('a', { class: 'ev-title-link', href: paperUrl(i), target: '_blank', rel: 'noopener noreferrer', title: 'Open the published ' + (i.criterion === 'authorship' ? 'paper' : 'article') }, i.title)
+          ? h('a', { class: 'ev-title-link', href: paperUrl(i), target: '_blank', rel: 'noopener noreferrer', title: i.criterion === 'authorship' ? 'Open the published paper' : 'Open the link' }, i.title)
           : i.title,
         i.summary ? h('span', { class: 'ev-snip' }, snippet(i.summary)) : null),
       h('span', { class: 'ev-meta' },
@@ -1566,7 +1564,8 @@ function renderCriteria() {
   const nav = [];
   for (const c of ordered) {
     const all = items.filter(i => i.criterion === c.id);
-    const list = all.filter(match).sort(SORTERS[filter.sort] || SORTERS.new);
+    // Entries marked "pinned" lead their group whatever the sort order.
+    const list = all.filter(match).sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || (SORTERS[filter.sort] || SORTERS.new)(a, b));
     const judgingInv = c.id === 'judging'
       ? visibleInvites().filter(v => !v.repo && JUDGING_TYPES.has(v.type)).sort((a, b) => byDateDesc(a, b, 'received')) : [];
     const reviews = judgingInv.filter(v => v.response === 'completed').length;

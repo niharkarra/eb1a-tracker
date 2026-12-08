@@ -1564,7 +1564,8 @@
           "path": "evidence/contributions/aws-knowledge-center-beanstalk-article-page-2026-12-07.jpg"
         }
       ],
-      "group": "Published technical content"
+      "group": "Published technical content",
+      "pinned": true
     },
     {
       "id": "ismac-2025-ieee-paper",
@@ -1766,16 +1767,50 @@
       "criterion": "authorship",
       "status": "idea",
       "date": "2025-06-07",
-      "summary": "Technology writer on HackerNoon under the handle @Kubestronaut, named HackerNoon's '#5 Top Writer in cloud', with stories trending at #12 and #15 on HackerNoon's Daily Tech Beat (June 2025). His two stories are 'Exploring AWS Q Developer: The AI-Powered Coding Companion for Modern Developers' (3 June 2025, 837 reads) and 'AWS to Launch European Sovereign Cloud with €7.8B Investment by 2025' (10 June 2025, 759 reads).",
+      "summary": "Technology writer on HackerNoon under the handle @Kubestronaut, named HackerNoon's '#5 Top Writer in cloud', with stories trending at #12 and #15 on HackerNoon's Daily Tech Beat (June 2025). His two stories (3 and 10 June 2025, 1,596 reads combined) are listed separately in this section.",
       "impact": "Widely read technical writing on cloud and Kubernetes for a developer audience.",
       "links": [
-        "https://hackernoon.com/u/kubestronaut",
-        "https://hackernoon.com/exploring-aws-q-developer-the-ai-powered-coding-companion-for-modern-developers",
-        "https://hackernoon.com/aws-to-launch-european-sovereign-cloud-with-euro78b-investment-by-2025"
+        "https://hackernoon.com/u/kubestronaut"
       ],
       "tags": [
         "HackerNoon",
         "blog",
+        "writing"
+      ],
+      "files": [],
+      "group": "Online technical writing"
+    },
+    {
+      "id": "hackernoon-aws-q-developer-2025",
+      "title": "Exploring AWS Q Developer: The AI-Powered Coding Companion for Modern Developers",
+      "date": "2025-06-03",
+      "summary": "Story on HackerNoon by @Kubestronaut (3 June 2025, 837 reads).",
+      "links": [
+        "https://hackernoon.com/exploring-aws-q-developer-the-ai-powered-coding-companion-for-modern-developers"
+      ],
+      "criterion": "authorship",
+      "status": "idea",
+      "impact": "Technical writing on cloud for a developer audience, published on HackerNoon.",
+      "tags": [
+        "HackerNoon",
+        "writing"
+      ],
+      "files": [],
+      "group": "Online technical writing"
+    },
+    {
+      "id": "hackernoon-aws-european-sovereign-cloud-2025",
+      "title": "AWS to Launch European Sovereign Cloud with €7.8B Investment by 2025",
+      "date": "2025-06-10",
+      "summary": "Story on HackerNoon by @Kubestronaut (10 June 2025, 759 reads).",
+      "links": [
+        "https://hackernoon.com/aws-to-launch-european-sovereign-cloud-with-euro78b-investment-by-2025"
+      ],
+      "criterion": "authorship",
+      "status": "idea",
+      "impact": "Technical writing on cloud for a developer audience, published on HackerNoon.",
+      "tags": [
+        "HackerNoon",
         "writing"
       ],
       "files": [],
