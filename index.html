@@ -246,6 +246,11 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
   .wip-list .wip-due a { color: var(--accent); font-weight: 600; margin-left: 6px; }
   .wip-list .wip-contact { margin-top: 2px; font-size: .76rem; color: var(--muted); }
   .wip-list .wip-contact a { color: var(--accent); }
+  .wip-list li.wip-toggle { cursor: pointer; }
+  .wip-list li.wip-toggle .wip-contact { display: none; }
+  .wip-list li.wip-toggle.open .wip-contact { display: block; }
+  .wip-list li.wip-toggle.open span:not(.wip-icon) { -webkit-line-clamp: unset; }
+  @media print { .wip-list li.wip-toggle .wip-contact { display: block; } }
   .notes { margin-top: 8px; }
   .notes-sub { margin: 4px 0 10px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
   .notes-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
@@ -883,7 +888,7 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
     <h3 class="notes-sub wip-sub">Waiting on evidence</h3>
     <p class="ov-intro">Work that is done and waiting on a certificate or letter from the organizer.</p>
     <ul class="wip-list">
-      <li><span class="wip-icon" aria-hidden="true">📨</span><div><em>Action item</em><strong>ICICAIEECE 2027 reviewer certificate</strong><span>All 5 assigned reviews are submitted. After the conference (21–22 January 2027), email the organizers for the reviewer certificate.</span><small class="wip-due">📅 Reach out from 23 January 2027 <a href="https://conference.ukfcet.ac.in/" target="_blank" rel="noopener noreferrer">Conference site ↗</a></small><small class="wip-contact">✉ <a href="mailto:conference@ukfcet.ac.in">conference@ukfcet.ac.in</a> (general inquiries) · <a href="mailto:drearun@ukfcet.ac.in">drearun@ukfcet.ac.in</a> (Dr. Arun E., Conference Chair)</small></div></li>
+      <li class="wip-toggle" tabindex="0" role="button" aria-expanded="false" title="Click for organizer contacts"><span class="wip-icon" aria-hidden="true">📨</span><div><em>Action item</em><strong>ICICAIEECE 2027 reviewer certificate</strong><span>All 5 assigned reviews are submitted. After the conference (21–22 January 2027), email the organizers for the reviewer certificate.</span><small class="wip-due">📅 Reach out from 23 January 2027 <a href="https://conference.ukfcet.ac.in/" target="_blank" rel="noopener noreferrer">Conference site ↗</a></small><small class="wip-contact">✉ <a href="mailto:conference@ukfcet.ac.in">conference@ukfcet.ac.in</a> (general inquiries) · <a href="mailto:drearun@ukfcet.ac.in">drearun@ukfcet.ac.in</a> (Dr. Arun E., Conference Chair)</small></div></li>
     </ul>
   </section>
   <section class="notes" aria-labelledby="notes-heading">
@@ -1372,6 +1377,12 @@ function venueChip(i) {
   return h('div', { class: 'ev-venue' },
     h('a', { href: VENUE_LINKS[m[0]], target: '_blank', rel: 'noopener noreferrer', title: `${m[0]}: open the website` }, '🔗 ' + label + ' website ↗'));
 }
+// Waiting-on-evidence cards: click (or Enter/Space) to show the organizer contacts.
+document.querySelectorAll('.wip-toggle').forEach(li => {
+  const toggle = () => { const on = li.classList.toggle('open'); li.setAttribute('aria-expanded', String(on)); };
+  li.addEventListener('click', e => { if (!e.target.closest('a')) toggle(); });
+  li.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('a')) { e.preventDefault(); toggle(); } });
+});
 function linkVenues(text) {
   const out = [], seen = new Set();
   let last = 0;
