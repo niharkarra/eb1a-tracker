@@ -1750,9 +1750,13 @@
       "criterion": "authorship",
       "status": "idea",
       "date": "2025-06-07",
-      "summary": "Technology writer on HackerNoon under the handle @Kubestronaut, named HackerNoon's '#5 Top Writer in cloud', with stories trending at #12 and #15 on HackerNoon's Daily Tech Beat (June 2025).",
+      "summary": "Technology writer on HackerNoon under the handle @Kubestronaut, named HackerNoon's '#5 Top Writer in cloud', with stories trending at #12 and #15 on HackerNoon's Daily Tech Beat (June 2025). His two stories are 'Exploring AWS Q Developer: The AI-Powered Coding Companion for Modern Developers' (3 June 2025, 837 reads) and 'AWS to Launch European Sovereign Cloud with €7.8B Investment by 2025' (10 June 2025, 759 reads).",
       "impact": "Widely read technical writing on cloud and Kubernetes for a developer audience.",
-      "links": [],
+      "links": [
+        "https://hackernoon.com/u/kubestronaut",
+        "https://hackernoon.com/exploring-aws-q-developer-the-ai-powered-coding-companion-for-modern-developers",
+        "https://hackernoon.com/aws-to-launch-european-sovereign-cloud-with-euro78b-investment-by-2025"
+      ],
       "tags": [
         "HackerNoon",
         "blog",
@@ -1788,10 +1792,10 @@
     {
       "id": "freecodecamp-author-2025",
       "title": "Approved author, freeCodeCamp News",
-      "criterion": "authorship",
+      "criterion": "other",
       "status": "idea",
       "date": "2025-07-01",
-      "summary": "Approved as a contributing author for freeCodeCamp News (1 July 2025). freeCodeCamp's editorial team approves only a small share of applicants after reviewing their past articles.",
+      "summary": "Approved as a contributing author for freeCodeCamp News (1 July 2025). freeCodeCamp's editorial team approves only a small share of applicants after reviewing their past articles. No articles have been published there yet.",
       "impact": "Recognition by freeCodeCamp's editorial team as a technical author.",
       "links": [],
       "tags": [
@@ -1803,11 +1807,11 @@
           "name": "freeCodeCamp-Author-Approval-2025-07-01.pdf",
           "type": "application/pdf",
           "size": 45206,
-          "path": "evidence/authorship/freeCodeCamp-Author-Approval-2025-07-01.pdf",
-          "preview": "evidence/authorship/previews/freeCodeCamp-Author-Approval-2025-07-01.jpg"
+          "path": "evidence/other/freeCodeCamp-Author-Approval-2025-07-01.pdf",
+          "preview": "evidence/other/previews/freeCodeCamp-Author-Approval-2025-07-01.jpg"
         }
       ],
-      "group": "Online technical writing"
+      "group": "Talks and media"
     },
     {
       "id": "one-to-world-volunteer-2025",
