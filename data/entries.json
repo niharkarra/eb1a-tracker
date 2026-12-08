@@ -575,11 +575,11 @@
     },
     {
       "id": "etncc-2025-reviewer",
-      "title": "2025 International Conference on Emerging Trends in Networks and Computer Communications (ETNCC 2025): 2 papers",
+      "title": "2025 International Conference on Emerging Trends in Networks and Computer Communications (ETNCC 2025): 4 papers",
       "criterion": "judging",
       "status": "ready",
       "date": "2025-08-05",
-      "summary": "Reviewer for the 2025 International Conference on Emerging Trends in Networks and Computer Communications (ETNCC 2025, 5–7 August 2025), invited via Microsoft CMT on 1 July 2025. Nihar wrote detailed reviews (strengths, weaknesses and recommendations) for two papers: #320 on GPS versus OCR for shipment tracking and #628 on generative AI for climate-risk modeling in banking and insurance. The Certificate of Appreciation is signed by Prof Dharm Singh Jat, Program Chair and UNESCO Chairholder, and Prof Fungai Bhunu Shava, General Chair.",
+      "summary": "Reviewer for the 2025 International Conference on Emerging Trends in Networks and Computer Communications (ETNCC 2025, 5–7 August 2025), invited via Microsoft CMT on 1 July 2025. Nihar reviewed four papers, as the Microsoft CMT reviewer console shows: #320 on GPS versus OCR for shipment tracking, #574 a machine-learning zero-trust framework for predicting cyberattacks on examination results, #593 an auto-response mechanism for HPC job issues, and #628 on generative AI for climate-risk modeling in banking and insurance. His written reviews for #320 and #628 (strengths, weaknesses and recommendations) are attached. The Certificate of Appreciation is signed by Prof Dharm Singh Jat, Program Chair and UNESCO Chairholder, and Prof Fungai Bhunu Shava, General Chair.",
       "impact": "Peer review for an IEEE-sponsored international conference, documented by the invitation, the written reviews and a certificate signed by the conference chairs.",
       "links": [],
       "tags": [
@@ -601,6 +601,12 @@
           "type": "application/pdf",
           "size": 2046128,
           "path": "evidence/judging/ETNCC-2025-Reviewer-Certificate.pdf"
+        },
+        {
+          "name": "ETNCC-2025-Reviewer-Console-4-Papers.png",
+          "type": "image/png",
+          "size": 137272,
+          "path": "evidence/judging/ETNCC-2025-Reviewer-Console-4-Papers.png"
         },
         {
           "name": "ETNCC-2025-Reviewer-Invitation-2025-07-01.pdf",
@@ -705,7 +711,7 @@
       "criterion": "judging",
       "status": "ready",
       "date": "2026-08-04",
-      "summary": "Reviewer for the 6th IEEE-sponsored ETNCC 2026 (4–6 August 2026), the second consecutive year. Nihar reviewed three papers: #329 an agent-based explainable governance framework for autonomous AI systems, #330 lightweight malware classification on CICIDS-2017, and #331 TACENet for tea-leaf disease classification. The organizing committee thanked him on 24 June 2026, and the Certificate of Appreciation is signed by Prof Dharm Singh Jat, Program Chair.",
+      "summary": "Reviewer for the 6th IEEE-sponsored ETNCC 2026 (4–6 August 2026), the second consecutive year. Nihar reviewed three papers, all accepted and registered according to the Microsoft CMT reviewer console: #329 an agent-based explainable governance framework for autonomous AI systems, #330 lightweight malware classification on CICIDS-2017, and #331 TACENet for tea-leaf disease classification. The organizing committee thanked him on 24 June 2026, and the Certificate of Appreciation is signed by Prof Dharm Singh Jat, Program Chair.",
       "impact": "Being invited back as a reviewer in consecutive years shows sustained recognition of Nihar's expertise by the conference leadership.",
       "links": [],
       "tags": [
@@ -722,6 +728,12 @@
           "size": 785304,
           "path": "evidence/judging/ETNCC-2026-Reviewer-Certificate.pdf",
           "preview": "evidence/judging/previews/ETNCC-2026-Reviewer-Certificate.jpg"
+        },
+        {
+          "name": "ETNCC-2026-Reviewer-Console-3-Papers.png",
+          "type": "image/png",
+          "size": 115801,
+          "path": "evidence/judging/ETNCC-2026-Reviewer-Console-3-Papers.png"
         },
         {
           "name": "ETNCC-2026-Paper-Assignment-2026-05-20.pdf",
