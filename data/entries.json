@@ -1767,7 +1767,7 @@
       "criterion": "authorship",
       "status": "idea",
       "date": "2025-06-07",
-      "summary": "Technology writer on HackerNoon under the handle @Kubestronaut, named HackerNoon's '#5 Top Writer in cloud', with stories trending at #12 and #15 on HackerNoon's Daily Tech Beat (June 2025). His two stories (3 and 10 June 2025, 1,596 reads combined) are listed separately in this section.",
+      "summary": "Technology writer on HackerNoon under the handle @Kubestronaut, named HackerNoon's '#5 Top Writer in cloud', with stories trending at #12 and #15 on HackerNoon's Daily Tech Beat (June 2025). His two stories (1,596 reads combined) are below.",
       "impact": "Widely read technical writing on cloud and Kubernetes for a developer audience.",
       "links": [
         "https://hackernoon.com/u/kubestronaut"
@@ -1778,7 +1778,8 @@
         "writing"
       ],
       "files": [],
-      "group": "Online technical writing"
+      "group": "Online technical writing",
+      "lead": true
     },
     {
       "id": "hackernoon-aws-q-developer-2025",
