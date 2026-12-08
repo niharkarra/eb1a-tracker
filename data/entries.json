@@ -771,11 +771,11 @@
     },
     {
       "id": "kdd-2025-agentic-genai-eval-reviewer",
-      "title": "KDD 2025 Workshop on Evaluating Agentic & Generative AI Systems (Agentic-GenAI-Eval): 10 papers",
+      "title": "KDD 2025 Workshop on Evaluating Agentic & Generative AI Systems (Agentic-GenAI-Eval): 6 papers",
       "criterion": "judging",
       "status": "ready",
       "date": "2025-07-16",
-      "summary": "Program reviewer for the KDD 2025 Workshop on Evaluating Agentic & Generative AI Systems (Agentic-GenAI-Eval) at ACM SIGKDD 2025. Nihar reviewed 10 submissions, including work on physician-aligned evaluation (MedPAIR), graph-based attack generation, multi-agent frameworks and long-form evaluation. The Workshop Chairs thanked him on 16 July 2025 for his 'detailed and constructive feedback'.",
+      "summary": "Program reviewer for the KDD 2025 Workshop on Evaluating Agentic & Generative AI Systems (Agentic-GenAI-Eval) at ACM SIGKDD 2025. His OpenReview activity records six official reviews submitted between 5 and 13 July 2025 (Submissions 4, 7, 8, 9, 10 and 12), each with a written summary, pros, cons, suggestions for improvement, a rating (6 to 8) and a confidence of 4 out of 5. The papers covered prompt reflexivity for LLM trustworthiness, a tri-agent framework for LLM clarification, the GAP graph-based jailbreak framework for LLM security, LLM-generated synthetic data for classification, human-aligned evaluation of long-form AI content, and inference-time optimization of LLMs. The Workshop Chairs thanked him on 16 July 2025 for his 'detailed and constructive feedback'.",
       "impact": "ACM SIGKDD is one of the premier international venues for data mining and AI research; reviewing for its workshop program is judging the work of researchers in the field.",
       "links": [],
       "tags": [
@@ -785,6 +785,12 @@
         "workshop"
       ],
       "files": [
+        {
+          "name": "KDD-2025-OpenReview-6-Reviews.jpg",
+          "type": "image/jpeg",
+          "size": 1116587,
+          "path": "evidence/judging/KDD-2025-OpenReview-6-Reviews.jpg"
+        },
         {
           "name": "KDD-2025-Agentic-GenAI-Eval-Reviewer-Thank-You.pdf",
           "type": "application/pdf",
