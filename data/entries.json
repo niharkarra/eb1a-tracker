@@ -2505,6 +2505,25 @@
         }
       ],
       "group": "Journal reviewer"
+    },
+    {
+      "id": "aws-transform-seqg-2026",
+      "title": "Security Escalation Quick Guide (SEQG) for AWS Transform",
+      "criterion": "contributions",
+      "status": "collecting",
+      "date": "2026-09-30",
+      "summary": "Built with the AWS Transform Support Engineering Team, in collaboration with the AWS SupportSec team. The guide standardizes how AWS Support engineers recognize security issues in AWS Transform and escalate them to the right security endpoints. Its launch was announced to AWS Support Engineering on 30 September 2026. The announcement is an internal Amazon email and is held privately; a letter confirming Nihar's role is being requested.",
+      "impact": "Security escalation procedures adopted by AWS Support Engineering for AWS Transform.",
+      "links": [
+        "https://aws.amazon.com/transform/"
+      ],
+      "tags": [
+        "AWS Transform",
+        "security",
+        "support engineering"
+      ],
+      "files": [],
+      "group": "Internal guides and process"
     }
   ],
   "invites": [
