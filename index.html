@@ -363,6 +363,10 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
   .ev-venue { padding: 0 14px 12px 36px; margin-top: -4px; }
   .ev-venue a { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .76rem; font-weight: 600; color: var(--accent); text-decoration: none; padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 10%, transparent); }
   .ev-venue a:hover { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+  .ev-venue { display: flex; flex-wrap: wrap; gap: 6px; }
+  .link-chip { display: inline-flex; align-items: center; gap: 5px; }
+  .ev-venue a.link-chip { display: inline-flex; align-items: center; gap: 5px; }
+  .link-chip img { width: 14px; height: 14px; border-radius: 3px; flex: none; }
   .mini-list > .ev .ev-venue { padding-left: 14px; }
   .ev-body p a.org-link { color: var(--accent); }
   @media print { .ev-venue { display: none; } }
@@ -1386,12 +1390,30 @@ const VENUE_RE = new RegExp(Object.keys(VENUE_LINKS).sort((a, b) => b.length - a
   .map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
 // Link to the entry's journal or conference site, shown on the tile itself
 // (outside the toggle button, so it works without opening the entry).
+// Known link types get their own icon and label (DOI, Google Scholar, ResearchGate).
+const LINK_KINDS = [
+  [/^https:\/\/doi\.org\//, 'assets/icons/doi.svg', 'DOI'],
+  [/scholar\.google\./, 'assets/icons/scholar.png', 'Google Scholar'],
+  [/researchgate\.net/, 'assets/icons/researchgate.png', 'ResearchGate'],
+];
+function linkChip(l, cls) {
+  const k = LINK_KINDS.find(([re]) => re.test(l));
+  let label = k ? k[2] : l;
+  if (!k) { try { label = new URL(l).hostname.replace(/^www\./, ''); } catch {} }
+  return h('a', { class: cls + ' link-chip', href: l, target: '_blank', rel: 'noopener noreferrer' },
+    k ? h('img', { src: k[1], alt: '', width: 14, height: 14, decoding: 'async' }) : '🔗 ', label + ' ↗');
+}
+// Links shown on the tile itself (outside the toggle, so they work without opening it):
+// the venue website, plus the DOI and Google Scholar pages for published papers.
 function venueChip(i) {
+  const chips = [];
   const m = ((i.summary || '') + ' ' + (i.title || '')).match(VENUE_RE);
-  if (!m) return null;
-  const label = VENUE_SHORT[m[0]] || m[0];
-  return h('div', { class: 'ev-venue' },
-    h('a', { href: VENUE_LINKS[m[0]], target: '_blank', rel: 'noopener noreferrer', title: `${m[0]}: open the website` }, '🔗 ' + label + ' website ↗'));
+  if (m) chips.push(h('a', { href: VENUE_LINKS[m[0]], target: '_blank', rel: 'noopener noreferrer', title: `${m[0]}: open the website` }, '🔗 ' + (VENUE_SHORT[m[0]] || m[0]) + ' website ↗'));
+  if (i.criterion === 'authorship') {
+    const links = (i.links || []).filter(safeUrl);
+    for (const re of [LINK_KINDS[0][0], LINK_KINDS[1][0]]) { const l = links.find(x => re.test(x)); if (l) chips.push(linkChip(l, '')); }
+  }
+  return chips.length ? h('div', { class: 'ev-venue' }, chips) : null;
 }
 // Waiting-on-evidence cards: click (or Enter/Space) to show the organizer contacts.
 document.querySelectorAll('.wip-toggle').forEach(li => {
@@ -1422,7 +1444,7 @@ function evidenceDetail(i) {
       i.impact ? h('div', { class: 'why' }, h('strong', {}, 'Significance'), i.impact) : null,
       ...judgingSections(i),
       (i.links || []).length ? h('div', { class: 'card-foot' },
-        ...(i.links || []).map(l => safeUrl(l) ? h('a', { class: 'chip', href: l, target: '_blank', rel: 'noopener noreferrer' }, '🔗 ' + host(l)) : h('span', { class: 'chip' }, l))) : null,
+        ...(i.links || []).map(l => safeUrl(l) ? linkChip(l, 'chip') : h('span', { class: 'chip' }, l))) : null,
       i.tags && i.tags.length ? h('div', { class: 'tags' }, i.tags.map(t => h('span', { class: 'tag' }, '#' + t))) : null,
     i.repo ? itemLinkRow(i) : null,
       i.repo ? null : h('div', { class: 'actions no-print owner-only' },
@@ -1438,7 +1460,7 @@ function evidenceDetail(i) {
     docs.length || (i.links || []).length ? h('div', { class: 'card-foot' },
       ...docs.map(f => h('button', { type: 'button', class: 'chip', title: `${f.name} (${fmtSize(f.size)})`, onclick: () => openFile(f, false) },
         (/pdf$/i.test(f.name) ? '📄 ' : isImg(f) ? '🖼️ ' : '📎 ') + f.name)),
-      ...(i.links || []).map(l => safeUrl(l) ? h('a', { class: 'chip', href: l, target: '_blank', rel: 'noopener noreferrer' }, '🔗 ' + host(l)) : h('span', { class: 'chip' }, l))) : null,
+      ...(i.links || []).map(l => safeUrl(l) ? linkChip(l, 'chip') : h('span', { class: 'chip' }, l))) : null,
     i.tags && i.tags.length ? h('div', { class: 'tags' }, i.tags.map(t => h('span', { class: 'tag' }, '#' + t))) : null,
     i.repo ? itemLinkRow(i) : null,
     i.repo ? null : h('div', { class: 'actions no-print owner-only' },
