@@ -157,6 +157,11 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
   .ev.open { box-shadow: var(--shadow-sm); background: var(--surface); }
   .ev-head { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: none; border-radius: 0; background: transparent; text-align: left; color: var(--text); }
   .ev-head:hover { background: color-mix(in srgb, var(--c) 6%, transparent); }
+  .ev-head { cursor: pointer; }
+  .ev-head:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .ev-title-link { color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
+  .ev-title-link:hover { color: var(--accent); border-bottom-style: solid; }
+  .ev-title-link::after { content: " ↗"; font-size: .8em; color: var(--accent); }
   .ev-title { flex: 1; min-width: 0; font-weight: 600; font-size: .95rem; line-height: 1.4; }
   .ev-meta { display: flex; gap: 10px; align-items: center; color: var(--muted); font-size: .8rem; white-space: nowrap; }
   .ev-panel { display: none; }
@@ -1430,6 +1435,13 @@ function evidenceDetail(i) {
       h('button', { type: 'button', class: 'danger', onclick: () => removeItem(i) }, 'Delete')));
 }
 
+// Published papers: the title links to the DOI (or the article page when there is no DOI).
+function paperUrl(i) {
+  if (i.criterion !== 'authorship') return null;
+  const links = (i.links || []).filter(safeUrl);
+  return links.find(l => /^https:\/\/doi\.org\//.test(l)) || links.find(l => !/scholar\.google\./.test(l)) || null;
+}
+
 function miniEntry(i) {
   const nFiles = (i.files || []).length;
   const id = 'ev-' + i.id.replace(/[^\w-]/g, '');
@@ -1438,13 +1450,20 @@ function miniEntry(i) {
   const panel = h('div', { class: 'ev-panel', id, role: 'region', 'aria-label': i.title }, h('div', { class: 'ev-inner' }, evidenceDetail(i)));
   panel.inert = !open;
   li.append(
-    h('button', { type: 'button', class: 'ev-head', 'aria-expanded': String(open), 'aria-controls': id, onclick: e => {
+    // The head is a div with role=button (not a <button>) so a paper title can hold a real link.
+    h('div', { class: 'ev-head', role: 'button', tabindex: '0', 'aria-expanded': String(open), 'aria-controls': id,
+      onclick: e => {
+        if (e.target.closest('a')) return;
         const now = !openItems.has(i.id);
         now ? openItems.add(i.id) : openItems.delete(i.id);
         li.classList.toggle('open', now); e.currentTarget.setAttribute('aria-expanded', String(now)); panel.inert = !now;
-      } },
+      },
+      onkeydown: e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); e.currentTarget.click(); } } },
       h('span', { class: 'dot ' + i.status, title: statusLabel(i.status), 'aria-label': statusLabel(i.status), role: 'img' }),
-      h('span', { class: 'ev-title' }, i.title, i.summary ? h('span', { class: 'ev-snip' }, snippet(i.summary)) : null),
+      h('span', { class: 'ev-title' }, paperUrl(i)
+          ? h('a', { class: 'ev-title-link', href: paperUrl(i), target: '_blank', rel: 'noopener noreferrer', title: 'Open the published paper' }, i.title)
+          : i.title,
+        i.summary ? h('span', { class: 'ev-snip' }, snippet(i.summary)) : null),
       h('span', { class: 'ev-meta' },
         i.date ? h('span', {}, fmtDate(i.date)) : null,
         nFiles ? h('span', { title: `${nFiles} file(s)` }, '📎 ' + nFiles) : null,
