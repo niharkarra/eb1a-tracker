@@ -1374,6 +1374,18 @@ const VENUE_LINKS = {
   'IEEE/CCAE Symposium on Advanced Electrification Systems (SAES 2026)': 'https://www.columbia.edu/content/events/2026-ieeeccae-symposium-advanced-electrification-systems',
   'DevOpsDays Dallas 2025': 'https://devopsdays.org/events/2025-dallas/welcome/',
   'ICICAIEECE 2027': 'https://conference.ukfcet.ac.in/',
+  // Book publishers, review panels, awards and hackathons (judging entries).
+  'Manning Publications': 'https://www.manning.com/',
+  'BPB Publications': 'https://bpbonline.com/',
+  'IEEE Senior Member': 'https://www.ieee.org/membership/senior/',
+  'BIG Innovation Awards': 'https://www.bintelligence.com/awards/big-innovation-awards',
+  'Stratus Awards for Cloud Computing': 'https://www.bintelligence.com/awards/stratus-award-for-cloud-computing',
+  'Digital Health Awards': 'https://www.digitalhealthhub.org/awards/2025/digital-health-awards',
+  'Claro Awards': 'https://claroawards.com/',
+  'Globee Awards for Technology': 'https://globeeawards.com/technology/',
+  'Solaris 2025': 'https://dorahacks.io/hackathon/solaris2025/detail',
+  'CodeKong 2025': 'https://codekong.devpost.com/',
+  'Technovation Girls': 'https://technovation.org/',
 };
 // Short names for the tile chips; full names stay in the summary text.
 const VENUE_SHORT = {
@@ -1387,6 +1399,12 @@ const VENUE_SHORT = {
   'I-SMAC': 'IEEE I-SMAC 2025',
   'ICORIS': 'IEEE ICORIS 2026',
   'IEEE/CCAE Symposium on Advanced Electrification Systems (SAES 2026)': 'SAES 2026',
+  'Manning Publications': 'Manning',
+  'BPB Publications': 'BPB',
+  'Stratus Awards for Cloud Computing': 'Stratus Awards',
+  'Globee Awards for Technology': 'Globee Awards',
+  'Solaris 2025': 'Solaris 2025 (DoraHacks)',
+  'CodeKong 2025': 'CodeKong 2025 (Devpost)',
 };
 const VENUE_RE = new RegExp(Object.keys(VENUE_LINKS).sort((a, b) => b.length - a.length)
   .map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
