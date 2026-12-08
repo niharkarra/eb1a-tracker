@@ -294,6 +294,7 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
   .tl-role { font-weight: 700; font-size: 1rem; }
   .tl-org { font-size: .9rem; }
   .tl-when { font-size: .82rem; color: var(--muted); margin-top: 1px; }
+  .tl-dur { opacity: .85; }
   .cert-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
   .cert-list li { display: flex; flex-direction: column; padding: 8px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: .9rem; }
   .cert-list span { font-size: .8rem; color: var(--muted); }
@@ -713,7 +714,7 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
             <div>
               <div class="tl-role">Cloud Support Engineer II, <span style="white-space:nowrap">Deployment-DevOps</span><span class="tl-now">Current</span></div>
               <div class="tl-org"><a class="org-link" href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer">Amazon Web Services</a> · Dallas–Fort Worth, Texas</div>
-              <div class="tl-when">July 2020 – present</div>
+              <div class="tl-when" data-from="2020-07" data-to="">July 2020 – present</div>
             </div>
           </li>
           <li class="tl-item" style="--c:#0078d2">
@@ -721,7 +722,7 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
             <div>
               <div class="tl-role">Senior DevSecOps Engineer</div>
               <div class="tl-org"><a class="org-link" href="https://www.aa.com/" target="_blank" rel="noopener noreferrer">American Airlines</a> · Fort Worth, Texas (through <a class="org-link" href="https://www.sapphiresoftwaresolutions.com/" target="_blank" rel="noopener noreferrer">Sapphire Software Solutions</a>)</div>
-              <div class="tl-when">June 2017 – June 2020</div>
+              <div class="tl-when" data-from="2017-06" data-to="2020-06">June 2017 – June 2020</div>
             </div>
           </li>
           <li class="tl-item" style="--c:#475569">
@@ -729,7 +730,7 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
             <div>
               <div class="tl-role">Information Security Systems Analyst</div>
               <div class="tl-org"><a class="org-link" href="https://xyloconsultingllc.com/" target="_blank" rel="noopener noreferrer">Xylo Consulting LLC</a></div>
-              <div class="tl-when">May 2017 – June 2017</div>
+              <div class="tl-when" data-from="2017-05" data-to="2017-06">May 2017 – June 2017</div>
             </div>
           </li>
           <li class="tl-item" style="--c:#0071ce">
@@ -737,7 +738,7 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
             <div>
               <div class="tl-role">Technology Lead / Release Manager, DevOps</div>
               <div class="tl-org"><a class="org-link" href="https://corporate.walmart.com/" target="_blank" rel="noopener noreferrer">Walmart</a> · Bentonville, Arkansas (through <a class="org-link" href="https://www.infosys.com/" target="_blank" rel="noopener noreferrer">Infosys</a>)</div>
-              <div class="tl-when">July 2016 – April 2017</div>
+              <div class="tl-when" data-from="2016-07" data-to="2017-04">July 2016 – April 2017</div>
             </div>
           </li>
           <li class="tl-item" style="--c:#64748b">
@@ -745,7 +746,7 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
             <div>
               <div class="tl-role">Programmer Intern</div>
               <div class="tl-org"><a class="org-link" href="https://smtworks.com/" target="_blank" rel="noopener noreferrer">SmartWorks, LLC</a></div>
-              <div class="tl-when">February 2016 – July 2016</div>
+              <div class="tl-when" data-from="2016-02" data-to="2016-07">February 2016 – July 2016</div>
             </div>
           </li>
           <li class="tl-item" style="--c:#0f766e">
@@ -753,7 +754,7 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
             <div>
               <div class="tl-role">Senior Systems Engineer</div>
               <div class="tl-org">Network Enhancers India Pvt. Ltd.</div>
-              <div class="tl-when">May 2013 – August 2014</div>
+              <div class="tl-when" data-from="2013-05" data-to="2014-08">May 2013 – August 2014</div>
             </div>
           </li>
         </ol>
@@ -2062,6 +2063,25 @@ async function init() {
   openFromHash();
 }
 init();
+</script>
+<script>
+/* Tenure next to each role, e.g. "(6 yrs 5 mos)". Counted as whole months between the
+   start and end month; "present" uses today's date so it stays current. */
+(function () {
+  var now = new Date();
+  document.querySelectorAll('.tl-when[data-from]').forEach(function (el) {
+    var f = el.dataset.from.split('-'), t = el.dataset.to ? el.dataset.to.split('-') : [now.getFullYear(), now.getMonth() + 1];
+    var n = (t[0] - f[0]) * 12 + (t[1] - f[1]);
+    if (n < 1) n = 1;
+    var y = Math.floor(n / 12), mo = n % 12, parts = [];
+    if (y) parts.push(y + (y === 1 ? ' yr' : ' yrs'));
+    if (mo) parts.push(mo + (mo === 1 ? ' mo' : ' mos'));
+    var span = document.createElement('span');
+    span.className = 'tl-dur';
+    span.textContent = ' (' + parts.join(' ') + ')';
+    el.appendChild(span);
+  });
+})();
 </script>
 </body>
 </html>
