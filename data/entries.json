@@ -2402,6 +2402,52 @@
           "path": "evidence/membership/IEEE-Senior-Member-Certificate-2027.pdf"
         }
       ]
+    },
+    {
+      "id": "universitas-peer-reviewer-2026",
+      "title": "Universitas: Journal of Global Research and Innovation: appointed Peer Reviewer, 2026 to 2029",
+      "criterion": "judging",
+      "status": "ready",
+      "date": "2026-11-20",
+      "summary": "Invited by the Editor-in-Chief on 5 October 2026 to serve as an International Peer Reviewer for this multidisciplinary journal, published by NorthVision-Frontier Management Consultancy. Nihar accepted, sending his affiliation, areas of expertise (cloud computing, DevOps, AI, cybersecurity, research methods) and ORCID and Google Scholar profiles. The journal issued an Appointment Letter and a Certificate of Appointment dated 20 November 2026 for a three-year term, November 2026 to November 2029, and emailed both on 8 December 2026. The letter says reviews follow the journal's double-blind policy and that appointees are chosen after an evaluation of their publications and credentials. No manuscripts have been assigned yet.",
+      "impact": "Formal three-year appointment to the peer-review panel of a scholarly journal, with a signed certificate from the Editor-in-Chief. Reviewing assignments will be added when they are completed.",
+      "links": [
+        "https://universitasjournal.com/index.php/about/index"
+      ],
+      "tags": [
+        "peer-review",
+        "journal",
+        "appointment",
+        "certificate"
+      ],
+      "files": [
+        {
+          "name": "Universitas-Certificate-of-Appointment-2026-11-20.png",
+          "type": "image/png",
+          "size": 1825314,
+          "path": "evidence/judging/Universitas-Certificate-of-Appointment-2026-11-20.png"
+        },
+        {
+          "name": "Universitas-Appointment-Letter-2026-11-20.pdf",
+          "type": "application/pdf",
+          "size": 367300,
+          "path": "evidence/judging/Universitas-Appointment-Letter-2026-11-20.pdf",
+          "preview": "evidence/judging/previews/Universitas-Appointment-Letter-2026-11-20.jpg"
+        },
+        {
+          "name": "Universitas-Reviewer-Invitation-2026-10-05.png",
+          "type": "image/png",
+          "size": 215185,
+          "path": "evidence/judging/Universitas-Reviewer-Invitation-2026-10-05.png"
+        },
+        {
+          "name": "Universitas-Appointment-Email-2026-12-08.png",
+          "type": "image/png",
+          "size": 171751,
+          "path": "evidence/judging/Universitas-Appointment-Email-2026-12-08.png"
+        }
+      ],
+      "group": "Journal reviewer"
     }
   ],
   "invites": [
