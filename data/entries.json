@@ -807,7 +807,7 @@
       "criterion": "judging",
       "status": "ready",
       "date": "2025-07-22",
-      "summary": "Manuscript reviewer for Manning Publications. In July 2025 Nihar reviewed the first four chapters (about 125 pages) of the unedited manuscript of 'Kubernetes Workout' by Tauseef Ameen, covering Kubernetes for application developers, Docker containerization, running Java applications in pods, and Kubernetes deployments. A letter from Radmila Ercegovac, Review Editor (22 July 2025), certifies that he took part in the manuscript review and remains a member of Manning's reviewer community. The manuscript chapters are unpublished and are available on request.",
+      "summary": "Manuscript reviewer for Manning Publications. In July 2025 Nihar reviewed the first four chapters (about 125 pages) of the unedited manuscript of 'Kubernetes Workout' by Tauseef Ameen, covering Kubernetes for application developers, Docker containerization, running Java applications in pods, and Kubernetes deployments. A letter from Radmila Ercegovac, Review Editor (22 July 2025), certifies that he took part in the manuscript review and remains a member of Manning's reviewer community. On 5 August 2025 she confirmed Manning had received his review and wrote that his insights were 'incredibly valuable in shaping' the book. The manuscript chapters are unpublished and are available on request.",
       "impact": "Manning is a leading technical publisher; its review rounds rely on practitioners recognized for expertise in the book's subject.",
       "links": [],
       "tags": [
@@ -822,6 +822,12 @@
           "size": 121177,
           "path": "evidence/judging/Manning-Kubernetes-Workout-Reviewer-Certificate-2025-07-22.pdf",
           "preview": "evidence/judging/previews/Manning-Kubernetes-Workout-Reviewer-Certificate-2025-07-22.jpg"
+        },
+        {
+          "name": "Manning-Kubernetes-Workout-Thank-You-2025-08-05.jpg",
+          "type": "image/jpeg",
+          "size": 94707,
+          "path": "evidence/judging/Manning-Kubernetes-Workout-Thank-You-2025-08-05.jpg"
         }
       ],
       "group": "Book manuscript reviewer"
