@@ -241,6 +241,9 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
   .ov-date { color: var(--muted); font-size: .78rem; white-space: nowrap; flex: none; }
   .ov-all { margin-top: auto; align-self: flex-start; font-size: .84rem; padding: 5px 12px; }
   .wip { margin-top: 8px; }
+  .wip .wip-sub { margin-top: 22px; }
+  .wip-list .wip-due { margin-top: 4px; font-size: .78rem; font-weight: 650; color: var(--warn-text); }
+  .wip-list .wip-due a { color: var(--accent); font-weight: 600; margin-left: 6px; }
   .notes { margin-top: 8px; }
   .notes-sub { margin: 4px 0 10px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
   .notes-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
@@ -874,6 +877,11 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
       <li><span class="wip-icon" aria-hidden="true">🎤</span><div><em>In progress</em><strong>Two conferences in 2027</strong><span>Papers or talks at two conferences in 2027.</span></div></li>
       <li><span class="wip-icon" aria-hidden="true">⚖️</span><div><em>In progress</em><strong>More judging</strong><span>Additional peer-review and judging roles for journals, conferences and industry awards.</span></div></li>
       <li><span class="wip-icon" aria-hidden="true">🎙️</span><div><em>In progress</em><strong>Session chair</strong><span>Chairing a technical session at an international conference.</span></div></li>
+    </ul>
+    <h3 class="notes-sub wip-sub">Waiting on evidence</h3>
+    <p class="ov-intro">Work that is done and waiting on a certificate or letter from the organizer.</p>
+    <ul class="wip-list">
+      <li><span class="wip-icon" aria-hidden="true">📨</span><div><em>Action item</em><strong>ICICAIEECE 2027 reviewer certificate</strong><span>All 5 assigned reviews are submitted. After the conference (21–22 January 2027), email the organizers for the reviewer certificate.</span><small class="wip-due">📅 Reach out from 23 January 2027 <a href="https://conference.ukfcet.ac.in/" target="_blank" rel="noopener noreferrer">Conference site ↗</a></small></div></li>
     </ul>
   </section>
   <section class="notes" aria-labelledby="notes-heading">
