@@ -629,7 +629,7 @@
       "criterion": "judging",
       "status": "ready",
       "date": "2026-12-08",
-      "summary": "Invited by the Springer Nature journal AI and Ethics (6 Nov 2026) to peer-review the manuscript 'MARIA: A Framework for Marginal Risk Assessment without Ground Truth in LLM-Based Systems'. In the first round Nihar recommended revision, finding that the case study did not yet support its conclusions and asking for uncertainty reporting and an uncertainty-aware dominance rule. The editor sent the revised (v2) manuscript back to him for a second round, where he judged the revision much stronger and asked only for minor changes before publication. Springer Nature issued Reviewer Certificates on 13 November 2026 and 8 December 2026, and the editorial office sent a formal thank-you.",
+      "summary": "Invited by the Springer Nature journal AI and Ethics (6 Nov 2026) to peer-review the manuscript 'MARIA: A Framework for Marginal Risk Assessment without Ground Truth in LLM-Based Systems'. In the first round Nihar recommended revision, finding that the case study did not yet support its conclusions and asking for uncertainty reporting and an uncertainty-aware dominance rule. The editor sent the revised (v2) manuscript back to him for a second round, where he judged the revision much stronger and asked only for minor changes before publication. Springer Nature issued Reviewer Certificates on 13 November 2026 and 8 December 2026, and the editorial office sent a formal thank-you after each round (13 November and 7 December 2026).",
       "impact": "Peer review across two rounds for an established Springer Nature journal: the editor returned the revised manuscript to Nihar to judge whether the authors had addressed his concerns.",
       "links": [],
       "tags": [
@@ -683,6 +683,12 @@
           "type": "image/png",
           "size": 317944,
           "path": "evidence/judging/AI-and-Ethics-Thank-You-Email-2026-11-13.png"
+        },
+        {
+          "name": "AI-and-Ethics-Thank-You-Email-2026-12-07.jpg",
+          "type": "image/jpeg",
+          "size": 234609,
+          "path": "evidence/judging/AI-and-Ethics-Thank-You-Email-2026-12-07.jpg"
         }
       ],
       "group": "Journal reviewer"
