@@ -119,7 +119,7 @@
       "title": "Member, IEEE (No. 101379488), Dallas Section, Region 5",
       "criterion": "membership",
       "status": "collecting",
-      "date": "",
+      "date": "2025-05",
       "summary": "IEEE membership record (May 2025): member #101379488, Region 5 (Southwestern USA), Dallas Section. Nihar has since been elevated to Senior Member.",
       "impact": "Shows continuous IEEE membership before elevation to Senior Member.",
       "links": [
@@ -144,7 +144,7 @@
       "title": "Member, IEEE Computer Society Technical Council on Software Engineering (TCSE)",
       "criterion": "other",
       "status": "idea",
-      "date": "",
+      "date": "2025",
       "summary": "Member of the IEEE Computer Society Technical Council on Software Engineering (TCSE), which co-sponsors the International Conference on Software Engineering and develops proposals for IEEE software-engineering standards.",
       "impact": "Engagement with IEEE's software-engineering technical community.",
       "links": [
@@ -171,7 +171,7 @@
       "title": "IEEE Day 2025 Ambassador (ID IEEEDay25473), Region 5, Dallas Section",
       "criterion": "other",
       "status": "collecting",
-      "date": "",
+      "date": "2025-10",
       "summary": "Selected as an IEEE Day 2025 Ambassador (ID IEEEDay25473, Region 5, Dallas Section), one of about 935 ambassadors chosen from 1,780+ applicants and listed on IEEE's official ambassador page. Certificate of Appreciation signed by Kathleen A. Kramer (2025 IEEE President & CEO), Antonio Luque (2025 IEEE Vice President, Member and Geographic Activities) and Abdul Halik M I (2025 IEEE Day Chair).",
       "impact": "Selected by IEEE to represent the organization and promote engineering in his region.",
       "links": [
@@ -1995,7 +1995,8 @@
         "AWS",
         "remuneration"
       ],
-      "files": []
+      "files": [],
+      "group": "Employment"
     },
     {
       "id": "aws-cloud-practitioner-2020",
@@ -2218,7 +2219,7 @@
       "criterion": "contributions",
       "group": "Published technical content",
       "status": "collecting",
-      "date": "",
+      "date": "2026-07-30",
       "summary": "Author of this re:Post article. It identifies the cause of a sign-in redirect loop (an Identity Center application that requires assignments but has none, or a restrictive customer-managed KMS key) and gives two verified fixes. As of 7 December 2026 the article shows 461 views on AWS re:Post, with Nihar named as the author.",
       "impact": "Root-cause analysis and fix for a sign-in failure affecting Kiro enterprise customers.",
       "links": [
@@ -2247,7 +2248,7 @@
       "criterion": "contributions",
       "group": "Published technical content",
       "status": "collecting",
-      "date": "",
+      "date": "2026-07-05",
       "summary": "Author of this re:Post article. It explains why the unsubscribe option is hidden (no Kiro profile in the subscription's region) and walks customers through cancelling to stop billing. As of 7 December 2026 the article shows 438 views on AWS re:Post, with Nihar named as the author.",
       "impact": "Practical guidance that resolves a common billing problem for Amazon Q Developer customers.",
       "links": [
@@ -2276,7 +2277,7 @@
       "criterion": "contributions",
       "group": "Published technical content",
       "status": "collecting",
-      "date": "",
+      "date": "2026-06-23",
       "summary": "Author of this re:Post article. It covers onboarding Kiro Enterprise from the management or a member account and explains why existing AssumeRole workflows are unaffected. As of 7 December 2026 the article shows 777 views on AWS re:Post, with Nihar named as the author.",
       "impact": "Architecture guidance for enterprises adopting Kiro across multiple AWS accounts.",
       "links": [

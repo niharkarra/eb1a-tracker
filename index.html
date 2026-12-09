@@ -1076,7 +1076,7 @@ const NCRIT = () => CRITERIA.filter(c => c.id !== 'other').length;
 const GROUP_ORDER = ['Conference papers', 'Journal articles', 'Book chapters', 'Preprints and self-published', 'Online technical writing',
   'Journal reviewer', 'Conference and workshop reviewer', 'Book manuscript reviewer', 'Review panelist', 'Industry awards judge',
   'Hackathon and competition judge', 'External awards', 'American Airlines Special Recognition', 'Amazon / AWS awards', 'Professional memberships', 'Certifications',
-  'Training badges and courses', 'Talks and media', 'Community and volunteering', 'Articles about Nihar', 'Published technical content'];
+  'Training badges and courses', 'Talks and media', 'Community and volunteering', 'Articles about Nihar', 'Published technical content', 'Internal guides and process', 'Employment'];
 function groupedList(list, c) {
   const groups = new Map();
   for (const i of list) { const g = i.group || ''; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(i); }
