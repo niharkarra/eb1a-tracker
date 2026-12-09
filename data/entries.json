@@ -1565,7 +1565,8 @@
         }
       ],
       "group": "Published technical content",
-      "pinned": true
+      "pinned": true,
+      "highlight": "Used in 1,118 AWS Support cases since 2023"
     },
     {
       "id": "ismac-2025-ieee-paper",
