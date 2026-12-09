@@ -360,6 +360,14 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
     .mini-list > .ev.open .ev-head { grid-template-columns: auto 1fr auto; grid-template-areas: "dot title meta"; align-items: center; }
   }
   @media screen and (prefers-reduced-motion: reduce) { .mini-list > .ev:hover:not(.open) { transform: none; } }
+  /* Featured (pinned) tile: accent stripe, soft tint, headline badge; two columns wide on large screens. */
+  @media screen {
+    .mini-list > .ev.featured { border-left: 4px solid var(--c); border-color: color-mix(in srgb, var(--c) 45%, var(--border)); background: linear-gradient(135deg, color-mix(in srgb, var(--c) 12%, var(--surface-2)), var(--surface-2) 70%); box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 25%, transparent), var(--shadow-sm); }
+    .mini-list > .ev.featured:not(.open) .ev-title { font-size: .95rem; }
+    .mini-list > .ev.featured:not(.open) .ev-snip { -webkit-line-clamp: 3; }
+  }
+  @media screen and (min-width: 900px) { .mini-list > .ev.featured { grid-column: span 2; } }
+  .ev-highlight { align-self: flex-start; margin: -4px 14px 12px; font-size: .76rem; font-weight: 700; color: var(--c); padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--c) 14%, transparent); }
   .ev-venue { padding: 0 14px 12px 36px; margin-top: -4px; }
   .ev-venue a { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .76rem; font-weight: 600; color: var(--accent); text-decoration: none; padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 10%, transparent); }
   .ev-venue a:hover { background: color-mix(in srgb, var(--accent) 18%, transparent); }
@@ -1222,6 +1230,7 @@ async function loadRepoData() {
       rec.id = 'repo-' + rec.id;
       rec.repo = true;
       if (e.pinned === true) rec.pinned = true;
+      if (typeof e.highlight === 'string' && e.highlight.trim()) rec.highlight = e.highlight.trim().slice(0, 80);
       if (e.lead === true) rec.lead = true;
       rec.files = repoFiles(e.files, rec.id);
       return rec;
@@ -1533,7 +1542,7 @@ function miniEntry(i) {
   const nFiles = (i.files || []).length;
   const id = 'ev-' + i.id.replace(/[^\w-]/g, '');
   const open = openItems.has(i.id);
-  const li = h('li', { class: 'ev' + (open ? ' open' : '') });
+  const li = h('li', { class: 'ev' + (open ? ' open' : '') + (i.pinned ? ' featured' : '') });
   const panel = h('div', { class: 'ev-panel', id, role: 'region', 'aria-label': i.title }, h('div', { class: 'ev-inner' }, evidenceDetail(i)));
   panel.inert = !open;
   li.append(
@@ -1555,6 +1564,8 @@ function miniEntry(i) {
         i.date ? h('span', {}, fmtDate(i.date)) : null,
         nFiles ? h('span', { title: `${nFiles} file(s)` }, '📎 ' + nFiles) : null,
         h('span', { class: 'chev', 'aria-hidden': 'true' }))),
+    // Featured (pinned) entries show a short headline figure, e.g. support-case usage.
+    ...(i.highlight ? [h('div', { class: 'ev-highlight' }, '★ ' + i.highlight)] : []),
     ...[venueChip(i)].filter(Boolean),
     panel);
   return li;
