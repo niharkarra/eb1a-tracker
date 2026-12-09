@@ -7,6 +7,9 @@
 .idea/
 *.swp
 
+# Confidential working files that must never be published
+private-evidence/
+
 # Local scratch and logs
 *.log
 build.log

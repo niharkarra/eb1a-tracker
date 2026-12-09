@@ -15,7 +15,7 @@ A portfolio of Nihar Reddy Karra's judging, publications, awards and contributio
 - **Read the case overview.** Each criterion shows its regulation clause, whether it is claimed, a one-sentence claim, a breakdown by type and links to the strongest evidence.
 - **Open any item** to see its summary, significance, documents (with previews of certificates, letters and paper first pages) and source links such as DOIs. Each item has a shareable link.
 - **Search, filter and sort** across all evidence.
-- **See invitations, work in progress and notes.** Invitations received to review, judge or speak are listed for reference and are not counted as evidence until the work is completed and documented.
+- **See invitations, work in progress and notes.** Invitations received to review, judge or speak are listed for reference and are not counted as evidence until the work is completed and documented. **Waiting on evidence** lists the certificates and letters still to request, with the date to reach out.
 - **Download everything** as one ZIP, organized by criterion and group, with an index file per criterion.
 - **Print or save as PDF** with a print layout that keeps each criterion together.
 
@@ -26,7 +26,9 @@ A portfolio of Nihar Reddy Karra's judging, publications, awards and contributio
 | Path | Contents |
 |---|---|
 | `index.html` | The whole site: markup, styles and scripts in one file, no build step or dependencies |
-| `resume.html` | Online resume; `assets/Nihar-Reddy-Karra-Resume.pdf` is printed from it |
+| `resume.html` | Online resume; `assets/Nihar-Reddy-Karra-Resume.pdf` is printed from it (`resume.html?static`, Letter, no margins, backgrounds on, 2 pages) |
+| `404.html`, `NOTICE.md` | Not-found page and the copyright and use notice |
+| `docs/` | Screenshots used in this README and in link previews |
 | `data/entries.json` | One record per evidence item (title, criterion, group, status, date, summary, significance, links, files), plus an `invites` list for invitations |
 | `evidence/<criterion>/` | The documents. Folders: `awards`, `membership`, `press`, `judging`, `contributions`, `authorship`, `leading`, `salary`, `other` |
 | `evidence/invitations/` | Invitation emails and letters shown in the Invitations section |
