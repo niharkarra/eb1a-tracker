@@ -11,7 +11,7 @@ A portfolio of Nihar Reddy Karra's judging, publications, awards and contributio
 
 ## What a reviewer can do
 
-- **See the headline numbers.** The banner shows Google Scholar citations, h-index and i10-index with the date they were checked, and links to Nihar's profiles (LinkedIn, Google Scholar, ORCID, ResearchGate, Web of Science, Academia, ScholarProfiles, Credly).
+- **See the headline numbers.** The banner shows Google Scholar citations, h-index and i10-index with the date they were checked, and links to Nihar's profiles (LinkedIn, Google Scholar, ORCID, ResearchGate, Scopus, Web of Science, Academia, ScholarProfiles, Credly).
 - **Read the case overview.** Each criterion shows its regulation clause, whether it is claimed, a one-sentence claim, a breakdown by type and links to the strongest evidence.
 - **Open any item** to see its summary, significance, documents (with previews of certificates, letters and paper first pages) and source links such as DOIs. Each item has a shareable link.
 - **Search, filter and sort** across all evidence.
