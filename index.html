@@ -2117,15 +2117,18 @@ const SHORT_GROUP = { 'Conference and workshop reviewer': 'Conference reviews', 
 // ---------- Case overview: one claim per criterion with links to its strongest evidence ----------
 const CFR = { awards: '(i)', membership: '(ii)', press: '(iii)', judging: '(iv)', contributions: '(v)', authorship: '(vi)', leading: '(viii)', salary: '(ix)' };
 const OVERVIEW = [
-  { id: 'judging', key: ['ai-and-ethics-review-2026', 'kdd-2025-agentic-genai-eval-reviewer', 'ic3i-2025-reviewer', 'manning-kubernetes-workout-review', 'ieee-senior-member-review-panel-2025', 'globee-2025-technology-judge'],
+  // Key evidence leads with documented items (certificate or letter on file).
+  { id: 'judging', key: ['ai-and-ethics-review-2026', 'etncc-2025-reviewer', 'manning-kubernetes-workout-review', 'globee-2025-technology-judge', 'big-stratus-2025-judge', 'kdd-2025-agentic-genai-eval-reviewer'],
     claim: n => `Nihar has judged the work of others ${n} times: peer review for a Springer Nature journal and for IEEE and ACM conferences, technical review of books for Manning and BPB, an IEEE Senior Member review panel, and judging for industry awards and hackathons.` },
   { id: 'authorship', key: ['southeastcon-2026-ieee-paper', 'ismac-2025-ieee-paper', 'iccetm-2025-ieee-paper', 'springer-trustworthy-ai-chapter-2026', 'jidmis-2026-agentic-ai-devops'],
     claim: (n, list) => { const g = k => list.filter(i => i.group === k).length;
-      return `Author of ${n} scholarly works on cloud operations, DevOps and agentic AI, including ${g('Conference papers')} IEEE conference papers, ${g('Journal articles')} journal articles and a chapter in a Springer Nature book.`; } },
+      // Peer-reviewed count excludes preprints and online writing, so it matches the resume.
+      const pr = g('Conference papers') + g('Journal articles') + g('Book chapters');
+      return `Author of ${pr} peer-reviewed works on cloud operations, DevOps and agentic AI: ${g('Conference papers')} IEEE conference papers, ${g('Journal articles')} journal articles and a chapter in a Springer Nature book, plus a preprint and online technical writing.`; } },
   { id: 'membership', key: ['ieee-senior-member', 'iaeng-membership-520918'],
     claim: () => 'IEEE Senior Member, the highest IEEE grade open to application. It requires at least ten years of professional practice with significant performance and endorsement by three existing Senior Members or Fellows.' },
   { id: 'contributions', key: ['aws-knowledge-center-beanstalk-article', 'aws-kc-beanstalk-php-sqlsrv', 'repost-eks-mcp-server', 'repost-codebuild-buildkit'],
-    claim: n => `Author of ${n} official AWS Knowledge Center and AWS re:Post articles that give AWS customers fixes and setup guidance for Elastic Beanstalk, CodeBuild, Amazon EKS, Amazon S3 Vectors and Kiro.` },
+    claim: (n, list) => `Author of ${list.filter(i => i.group === 'Published technical content').length} official AWS Knowledge Center and AWS re:Post articles that give AWS customers fixes and setup guidance for Elastic Beanstalk, CodeBuild, Amazon EKS, Amazon S3 Vectors and Kiro. His Elastic Beanstalk recovery article has been used in 1,118 AWS Support cases for over 700 customers.` },
   { id: 'awards', key: ['claro-awards-2025-silver-ai', 'aa-special-recognition-2019', 'aws-wise-guru-award-2023'],
     claim: () => 'Silver Winner in the AI category of the 2025 Claro Awards, with further recognition from AWS Support Engineering and American Airlines leadership.' },
   { id: 'press', key: ['digital-journal-devopsdays-2025'],
