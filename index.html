@@ -1268,6 +1268,13 @@ async function loadRepoData() {
     repoInvites = mk(d.invites, cleanInvite);
   } catch { /* offline or opened from a file: only local entries are shown */ }
   await loadCitations();
+  // About section: each hint counts the items listed under it (e.g. "6 roles").
+  document.querySelectorAll('details.about-sec').forEach(d => {
+    const hint = d.querySelector('.about-hint'); if (!hint) return;
+    const n = d.querySelectorAll(':scope > ol > li, :scope > ul > li').length;
+    const word = hint.textContent.replace(/^\d+\s*/, '');
+    if (n) hint.textContent = `${n} ${n === 1 ? word.replace(/(ies)$/, 'y').replace(/s$/, '') : word}`;
+  });
 }
 // Google Scholar totals from data/citations.json (refreshed with scripts/update_citations.py).
 let citations = null;

@@ -37,6 +37,7 @@ A portfolio of Nihar Reddy Karra's judging, publications, awards and contributio
 | `scripts/validate.py` | Checks the data against the evidence folder |
 | `data/citations.json` | Google Scholar citations, h-index and i10-index shown in the banner |
 | `scripts/update_citations.py` | Refreshes `data/citations.json`; run it locally to refresh the numbers. The **Update citation counts** workflow also tries every Monday, but Google Scholar usually blocks GitHub's servers; when that happens the last verified numbers and their date stay in place. |
+| `scripts/update_counts.py` | Keeps the other numbers in step. It writes the resume's publication and judging counts from `data/entries.json` (`validate.py` fails if they are stale), and with `--live` it refreshes re:Post upvotes and views, YouTube likes and views, HackerNoon reads and per-paper Google Scholar citations quoted in entry summaries. The Monday workflow runs `--live` too. Counts on the site itself are computed in the browser from `data/entries.json`. |
 
 ## Adding evidence
 
@@ -63,6 +64,7 @@ A portfolio of Nihar Reddy Karra's judging, publications, awards and contributio
 3. Run the checks and preview locally:
 
    ```sh
+   python3 scripts/update_counts.py --live
    python3 scripts/validate.py
    python3 -m http.server 8000 --bind 127.0.0.1
    ```
