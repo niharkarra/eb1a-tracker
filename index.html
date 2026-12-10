@@ -274,6 +274,7 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
   .notes-list strong { font-size: .95rem; }
   .notes-list span { font-size: .86rem; color: var(--muted); }
   .notes-list small { margin-top: 4px; font-size: .78rem; color: var(--accent); }
+  .notes-list .tm-docs { margin-top: 6px; font-style: normal; font-size: .78rem; line-height: 1.4; color: var(--text); }
   .wip-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
   .wip-list li { display: flex; gap: 12px; align-items: flex-start; background: var(--surface); color: var(--text); border: 1px dashed color-mix(in srgb, var(--warn-solid) 55%, var(--border)); border-radius: var(--radius); padding: 14px 16px; }
   .wip-list li > div { flex: 1; display: flex; flex-direction: column; gap: 2px; }
@@ -575,6 +576,7 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
     .notes-list a { padding: 9px 12px; gap: 1px; }
     .notes-list strong { font-size: .88rem; line-height: 1.3; }
     .notes-list span { font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .notes-list .tm-docs { font-size: .74rem; }
     .notes-list small { font-size: .74rem; }
     .notes-list a { transition: box-shadow .2s, transform .2s, border-color .2s; }
     .notes-list a:hover { box-shadow: var(--shadow-sm); }
@@ -954,13 +956,11 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
   <section class="notes" aria-labelledby="notes-heading">
     <h2 id="notes-heading">Notes</h2>
     <h3 class="notes-sub">Target memberships</h3>
+    <p class="ov-intro">Fellowships elected on achievement by an expert panel. Each needs the documents listed: AAO decisions rejected BCS and IET Fellow claims that left them out.</p>
     <ul class="notes-list">
-      <li><a href="https://www.bcs.org/membership-and-registrations/become-a-member/bcs-fellowship/#FAQs" target="_blank" rel="noopener noreferrer"><strong>BCS Fellowship (FBCS)</strong><span>BCS, The Chartered Institute for IT</span><small>bcs.org ↗</small></a></li>
-      <li><a href="https://www.sassociety.com/eminent-fellow-membership/" target="_blank" rel="noopener noreferrer"><strong>Eminent Fellow Membership</strong><span>Scholars Academic and Scientific Society (SAS Society)</span><small>sassociety.com ↗</small></a></li>
-      <li><a href="https://membership.scrs.in/#memberships" target="_blank" rel="noopener noreferrer"><strong>SCRS Membership</strong><span>Soft Computing Research Society</span><small>membership.scrs.in ↗</small></a></li>
-      <li><a href="https://www.theiet.org/membership/become-a-member/fellow-membership" target="_blank" rel="noopener noreferrer"><strong>IET Fellow (FIET)</strong><span>The Institution of Engineering and Technology</span><small>theiet.org ↗</small></a></li>
-      <li><a href="https://www.iete.org/iete-membership/" target="_blank" rel="noopener noreferrer"><strong>IETE Fellow (FIETE)</strong><span>Institution of Electronics and Telecommunication Engineers</span><small>iete.org ↗</small></a></li>
-      <li><a href="https://ioaglobal.org/registration/?membership=fellow" target="_blank" rel="noopener noreferrer"><strong>IoA Fellow</strong><span>Institute of Analytics</span><small>ioaglobal.org ↗</small></a></li>
+      <li><a href="https://www.bcs.org/membership-and-registrations/become-a-member/bcs-fellowship/#FAQs" target="_blank" rel="noopener noreferrer"><strong>BCS Fellowship (FBCS)</strong><span>BCS, The Chartered Institute for IT</span><small>bcs.org ↗</small><i class="tm-docs">Collect: BCS fellowship regulations showing election on significant achievement, the assessors’ names and roles, a BCS letter on how candidates are judged and how many are elected, and your supporter statements.</i></a></li>
+      <li><a href="https://www.theiet.org/membership/become-a-member/fellow-membership" target="_blank" rel="noopener noreferrer"><strong>IET Fellow (FIET)</strong><span>The Institution of Engineering and Technology</span><small>theiet.org ↗</small><i class="tm-docs">Collect: the IET fellowship regulations, the Fellowship Committee’s names and credentials, an IET letter stating fellows are elected for outstanding achievement by that committee, and your sponsor references.</i></a></li>
+      <li><a href="https://www.iete.org/iete-membership/" target="_blank" rel="noopener noreferrer"><strong>IETE Fellow (FIETE)</strong><span>Institution of Electronics and Telecommunication Engineers</span><small>iete.org ↗</small><i class="tm-docs">Check first that the bylaws require achievement judged by an expert panel. Then collect: the bylaws, the panel members and their credentials, the election letter, and your proposer references.</i></a></li>
     </ul>
   </section>
 </main>
