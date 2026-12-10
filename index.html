@@ -213,7 +213,8 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
     .cites { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
     .cites .src { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; border-right: 0; border-bottom: 1px solid rgb(255 255 255 / .22); }
     .cites .cs-stat { min-width: 0; padding: 10px 12px; }
-    .cites .cs-stat.arts { grid-column: 1 / -1; border-left: 0; border-top: 1px solid rgb(255 255 255 / .16); }
+    .cites .cs-stat.arts { grid-column: 1 / -1; border-bottom: 1px solid rgb(255 255 255 / .16); }
+    .cites .cs-stat.arts + .cs-stat { border-left: 0; }
     .cites .arrow { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .cites, .cites::after, .cites .arrow { transition: none !important; } .cites:hover { transform: none; } }
@@ -1291,10 +1292,10 @@ async function loadCitations() {
       h('span', { class: 'src' },
         h('span', { class: 'src-name' }, h('img', { src: 'assets/icons/scholar.png', alt: '', width: 18, height: 18, decoding: 'async' }), 'Google Scholar'),
         asOf ? h('span', { class: 'as-of' }, 'as of ' + asOf) : null),
-      stat(c.citations, 'Citations', true), stat(c.h_index, 'h-index'), stat(c.i10_index, 'i10-index'),
       pubs.length ? h('span', { class: 'cs-stat arts' },
         h('span', { class: 'cs-num', 'data-to': String(pubTotal) }, String(pubTotal)), h('span', { class: 'cs-lbl' }, 'Scholarly articles'),
         h('span', { class: 'cs-break' }, pubs.map(([v, l]) => h('span', {}, h('b', {}, String(v)), ' ' + l)))) : null,
+      stat(c.citations, 'Citations', true), stat(c.h_index, 'h-index'), stat(c.i10_index, 'i10-index'),
       h('span', { class: 'arrow', 'aria-hidden': 'true' }, '↗'));
     if (!REDUCED_CITES) el.querySelectorAll('.cs-num').forEach(n => {
       const to = +n.dataset.to; if (!(to > 1)) return;
