@@ -203,7 +203,7 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
   /* Numbers and labels sit on the same lines in every column, even when one column is taller. */
   .cites .cs-stat { justify-content: flex-start; padding-top: 14px; }
   .cites .cs-stat .cs-num { height: 2rem; display: flex; align-items: flex-end; }
-  .cites .cs-break { display: flex; gap: 8px; margin-top: 5px; font-size: .66rem; font-weight: 600; opacity: .9; white-space: nowrap; }
+  .cites .cs-break { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 5px; font-size: .66rem; font-weight: 600; opacity: .9; white-space: nowrap; }
   .cites .cs-break span { padding: 1px 7px; border-radius: 999px; background: rgb(255 255 255 / .14); }
   .cites .cs-break b { font-weight: 800; }
   .cites .cs-stat.main .cs-num { font-size: 2rem; background: linear-gradient(180deg, #fff 0%, #fde68a 100%); -webkit-background-clip: text; background-clip: text; }
@@ -1275,7 +1275,7 @@ async function loadCitations() {
     const asOf = /^\d{4}-\d{2}-\d{2}$/.test(c.checked || '') ? fmtDate(c.checked) : '';
     // Scholarly articles by type, counted from the published entries.
     const nOf = g => repoItems.filter(i => i.criterion === 'authorship' && i.group === g).length;
-    const pubs = [[nOf('Journal articles'), 'Journal'], [nOf('Conference papers'), 'Conference'], [nOf('Book chapters'), 'Book chapter']].filter(([v]) => v > 0);
+    const pubs = [[nOf('Journal articles'), 'Journal'], [nOf('Conference papers'), 'Conference'], [nOf('Book chapters'), 'Book chapter'], [nOf('Preprints and self-published'), 'Preprint']].filter(([v]) => v > 0);
     const pubTotal = pubs.reduce((s, [v]) => s + v, 0);
     const stat = (v, label, main) => h('span', { class: 'cs-stat' + (main ? ' main' : '') },
       h('span', { class: 'cs-num', 'data-to': String(v) }, String(v)), h('span', { class: 'cs-lbl' }, label));
