@@ -1284,7 +1284,7 @@ async function loadCitations() {
     const asOf = /^\d{4}-\d{2}-\d{2}$/.test(c.checked || '') ? fmtDate(c.checked) : '';
     // Scholarly articles by type, counted from the published entries.
     const nOf = g => repoItems.filter(i => i.criterion === 'authorship' && i.group === g).length;
-    const pubs = [[nOf('Journal articles'), 'Journal'], [nOf('Conference papers'), 'Conference'], [nOf('Book chapters'), 'Book chapter'], [nOf('Preprints and self-published'), 'Preprint']].filter(([v]) => v > 0);
+    const pubs = [[nOf('Journal articles'), 'Journal'], [nOf('Conference papers'), 'Conference'], [nOf('Book chapters'), nOf('Book chapters') > 1 ? 'Book chapters' : 'Book chapter'], [nOf('Preprints and self-published'), 'Preprint']].filter(([v]) => v > 0);
     const pubTotal = pubs.reduce((s, [v]) => s + v, 0);
     const stat = (v, label, main) => h('span', { class: 'cs-stat' + (main ? ' main' : '') },
       h('span', { class: 'cs-num', 'data-to': String(v) }, String(v)), h('span', { class: 'cs-lbl' }, label));

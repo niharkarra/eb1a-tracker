@@ -1773,6 +1773,34 @@
       "group": "Book chapters"
     },
     {
+      "id": "iip-energy-intelligence-with-ai-2026",
+      "title": "Energy Intelligence with AI: Building Reproducible, Secure, and Autonomous Energy Systems",
+      "criterion": "authorship",
+      "status": "collecting",
+      "date": "2026",
+      "summary": "Edited book published by Iterative International Publishers in the IIP Series, Volume 6 (2026), E-ISBN 978-81-6430-322-9. Nihar is co-author, with Rakesh Kumar Agrawal and Wasim Mohammed Amin Tambe, of 15 of its 16 chapters (Chapters 2–16), and is listed on the book's editorial board. The chapters cover AI for energy forecasting, cyber-resilience benchmarking, DevSecOps for cloud-native energy systems, AI governance, digital twins and human-in-the-loop control. Each chapter has its own DOI (10.58532/nbennurV6B3568C2 to C16).",
+      "impact": "A book-length body of work on reproducible and secure AI for energy systems, with a DOI for each chapter.",
+      "links": [
+        "https://iipseries.org/view-pub-book.php?bookid=1178&bookname=energy-intelligence-with-ai-building-reproducible-secure-and-autonomous-energy-systems-v6b3568"
+      ],
+      "tags": [
+        "IIP Series",
+        "book",
+        "energy AI",
+        "co-author",
+        "editorial board"
+      ],
+      "files": [
+        {
+          "name": "IIP-Energy-Intelligence-with-AI-Cover.jpeg",
+          "type": "image/jpeg",
+          "size": 100352,
+          "path": "evidence/authorship/IIP-Energy-Intelligence-with-AI-Cover.jpeg"
+        }
+      ],
+      "group": "Book chapters"
+    },
+    {
       "id": "hackernoon-writer-kubestronaut",
       "title": "Technology writer on HackerNoon (@Kubestronaut): #5 Top Writer in Cloud, trending stories",
       "criterion": "authorship",
