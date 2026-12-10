@@ -200,6 +200,12 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
   .cites .cs-num { font-size: 1.7rem; line-height: 1; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums;
     background: linear-gradient(180deg, #fff 0%, #c7f9ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .cites .cs-lbl { margin-top: 5px; font-size: .68rem; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; opacity: .82; }
+  /* Numbers and labels sit on the same lines in every column, even when one column is taller. */
+  .cites .cs-stat { justify-content: flex-start; padding-top: 14px; }
+  .cites .cs-stat .cs-num { height: 2rem; display: flex; align-items: flex-end; }
+  .cites .cs-break { display: flex; gap: 8px; margin-top: 5px; font-size: .66rem; font-weight: 600; opacity: .9; white-space: nowrap; }
+  .cites .cs-break span { padding: 1px 7px; border-radius: 999px; background: rgb(255 255 255 / .14); }
+  .cites .cs-break b { font-weight: 800; }
   .cites .cs-stat.main .cs-num { font-size: 2rem; background: linear-gradient(180deg, #fff 0%, #fde68a 100%); -webkit-background-clip: text; background-clip: text; }
   .cites .arrow { align-self: center; padding: 0 14px 0 4px; opacity: .7; font-size: .95rem; transition: transform .2s, opacity .2s; }
   .cites:hover .arrow { transform: translate(2px, -2px); opacity: 1; }
@@ -207,6 +213,7 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
     .cites { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
     .cites .src { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; border-right: 0; border-bottom: 1px solid rgb(255 255 255 / .22); }
     .cites .cs-stat { min-width: 0; padding: 10px 12px; }
+    .cites .cs-stat.arts { grid-column: 1 / -1; border-left: 0; border-top: 1px solid rgb(255 255 255 / .16); }
     .cites .arrow { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .cites, .cites::after, .cites .arrow { transition: none !important; } .cites:hover { transform: none; } }
@@ -1266,6 +1273,10 @@ async function loadCitations() {
     citations = c;
     const el = document.getElementById('cites');
     const asOf = /^\d{4}-\d{2}-\d{2}$/.test(c.checked || '') ? fmtDate(c.checked) : '';
+    // Scholarly articles by type, counted from the published entries.
+    const nOf = g => repoItems.filter(i => i.criterion === 'authorship' && i.group === g).length;
+    const pubs = [[nOf('Journal articles'), 'Journal'], [nOf('Conference papers'), 'Conference'], [nOf('Book chapters'), 'Book chapter']].filter(([v]) => v > 0);
+    const pubTotal = pubs.reduce((s, [v]) => s + v, 0);
     const stat = (v, label, main) => h('span', { class: 'cs-stat' + (main ? ' main' : '') },
       h('span', { class: 'cs-num', 'data-to': String(v) }, String(v)), h('span', { class: 'cs-lbl' }, label));
     el.replaceChildren(
@@ -1273,6 +1284,9 @@ async function loadCitations() {
         h('span', { class: 'src-name' }, h('img', { src: 'assets/icons/scholar.png', alt: '', width: 18, height: 18, decoding: 'async' }), 'Google Scholar'),
         asOf ? h('span', { class: 'as-of' }, 'as of ' + asOf) : null),
       stat(c.citations, 'Citations', true), stat(c.h_index, 'h-index'), stat(c.i10_index, 'i10-index'),
+      pubs.length ? h('span', { class: 'cs-stat arts' },
+        h('span', { class: 'cs-num', 'data-to': String(pubTotal) }, String(pubTotal)), h('span', { class: 'cs-lbl' }, 'Scholarly articles'),
+        h('span', { class: 'cs-break' }, pubs.map(([v, l]) => h('span', {}, h('b', {}, String(v)), ' ' + l)))) : null,
       h('span', { class: 'arrow', 'aria-hidden': 'true' }, '↗'));
     if (!REDUCED_CITES) el.querySelectorAll('.cs-num').forEach(n => {
       const to = +n.dataset.to; if (!(to > 1)) return;
@@ -1281,7 +1295,7 @@ async function loadCitations() {
       n.textContent = '0'; requestAnimationFrame(step);
       setTimeout(() => { n.textContent = String(to); }, dur + 300);
     });
-    el.setAttribute('aria-label', `Google Scholar: cited by ${c.citations}, h-index ${c.h_index}, i10-index ${c.i10_index}` + (asOf ? `, as of ${asOf}` : ''));
+    el.setAttribute('aria-label', `Google Scholar: cited by ${c.citations}, h-index ${c.h_index}, i10-index ${c.i10_index}` + (pubTotal ? `, ${pubTotal} scholarly articles (` + pubs.map(([v, l]) => `${v} ${l.toLowerCase()}`).join(', ') + ')' : '') + (asOf ? `, as of ${asOf}` : ''));
     el.hidden = false;
   } catch { /* keep the banner without citation stats */ }
 }
