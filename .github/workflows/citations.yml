@@ -22,14 +22,16 @@ jobs:
           python-version: "3.12"
       - name: Fetch Google Scholar stats
         run: python3 scripts/update_citations.py
+      - name: Refresh per-entry counts (re:Post upvotes, YouTube likes, per-paper citations)
+        run: python3 scripts/update_counts.py --live
       - name: Commit if the numbers changed
         run: |
-          if git diff --quiet -- data/citations.json; then
+          if git diff --quiet -- data/citations.json data/entries.json resume.html; then
             echo "No change in citation counts."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/citations.json
-          git commit -m "Update Google Scholar citation counts"
+          git add data/citations.json data/entries.json resume.html
+          git commit -m "Update citation, upvote and like counts"
           git push

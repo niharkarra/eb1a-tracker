@@ -91,5 +91,8 @@ for w in warnings:
     print("warning:", w)
 for e in errors:
     print("error:", e)
+import subprocess
+if subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "update_counts.py"), "--check"]).returncode:
+    errors.append("resume.html counts do not match data/entries.json (run scripts/update_counts.py)")
 print(f"{len(entries)} entries, {len(invites)} invitations, {len(referenced)} referenced files, {len(errors)} errors, {len(warnings)} warnings")
 sys.exit(1 if errors else 0)
