@@ -379,6 +379,16 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
   .link-chip img { width: 14px; height: 14px; border-radius: 3px; flex: none; }
   .mini-list > .ev .ev-venue { padding-left: 14px; }
   .ev-body p a.org-link { color: var(--accent); }
+  /* Small upvote badge styled like the Google Scholar citation panel. */
+  .ev-venue a.votes { display: inline-flex; align-items: stretch; gap: 0; padding: 0; overflow: hidden; color: #fff; border-radius: 10px;
+    background: linear-gradient(135deg, #4f46e5, #0ea5e9); box-shadow: 0 4px 12px rgb(79 70 229 / .25); transition: transform .2s ease, box-shadow .2s ease; }
+  .ev-venue a.votes:hover { background: linear-gradient(135deg, #4338ca, #0284c7); transform: translateY(-1px); box-shadow: 0 8px 18px rgb(79 70 229 / .32); }
+  .votes .v-src { display: flex; align-items: center; gap: 5px; padding: 3px 9px; background: rgb(255 255 255 / .14); border-right: 1px solid rgb(255 255 255 / .25); font-size: .72rem; }
+  .votes .v-src img { width: 14px; height: 14px; border-radius: 4px; background: #fff; padding: 1px; }
+  .votes .v-src small { font-weight: 500; opacity: .85; }
+  .votes .v-stat { display: flex; align-items: baseline; gap: 4px; padding: 3px 10px; }
+  .votes .v-num { font-size: .95rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .votes .v-lbl { font-size: .6rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
   @media print { .ev-venue { display: none; } }
   .crit { scroll-margin-top: 90px; }
   main .filters.no-print { position: sticky; top: 8px; z-index: 5; background: var(--surface); box-shadow: var(--shadow-md); backdrop-filter: none; }
@@ -1233,6 +1243,7 @@ async function loadRepoData() {
       rec.repo = true;
       if (e.pinned === true) rec.pinned = true;
       if (typeof e.highlight === 'string' && e.highlight.trim()) rec.highlight = e.highlight.trim().slice(0, 80);
+      if (e.upvotes && Number.isFinite(e.upvotes.count) && typeof e.upvotes.url === 'string') rec.upvotes = { count: e.upvotes.count, as_of: /^\d{4}-\d{2}-\d{2}$/.test(e.upvotes.as_of || '') ? e.upvotes.as_of : '', url: e.upvotes.url };
       if (e.lead === true) rec.lead = true;
       rec.files = repoFiles(e.files, rec.id);
       return rec;
@@ -1471,6 +1482,15 @@ function venueChip(i) {
     const links = (i.links || []).filter(safeUrl);
     // DOI, Google Scholar and HackerNoon chips, each with its own icon.
     for (const re of [LINK_KINDS[0][0], LINK_KINDS[1][0], LINK_KINDS[4][0]]) { const l = links.find(x => re.test(x)); if (l) chips.push(linkChip(l, '')); }
+  }
+  // re:Post upvote count, shown like the Google Scholar citation panel.
+  const v = i.upvotes;
+  if (v && Number.isFinite(v.count) && safeUrl(v.url)) {
+    const asOf = v.as_of ? new Date(v.as_of + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+    chips.push(h('a', { class: 'votes', href: v.url, target: '_blank', rel: 'noopener noreferrer',
+      'aria-label': `AWS re:Post: ${v.count} upvotes` + (asOf ? `, as of ${asOf}` : '') },
+      h('span', { class: 'v-src' }, h('img', { src: 'assets/icons/repost.png', alt: '', width: 14, height: 14, decoding: 'async' }), 'AWS re:Post', asOf ? h('small', {}, '· ' + asOf) : null),
+      h('span', { class: 'v-stat' }, h('span', { class: 'v-num' }, String(v.count)), h('span', { class: 'v-lbl' }, 'Upvotes'))));
   }
   // Entries' own links (articles, badges, organization sites) are on the title, so no chip repeats them.
   return chips.length ? h('div', { class: 'ev-venue' }, chips) : null;

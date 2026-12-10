@@ -1544,7 +1544,7 @@
       "criterion": "contributions",
       "status": "collecting",
       "date": "",
-      "summary": "Author of this official AWS Knowledge Center article (repost.aws/knowledge-center/elastic-beanstalk-invalid-state). The article gives AWS customers a recovery procedure for each failed CloudFormation stack state (CREATE_FAILED, UPDATE_ROLLBACK_FAILED, DELETE_FAILED). AWS Support engineers use it as a resolution reference: as of 8 December 2026 the article link appears in 1,118 AWS Support cases opened since March 2023, for over 700 different customers, most of them in the Elastic Beanstalk support queue. Nihar also took part in the companion video recording (October 2025). As of 8 December 2026 the page shows 12 upvotes and links 'Nihar's video' as its companion explainer. Supporting letters planned for filing: his manager (authorship and the 1,118-case count), the AWS Knowledge Center manager (originality and publication review), and customers whose cases the article helped resolve.",
+      "summary": "Author of this official AWS Knowledge Center article (repost.aws/knowledge-center/elastic-beanstalk-invalid-state). The article gives AWS customers a recovery procedure for each failed CloudFormation stack state (CREATE_FAILED, UPDATE_ROLLBACK_FAILED, DELETE_FAILED). AWS Support engineers use it as a resolution reference: as of 8 December 2026 the article link appears in 1,118 AWS Support cases opened since March 2023, for over 700 different customers, most of them in the Elastic Beanstalk support queue. Nihar also took part in the companion video recording (October 2025). As of 10 December 2026 the page shows 16 upvotes and links 'Nihar's video' as its companion explainer. Supporting letters planned for filing: his manager (authorship and the 1,118-case count), the AWS Knowledge Center manager (originality and publication review), and customers whose cases the article helped resolve.",
       "impact": "Official AWS guidance referenced in 1,118 AWS Support cases for over 700 customers since March 2023, helping customers across many industries recover failed Elastic Beanstalk environments.",
       "links": [
         "https://repost.aws/knowledge-center/elastic-beanstalk-invalid-state"
@@ -1566,7 +1566,12 @@
       ],
       "group": "Published technical content",
       "pinned": true,
-      "highlight": "Used in 1,118 AWS Support cases for 700+ customers"
+      "highlight": "Used in 1,118 AWS Support cases for 700+ customers",
+      "upvotes": {
+        "count": 16,
+        "as_of": "2026-12-10",
+        "url": "https://repost.aws/knowledge-center/elastic-beanstalk-invalid-state"
+      }
     },
     {
       "id": "ismac-2025-ieee-paper",
