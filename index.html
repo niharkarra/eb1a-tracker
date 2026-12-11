@@ -2180,7 +2180,7 @@ const OVERVIEW = [
     claim: (n, list) => { const g = k => list.filter(i => i.group === k).length;
       // Peer-reviewed count excludes preprints and online writing, so it matches the resume.
       const pr = g('Conference papers') + g('Journal articles') + g('Book chapters');
-      return `Author of ${pr} peer-reviewed works on cloud operations, DevOps and agentic AI: ${g('Conference papers')} IEEE conference papers, ${g('Journal articles')} journal articles and a chapter in a Springer Nature book, plus a preprint and online technical writing.`; } },
+      return `Author of ${pr} peer-reviewed works on cloud operations, DevOps and agentic AI: ${g('Conference papers')} IEEE conference papers, ${g('Journal articles')} journal articles and ${g('Book chapters')} book chapters (one in a Springer Nature book), plus a preprint and online technical writing.`; } },
   { id: 'membership', key: ['ieee-senior-member', 'iaeng-membership-520918'],
     claim: () => 'IEEE Senior Member, the highest IEEE grade open to application. It requires at least ten years of professional practice with significant performance and endorsement by three existing Senior Members or Fellows.' },
   { id: 'contributions', key: ['aws-knowledge-center-beanstalk-article', 'aws-kc-beanstalk-php-sqlsrv', 'repost-eks-mcp-server', 'repost-codebuild-buildkit'],
