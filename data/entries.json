@@ -718,6 +718,33 @@
       "group": "Journal reviewer"
     },
     {
+      "id": "cureus-computer-science-reviewer-2026",
+      "title": "Cureus Journal of Computer Science (Springer Nature): 3 manuscripts reviewed, October–December 2026",
+      "criterion": "judging",
+      "status": "ready",
+      "date": "2026-12-11",
+      "summary": "Peer reviewer for the Cureus Journal of Computer Science (Cureus Journals, part of Springer Nature). Between October and December 2026 Nihar completed peer review of three original-article manuscripts: a Jenkins and Terraform pipeline timing study, an MPI-based HPC cluster for CNN-autoencoder intrusion detection, and guided-filtering MRI fusion for brain tumor detection. He recommended acceptance after revisions for the first and sent the other two back for re-review. Cureus issued a Certificate of Appreciation on 11 December 2026 recognising his contribution to the peer review of 3 manuscripts for the journal.",
+      "impact": "Selected by a Springer Nature open-access journal to evaluate other researchers' work, and credited for three completed reviews with a certificate issued by the publisher.",
+      "links": [],
+      "tags": [
+        "Cureus",
+        "Springer Nature",
+        "journal",
+        "peer-review",
+        "certificate"
+      ],
+      "files": [
+        {
+          "name": "Cureus-Computer-Science-Reviewer-Certificate-2026-12-11.pdf",
+          "type": "application/pdf",
+          "size": 147466,
+          "path": "evidence/judging/Cureus-Computer-Science-Reviewer-Certificate-2026-12-11.pdf",
+          "preview": "evidence/judging/previews/Cureus-Computer-Science-Reviewer-Certificate-2026-12-11.jpg"
+        }
+      ],
+      "group": "Journal reviewer"
+    },
+    {
       "id": "etncc-2026-reviewer",
       "title": "6th IEEE-sponsored ETNCC 2026 (Emerging Trends in Networks and Computer Communications): 3 papers",
       "criterion": "judging",
@@ -2318,7 +2345,7 @@
       "group": "Published technical content",
       "status": "collecting",
       "date": "2026-06-23",
-      "summary": "Author of this re:Post article. It covers onboarding Kiro Enterprise from the management or a member account and explains why existing AssumeRole workflows are unaffected. As of 11 December 2026 the article shows 785 views on AWS re:Post, with Nihar named as the author.",
+      "summary": "Author of this re:Post article. It covers onboarding Kiro Enterprise from the management or a member account and explains why existing AssumeRole workflows are unaffected. As of 11 December 2026 the article shows 787 views on AWS re:Post, with Nihar named as the author.",
       "impact": "Architecture guidance for enterprises adopting Kiro across multiple AWS accounts.",
       "links": [
         "https://repost.aws/articles/AR275kg6NETeqZ0Ju445zpfw/how-do-i-set-up-aws-kiro-enterprise-subscription-when-using-a-cross-account-iam-assumerole-architecture"
