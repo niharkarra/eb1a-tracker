@@ -1700,7 +1700,7 @@
       "criterion": "authorship",
       "status": "ready",
       "date": "2025-11-25",
-      "summary": "Published in the 2025 2nd International Conference on Intelligent & Innovative Practices in Engineering & Management (IIPEM), IEEE. DOI 10.1109/IIPEM65914.2025.11548242. Nihar presented the paper at the conference, organized by Amity University with the IEEE Singapore Section at Amity Global Institute, Singapore, on 25 November 2025, and received a Certificate of Participation in Research Paper Presentation signed by Conference Chair Prof. (Dr.) Gurinder Singh. Cited by 2 (Google Scholar, Dec 2026).",
+      "summary": "Published in the 2025 2nd International Conference on Intelligent & Innovative Practices in Engineering & Management (IIPEM), IEEE. DOI 10.1109/IIPEM65914.2025.11548242. Nihar presented the paper at the conference, organized by Amity University with the IEEE Singapore Section at Amity Global Institute, Singapore, on 25 November 2025, and received a Certificate of Participation in Research Paper Presentation signed by Conference Chair Prof. (Dr.) Gurinder Singh. Cited by 3 (Google Scholar, Dec 2026).",
       "impact": "Peer-reviewed IEEE conference paper, indexed in IEEE Xplore.",
       "links": [
         "https://doi.org/10.1109/IIPEM65914.2025.11548242",
@@ -2335,7 +2335,7 @@
       "group": "Published technical content",
       "status": "collecting",
       "date": "2026-07-30",
-      "summary": "Author of this re:Post article. It identifies the cause of a sign-in redirect loop (an Identity Center application that requires assignments but has none, or a restrictive customer-managed KMS key) and gives two verified fixes. As of 11 December 2026 the article shows 478 views on AWS re:Post, with Nihar named as the author.",
+      "summary": "Author of this re:Post article. It identifies the cause of a sign-in redirect loop (an Identity Center application that requires assignments but has none, or a restrictive customer-managed KMS key) and gives two verified fixes. As of 11 December 2026 the article shows 479 views on AWS re:Post, with Nihar named as the author.",
       "impact": "Root-cause analysis and fix for a sign-in failure affecting Kiro enterprise customers.",
       "links": [
         "https://repost.aws/articles/AR8rAx-pcOS2O5OkB0s_4uaw/how-to-resolve-kiro-web-app-redirecting-to-q-developer-page"
@@ -2364,7 +2364,7 @@
       "group": "Published technical content",
       "status": "collecting",
       "date": "2026-07-05",
-      "summary": "Author of this re:Post article. It explains why the unsubscribe option is hidden (no Kiro profile in the subscription's region) and walks customers through cancelling to stop billing. As of 11 December 2026 the article shows 454 views on AWS re:Post, with Nihar named as the author.",
+      "summary": "Author of this re:Post article. It explains why the unsubscribe option is hidden (no Kiro profile in the subscription's region) and walks customers through cancelling to stop billing. As of 11 December 2026 the article shows 456 views on AWS re:Post, with Nihar named as the author.",
       "impact": "Practical guidance that resolves a common billing problem for Amazon Q Developer customers.",
       "links": [
         "https://repost.aws/articles/ARW81Qt3yARRu5QRUAp-G8oQ/how-to-cancel-unsubscribe-your-amazon-q-developer-pro-subscription"
@@ -2393,7 +2393,7 @@
       "group": "Published technical content",
       "status": "collecting",
       "date": "2026-06-23",
-      "summary": "Author of this re:Post article. It covers onboarding Kiro Enterprise from the management or a member account and explains why existing AssumeRole workflows are unaffected. As of 11 December 2026 the article shows 787 views on AWS re:Post, with Nihar named as the author.",
+      "summary": "Author of this re:Post article. It covers onboarding Kiro Enterprise from the management or a member account and explains why existing AssumeRole workflows are unaffected. As of 11 December 2026 the article shows 789 views on AWS re:Post, with Nihar named as the author.",
       "impact": "Architecture guidance for enterprises adopting Kiro across multiple AWS accounts.",
       "links": [
         "https://repost.aws/articles/AR275kg6NETeqZ0Ju445zpfw/how-do-i-set-up-aws-kiro-enterprise-subscription-when-using-a-cross-account-iam-assumerole-architecture"
