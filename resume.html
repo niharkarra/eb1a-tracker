@@ -129,11 +129,14 @@
   .small { font-size: 7.8pt; color: var(--soft); }
   footer { padding: 8px 28px 14px; font-size: 7.4pt; color: var(--soft); border-top: 1px solid var(--line); }
   .job:hover .logo { box-shadow: 0 0 0 3px #e0e7ff; }
-  @media (max-width: 760px) {
+  /* Screen only, so a print with browser margins never falls back to the one-column phone layout. */
+  @media screen and (max-width: 760px) {
     .body > aside { float: none; width: auto; margin: 0; } header { grid-template-columns: 1fr; } .contact { text-align: left; justify-items: start; } .stats { grid-template-columns: repeat(2, 1fr); }
   }
+  /* Letter, edge to edge, so Chrome's print dialog starts with the right settings. */
+  @page { size: letter; margin: 0; }
   @media print {
-    body { background: #fff; } .bar { display: none; } .contact li::after { display: none; }
+    body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; } .bar { display: none; } .contact li::after { display: none; }
     .page { margin: 0; max-width: none; box-shadow: none; border-radius: 0; }
     footer { break-inside: avoid; }
     /* PDF only: start the American Airlines role on page 2 instead of splitting it. */
