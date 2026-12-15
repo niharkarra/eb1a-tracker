@@ -525,8 +525,8 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
   .scroll-progress { position: fixed; inset: 0 auto auto 0; height: 3px; width: 0; z-index: 50; background: linear-gradient(90deg, #4f46e5, #0ea5e9); box-shadow: 0 0 8px rgb(79 70 229 / .6); }
   .hero { position: relative; overflow: hidden; isolation: isolate; }
   .hero::before, .hero::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(60px); opacity: .55; pointer-events: none; }
-  .hero::before { width: 420px; height: 420px; left: -120px; top: -180px; background: #818cf8; animation: drift 18s ease-in-out infinite alternate; }
-  .hero::after { width: 380px; height: 380px; right: -100px; bottom: -220px; background: #22d3ee; animation: drift 22s ease-in-out infinite alternate-reverse; }
+  .hero::before { width: 420px; height: 420px; left: -120px; top: -180px; background: #818cf8; }
+  .hero::after { width: 380px; height: 380px; right: -100px; bottom: -220px; background: #22d3ee; }
   @keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(60px, 40px) scale(1.15); } }
   .hero h1 { background: linear-gradient(90deg, #fff 0%, #e0e7ff 60%, #a5f3fc 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hero h1 { position: relative; width: fit-content; padding-bottom: 12px; clip-path: inset(-12px -10px -12px 0); }
@@ -632,7 +632,7 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
     .crit-sum > .ov-all { grid-row: 3; }
     .crit-head .ov-cfr { white-space: nowrap; }
   }
-  /* ---------- Page background: drifting aurora + faint dot grid (screen only) ---------- */
+  /* ---------- Page background: still aurora + faint dot grid (screen only; no animation, for speed) ---------- */
   :root { --aur-a: .45; --grid-dot: rgb(79 70 229 / .12); }
   @media (prefers-color-scheme: dark) { :root { --aur-a: .30; --grid-dot: rgb(165 180 252 / .08); } }
   body::before { content: ""; position: fixed; inset: -20vmax; z-index: -2; pointer-events: none; opacity: var(--aur-a);
@@ -642,8 +642,7 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
       radial-gradient(36vmax 30vmax at 30% 82%, #a855f7, transparent 70%),
       radial-gradient(30vmax 26vmax at 82% 88%, #ec4899, transparent 72%),
       radial-gradient(26vmax 22vmax at 55% 50%, #22d3ee, transparent 70%);
-    filter: blur(40px) saturate(1.15); animation: aurora 38s ease-in-out infinite alternate; will-change: transform; }
-  html.scrolling body::before { animation-play-state: paused; }
+    filter: blur(40px) saturate(1.15); }
   @keyframes aurora {
     0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
     33% { transform: translate3d(4vmax, -3vmax, 0) rotate(8deg) scale(1.06); }
@@ -2365,8 +2364,6 @@ init();
     el.appendChild(span);
   });
 })();
-// Pause background motion while the page scrolls.
-{ let t; addEventListener('scroll', () => { document.documentElement.classList.add('scrolling'); clearTimeout(t); t = setTimeout(() => document.documentElement.classList.remove('scrolling'), 200); }, { passive: true }); }
 </script>
 </body>
 </html>
