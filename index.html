@@ -643,6 +643,7 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
       radial-gradient(30vmax 26vmax at 82% 88%, #ec4899, transparent 72%),
       radial-gradient(26vmax 22vmax at 55% 50%, #22d3ee, transparent 70%);
     filter: blur(40px) saturate(1.15); animation: aurora 38s ease-in-out infinite alternate; will-change: transform; }
+  html.scrolling body::before { animation-play-state: paused; }
   @keyframes aurora {
     0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
     33% { transform: translate3d(4vmax, -3vmax, 0) rotate(8deg) scale(1.06); }
@@ -655,7 +656,9 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
   /* Soft color carry-over from the hero into the page, with no hard edge. */
   body { background: linear-gradient(180deg, color-mix(in srgb, #4f46e5 16%, var(--bg)) 0, color-mix(in srgb, #4f46e5 16%, var(--bg)) 300px, var(--bg) 900px) no-repeat, var(--bg); }
   /* Cards float slightly over the aurora. */
-  .about-card, .crit, .wip-list li, .notes-list a, #inv-list > li { background: color-mix(in srgb, var(--surface) 86%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  /* No per-card backdrop blur: dozens of blurred cards over the moving aurora had to be re-blurred every frame,
+     which made scrolling slow. A slightly more solid card looks the same, since the aurora is already blurred. */
+  .about-card, .crit, .wip-list li, .notes-list a, #inv-list > li { background: color-mix(in srgb, var(--surface) 92%, transparent); }
   @media print { body::before, body::after { display: none !important; } }
   section > h2 { position: relative; padding-left: 14px; }
   section > h2::before { content: ""; position: absolute; left: 0; top: .2em; bottom: .2em; width: 4px; border-radius: 4px; background: linear-gradient(#4f46e5, #0ea5e9); }
@@ -2362,6 +2365,8 @@ init();
     el.appendChild(span);
   });
 })();
+// Pause background motion while the page scrolls.
+{ let t; addEventListener('scroll', () => { document.documentElement.classList.add('scrolling'); clearTimeout(t); t = setTimeout(() => document.documentElement.classList.remove('scrolling'), 200); }, { passive: true }); }
 </script>
 </body>
 </html>
