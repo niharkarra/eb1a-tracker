@@ -1234,9 +1234,9 @@
       "id": "big-innovation-2027-judge",
       "title": "2027 BIG Innovation Awards (Business Intelligence Group)",
       "criterion": "judging",
-      "status": "collecting",
+      "status": "ready",
       "date": "2026-12-07",
-      "summary": "Judge for the 2027 BIG Innovation Awards, run by the Business Intelligence Group. On 7 December 2026 Russ Fordyce, Chief Recognition Officer, assigned Nihar a set of nominations to score, with scoring due 14 December 2026. By 11 December 2026 he had scored 58 nominations: his assigned set plus all four optional extra sets the judging portal offers. Scoring closed on 16 December 2026, when the Business Intelligence Group confirmed that every nomination was read and scored by many judges, added the 2027 BIG Innovation Awards judge badge to his judge profile, and issued his judge certificate and letter. Winners are announced on 19 January 2027. Each was scored on five criteria (problem, originality, proof, impact and whether it should win) with written feedback for the nominee. Winners are chosen from the combined scores of the judging panel. His public judge profile is listed on the Business Intelligence Group judges site.",
+      "summary": "Judge for the 2027 BIG Innovation Awards, run by the Business Intelligence Group. On 7 December 2026 Russ Fordyce, Chief Recognition Officer, assigned Nihar a set of nominations to score, with scoring due 14 December 2026. By 11 December 2026 he had scored 58 nominations: his assigned set plus all four optional extra sets the judging portal offers. Scoring closed on 16 December 2026, when the Business Intelligence Group confirmed that every nomination was read and scored by many judges, added the 2027 BIG Innovation Awards judge badge to his judge profile, and issued his judge certificate (a Certificate of Appreciation) and a verifiable letter signed by Russ Fordyce, Chief Recognition Officer, both dated 16 December 2026 and carrying a QR code that links to the issuer's verification page. Winners are announced on 19 January 2027. Each was scored on five criteria (problem, originality, proof, impact and whether it should win) with written feedback for the nominee. Winners are chosen from the combined scores of the judging panel. His public judge profile is listed on the Business Intelligence Group judges site.",
       "impact": "Second judging role with the Business Intelligence Group, scoring 58 nominations for an international innovation awards program, the most the portal allows a judge to take on.",
       "links": [
         "https://judges.bintelligence.com/nihar-karra"
@@ -1247,6 +1247,20 @@
         "innovation"
       ],
       "files": [
+        {
+          "name": "BIG-Innovation-2027-Judge-Certificate-2026-12-16.pdf",
+          "type": "application/pdf",
+          "size": 379600,
+          "path": "evidence/judging/BIG-Innovation-2027-Judge-Certificate-2026-12-16.pdf",
+          "preview": "evidence/judging/previews/BIG-Innovation-2027-Judge-Certificate-2026-12-16.jpg"
+        },
+        {
+          "name": "BIG-Innovation-2027-Judge-Letter-2026-12-16.pdf",
+          "type": "application/pdf",
+          "size": 513727,
+          "path": "evidence/judging/BIG-Innovation-2027-Judge-Letter-2026-12-16.pdf",
+          "preview": "evidence/judging/previews/BIG-Innovation-2027-Judge-Letter-2026-12-16.jpg"
+        },
         {
           "name": "BIG-Innovation-2027-Judge-Assignment-2026-12-07-p1.jpg",
           "type": "image/jpeg",
