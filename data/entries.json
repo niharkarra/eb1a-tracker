@@ -1887,6 +1887,12 @@
           "type": "image/jpeg",
           "size": 100352,
           "path": "evidence/authorship/IIP-Energy-Intelligence-with-AI-Cover.jpeg"
+        },
+        {
+          "name": "IIP-Energy-Intelligence-Editorial-Board-2026-12-17.png",
+          "type": "image/png",
+          "size": 97487,
+          "path": "evidence/authorship/IIP-Energy-Intelligence-Editorial-Board-2026-12-17.png"
         }
       ],
       "group": "Book chapters"
