@@ -2349,7 +2349,7 @@
       "group": "Published technical content",
       "status": "ready",
       "date": "2026-11-22",
-      "summary": "Author of this re:Post article (published November 2026). It explains how to attach a Kiro profile to a member account's Identity Center when Kiro selects the organization-level instance by default. As of 17 December 2026 the article shows 225 views on AWS re:Post, with Nihar named as the author.",
+      "summary": "Author of this re:Post article (published November 2026). It explains how to attach a Kiro profile to a member account's Identity Center when Kiro selects the organization-level instance by default. As of 17 December 2026 the article shows 226 views on AWS re:Post, with Nihar named as the author.",
       "impact": "Original solution for a Kiro identity-configuration problem that the product console does not address.",
       "links": [
         "https://repost.aws/articles/ARnoDSUFAgQkCRquMNCrRGvw/how-to-configure-kiro-with-an-account-level-iam-identity-center-when-an-organization-level-instance-exists"
