@@ -2383,7 +2383,7 @@
       "group": "Published technical content",
       "status": "ready",
       "date": "2026-07-30",
-      "summary": "Author of this re:Post article. It identifies the cause of a sign-in redirect loop (an Identity Center application that requires assignments but has none, or a restrictive customer-managed KMS key) and gives two verified fixes. As of 17 December 2026 the article shows 499 views on AWS re:Post, with Nihar named as the author.",
+      "summary": "Author of this re:Post article. It identifies the cause of a sign-in redirect loop (an Identity Center application that requires assignments but has none, or a restrictive customer-managed KMS key) and gives two verified fixes. As of 17 December 2026 the article shows 500 views on AWS re:Post, with Nihar named as the author.",
       "impact": "Root-cause analysis and fix for a sign-in failure affecting Kiro enterprise customers.",
       "links": [
         "https://repost.aws/articles/AR8rAx-pcOS2O5OkB0s_4uaw/how-to-resolve-kiro-web-app-redirecting-to-q-developer-page"
@@ -2412,7 +2412,7 @@
       "group": "Published technical content",
       "status": "ready",
       "date": "2026-07-05",
-      "summary": "Author of this re:Post article. It explains why the unsubscribe option is hidden (no Kiro profile in the subscription's region) and walks customers through cancelling to stop billing. As of 17 December 2026 the article shows 481 views on AWS re:Post, with Nihar named as the author.",
+      "summary": "Author of this re:Post article. It explains why the unsubscribe option is hidden (no Kiro profile in the subscription's region) and walks customers through cancelling to stop billing. As of 17 December 2026 the article shows 484 views on AWS re:Post, with Nihar named as the author.",
       "impact": "Practical guidance that resolves a common billing problem for Amazon Q Developer customers.",
       "links": [
         "https://repost.aws/articles/ARW81Qt3yARRu5QRUAp-G8oQ/how-to-cancel-unsubscribe-your-amazon-q-developer-pro-subscription"
