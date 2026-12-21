@@ -203,7 +203,7 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
   /* Numbers and labels sit on the same lines in every column, even when one column is taller. */
   .cites .cs-stat { justify-content: flex-start; padding-top: 14px; }
   .cites .cs-stat .cs-num { height: 2rem; display: flex; align-items: flex-end; }
-  .cites .cs-break { display: grid; grid-template-columns: repeat(2, max-content); gap: 5px 6px; margin-top: 5px; font-size: .66rem; font-weight: 600; opacity: .9; white-space: nowrap; }
+  .cites .cs-break { display: flex; flex-wrap: nowrap; gap: 6px; margin-top: 5px; font-size: .66rem; font-weight: 600; opacity: .9; white-space: nowrap; }
   .cites .cs-break span { padding: 1px 7px; border-radius: 999px; background: rgb(255 255 255 / .14); }
   .cites .cs-break b { font-weight: 800; }
   .cites .cs-stat.main .cs-num { font-size: 2rem; background: linear-gradient(180deg, #fff 0%, #fde68a 100%); -webkit-background-clip: text; background-clip: text; }
@@ -214,6 +214,7 @@ window.__early = { entries: fetch('data/entries.json', { cache: 'no-cache' }).ca
     .cites .src { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; border-right: 0; border-bottom: 1px solid rgb(255 255 255 / .22); }
     .cites .cs-stat { min-width: 0; padding: 10px 12px; }
     .cites .cs-stat.arts { grid-column: 1 / -1; border-bottom: 1px solid rgb(255 255 255 / .16); }
+    .cites .cs-break { flex-wrap: wrap; }
     .cites .cs-stat.arts + .cs-stat { border-left: 0; }
     .cites .arrow { display: none; }
   }
