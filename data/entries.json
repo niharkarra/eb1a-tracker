@@ -2349,7 +2349,7 @@
       "group": "Published technical content",
       "status": "ready",
       "date": "2026-11-22",
-      "summary": "Author of this re:Post article (published November 2026). It explains how to attach a Kiro profile to a member account's Identity Center when Kiro selects the organization-level instance by default. As of 21 December 2026 the article shows 233 views on AWS re:Post, with Nihar named as the author.",
+      "summary": "Author of this re:Post article (published November 2026). It explains how to attach a Kiro profile to a member account's Identity Center when Kiro selects the organization-level instance by default. As of 21 December 2026 the article shows 238 views on AWS re:Post, with Nihar named as the author.",
       "impact": "Original solution for a Kiro identity-configuration problem that the product console does not address.",
       "links": [
         "https://repost.aws/articles/ARnoDSUFAgQkCRquMNCrRGvw/how-to-configure-kiro-with-an-account-level-iam-identity-center-when-an-organization-level-instance-exists"
@@ -2383,7 +2383,7 @@
       "group": "Published technical content",
       "status": "ready",
       "date": "2026-07-30",
-      "summary": "Author of this re:Post article. It identifies the cause of a sign-in redirect loop (an Identity Center application that requires assignments but has none, or a restrictive customer-managed KMS key) and gives two verified fixes. As of 21 December 2026 the article shows 509 views on AWS re:Post, with Nihar named as the author.",
+      "summary": "Author of this re:Post article. It identifies the cause of a sign-in redirect loop (an Identity Center application that requires assignments but has none, or a restrictive customer-managed KMS key) and gives two verified fixes. As of 21 December 2026 the article shows 515 views on AWS re:Post, with Nihar named as the author.",
       "impact": "Root-cause analysis and fix for a sign-in failure affecting Kiro enterprise customers.",
       "links": [
         "https://repost.aws/articles/AR8rAx-pcOS2O5OkB0s_4uaw/how-to-resolve-kiro-web-app-redirecting-to-q-developer-page"
