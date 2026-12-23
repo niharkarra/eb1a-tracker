@@ -1909,7 +1909,7 @@
       "criterion": "authorship",
       "status": "ready",
       "date": "2026",
-      "summary": "Edited book published by Iterative International Publishers in the IIP Series, Volume 6 (published 24 November 2026), E-ISBN 978-81-6430-322-9, DOI 10.58532/nbennurV6B3568. Nihar is co-author, with Rakesh Kumar Agrawal and Wasim Mohammed Amin Tambe, of 15 of its 16 chapters (Chapters 2–16), and is listed on the book's editorial board. The chapters cover AI for energy forecasting, cyber-resilience benchmarking, DevSecOps for cloud-native energy systems, AI governance, digital twins and human-in-the-loop control. Each chapter also has its own DOI (10.58532/nbennurV6B3568C2 to C16). IIP Series issued Nihar a Certificate of Recognition as Editor of the book (publication date 24 November 2026, E-ISBN 978-81-6430-322-9, DOI 10.58532/nbennurV6B3568), and its publication team emailed the completed-publication notice with the book and DOI links.",
+      "summary": "Edited book published by Iterative International Publishers in the IIP Series, Volume 6 (published 24 November 2026), E-ISBN 978-81-6430-322-9, DOI 10.58532/nbennurV6B3568. Nihar is co-author, with Rakesh Kumar Agrawal and Wasim Mohammed Amin Tambe, of 15 of its 16 chapters (Chapters 2–16), and is listed on the book's editorial board. The chapters cover AI for energy forecasting, cyber-resilience benchmarking, DevSecOps for cloud-native energy systems, AI governance, digital twins and human-in-the-loop control. Each chapter also has its own DOI (10.58532/nbennurV6B3568C2 to C16). IIP Series issued Nihar a Certificate of Recognition as Editor of the book (publication date 24 November 2026, E-ISBN 978-81-6430-322-9, DOI 10.58532/nbennurV6B3568), and its publication team emailed the completed-publication notice with the book and DOI links. The IIP Series chapter certificates for all 15 of Nihar's chapters (Chapters 2 to 16, each with its own DOI 10.58532/nbennurV6B3568C2 to C16 and the 24 November 2026 publication date) are attached.",
       "impact": "A book-length body of work on reproducible and secure AI for energy systems, with a DOI for each chapter.",
       "links": [
         "https://doi.org/10.58532/nbennurV6B3568",
@@ -1946,6 +1946,96 @@
           "type": "image/png",
           "size": 97487,
           "path": "evidence/authorship/IIP-Energy-Intelligence-Editorial-Board-2026-12-17.png"
+        },
+        {
+          "name": "IIP-Chapter-02-Certificate-Energy-Intelligence-with-AI-Concepts-Architectures-and-Chall.pdf",
+          "type": "application/pdf",
+          "size": 666408,
+          "path": "evidence/authorship/IIP-Chapter-02-Certificate-Energy-Intelligence-with-AI-Concepts-Architectures-and-Chall.pdf"
+        },
+        {
+          "name": "IIP-Chapter-03-Certificate-Bio-Quantum-Energy-Brain-BQEB-A-Unified-Research-Framework.pdf",
+          "type": "application/pdf",
+          "size": 667801,
+          "path": "evidence/authorship/IIP-Chapter-03-Certificate-Bio-Quantum-Energy-Brain-BQEB-A-Unified-Research-Framework.pdf"
+        },
+        {
+          "name": "IIP-Chapter-04-Certificate-BQEB-Data-A-Research-Foundation-for-Energy-Intelligence.pdf",
+          "type": "application/pdf",
+          "size": 665914,
+          "path": "evidence/authorship/IIP-Chapter-04-Certificate-BQEB-Data-A-Research-Foundation-for-Energy-Intelligence.pdf"
+        },
+        {
+          "name": "IIP-Chapter-05-Certificate-Reproducibility-First-Architecture-for-Energy-AI.pdf",
+          "type": "application/pdf",
+          "size": 665957,
+          "path": "evidence/authorship/IIP-Chapter-05-Certificate-Reproducibility-First-Architecture-for-Energy-AI.pdf"
+        },
+        {
+          "name": "IIP-Chapter-06-Certificate-Benchmarking-Energy-Intelligence-From-Forecasting-to-Trustwo.pdf",
+          "type": "application/pdf",
+          "size": 667179,
+          "path": "evidence/authorship/IIP-Chapter-06-Certificate-Benchmarking-Energy-Intelligence-From-Forecasting-to-Trustwo.pdf"
+        },
+        {
+          "name": "IIP-Chapter-07-Certificate-BQEB-ForecastBench-Reproducible-Energy-Forecasting.pdf",
+          "type": "application/pdf",
+          "size": 666256,
+          "path": "evidence/authorship/IIP-Chapter-07-Certificate-BQEB-ForecastBench-Reproducible-Energy-Forecasting.pdf"
+        },
+        {
+          "name": "IIP-Chapter-08-Certificate-Foundation-Models-for-Energy-Forecasting.pdf",
+          "type": "application/pdf",
+          "size": 665675,
+          "path": "evidence/authorship/IIP-Chapter-08-Certificate-Foundation-Models-for-Energy-Forecasting.pdf"
+        },
+        {
+          "name": "IIP-Chapter-09-Certificate-BQEB-SecBench-Cyber-Resilience-Benchmarking-for-Energy-Syste.pdf",
+          "type": "application/pdf",
+          "size": 666361,
+          "path": "evidence/authorship/IIP-Chapter-09-Certificate-BQEB-SecBench-Cyber-Resilience-Benchmarking-for-Energy-Syste.pdf"
+        },
+        {
+          "name": "IIP-Chapter-10-Certificate-DevSecOps-and-Cross-Layer-Cyber-Risk-Intelligence-for-Cloud-.pdf",
+          "type": "application/pdf",
+          "size": 666720,
+          "path": "evidence/authorship/IIP-Chapter-10-Certificate-DevSecOps-and-Cross-Layer-Cyber-Risk-Intelligence-for-Cloud-.pdf"
+        },
+        {
+          "name": "IIP-Chapter-11-Certificate-AI-Governance-Evidence-and-Scientific-Lineage.pdf",
+          "type": "application/pdf",
+          "size": 664440,
+          "path": "evidence/authorship/IIP-Chapter-11-Certificate-AI-Governance-Evidence-and-Scientific-Lineage.pdf"
+        },
+        {
+          "name": "IIP-Chapter-12-Certificate-Digital-Twins-for-Intelligent-Energy-Systems.pdf",
+          "type": "application/pdf",
+          "size": 666059,
+          "path": "evidence/authorship/IIP-Chapter-12-Certificate-Digital-Twins-for-Intelligent-Energy-Systems.pdf"
+        },
+        {
+          "name": "IIP-Chapter-13-Certificate-TwinAgentBench-Multi-Agent-Intelligence-for-Energy-Systems.pdf",
+          "type": "application/pdf",
+          "size": 666526,
+          "path": "evidence/authorship/IIP-Chapter-13-Certificate-TwinAgentBench-Multi-Agent-Intelligence-for-Energy-Systems.pdf"
+        },
+        {
+          "name": "IIP-Chapter-14-Certificate-Human-in-the-Loop-Autonomous-Energy-Systems.pdf",
+          "type": "application/pdf",
+          "size": 665868,
+          "path": "evidence/authorship/IIP-Chapter-14-Certificate-Human-in-the-Loop-Autonomous-Energy-Systems.pdf"
+        },
+        {
+          "name": "IIP-Chapter-15-Certificate-Integrating-BQEB-Intelligence-Across-the-Energy-Lifecycle.pdf",
+          "type": "application/pdf",
+          "size": 665299,
+          "path": "evidence/authorship/IIP-Chapter-15-Certificate-Integrating-BQEB-Intelligence-Across-the-Energy-Lifecycle.pdf"
+        },
+        {
+          "name": "IIP-Chapter-16-Certificate-Future-Directions-Toward-Autonomous-Adaptive-and-Resilient-E.pdf",
+          "type": "application/pdf",
+          "size": 666806,
+          "path": "evidence/authorship/IIP-Chapter-16-Certificate-Future-Directions-Toward-Autonomous-Adaptive-and-Resilient-E.pdf"
         }
       ],
       "group": "Book chapters"
