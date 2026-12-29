@@ -14,6 +14,7 @@ and the banner totals come from data/citations.json (scripts/update_citations.py
 A failed or blocked fetch in --live leaves the old value in place.
 """
 import datetime
+import time
 import json
 import pathlib
 import re
@@ -44,10 +45,17 @@ def apply_resume(html, c):
     return re.sub(r'(<b data-count="(\w+)">)[^<]*(</b>)', sub, html)
 
 
-def fetch(url):
+def fetch(url, tries=3):
+    """Fetch a page, retrying: re:Post sometimes returns a stripped page on the first hit."""
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read().decode("utf-8", "replace")
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read().decode("utf-8", "replace")
+        except Exception:
+            if attempt == tries - 1:
+                raise
+            time.sleep(2 * (attempt + 1))
 
 
 def long_date(d):
@@ -60,7 +68,13 @@ def refresh_live(entries):
     notes = []
 
     def first_int(url, pattern):
-        return int(re.search(pattern, fetch(url)).group(1))
+        # re:Post sometimes serves a stripped page without the count; retry before giving up.
+        for attempt in range(3):
+            m = re.search(pattern, fetch(url))
+            if m:
+                return int(m.group(1))
+            time.sleep(2 * (attempt + 1))
+        raise ValueError(f"count not found on {url}")
 
     def update(e, label, pattern_text, value, repl):
         """Rewrite one quoted number in the summary; note the change."""

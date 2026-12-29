@@ -2557,7 +2557,7 @@
       "group": "Published technical content",
       "status": "ready",
       "date": "2026-06-23",
-      "summary": "Author of this re:Post article. It covers onboarding Kiro Enterprise from the management or a member account and explains why existing AssumeRole workflows are unaffected. As of 28 December 2026 the article shows 842 views on AWS re:Post, with Nihar named as the author.",
+      "summary": "Author of this re:Post article. It covers onboarding Kiro Enterprise from the management or a member account and explains why existing AssumeRole workflows are unaffected. As of 29 December 2026 the article shows 842 views on AWS re:Post, with Nihar named as the author.",
       "impact": "Architecture guidance for enterprises adopting Kiro across multiple AWS accounts.",
       "links": [
         "https://repost.aws/articles/AR275kg6NETeqZ0Ju445zpfw/how-do-i-set-up-aws-kiro-enterprise-subscription-when-using-a-cross-account-iam-assumerole-architecture"
@@ -2675,7 +2675,7 @@
       "group": "Published technical content",
       "status": "ready",
       "date": "2024-11-19",
-      "summary": "Author of the official AWS Knowledge Center article on resolving the PHP fatal error 'Call to undefined function sqlsrv_connect()' on Elastic Beanstalk PHP platforms that connect to Microsoft SQL Server. The article provides an .ebextensions script that installs the Microsoft ODBC driver and the SQLSRV/PDO_SQLSRV extensions on Amazon Linux. As of 28 December 2026 the AWS Knowledge Center page shows 2 upvotes. It is published as AWS Official content, which carries no individual byline.",
+      "summary": "Author of the official AWS Knowledge Center article on resolving the PHP fatal error 'Call to undefined function sqlsrv_connect()' on Elastic Beanstalk PHP platforms that connect to Microsoft SQL Server. The article provides an .ebextensions script that installs the Microsoft ODBC driver and the SQLSRV/PDO_SQLSRV extensions on Amazon Linux. As of 29 December 2026 the AWS Knowledge Center page shows 2 upvotes. It is published as AWS Official content, which carries no individual byline.",
       "impact": "Official AWS guidance that lets customers connect PHP applications on Elastic Beanstalk to SQL Server.",
       "links": [
         "https://repost.aws/knowledge-center/elastic-beanstalk-deployment-php-sql"
