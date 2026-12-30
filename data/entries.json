@@ -1909,7 +1909,7 @@
       "criterion": "authorship",
       "status": "ready",
       "date": "2026",
-      "summary": "Edited book published by Iterative International Publishers in the IIP Series, Volume 6 (published 24 November 2026), E-ISBN 978-81-6430-322-9, DOI 10.58532/nbennurV6B3568. Nihar is co-author, with Rakesh Kumar Agrawal and Wasim Mohammed Amin Tambe, of 15 of its 16 chapters (Chapters 2–16), and is listed on the book's editorial board. The chapters cover AI for energy forecasting, cyber-resilience benchmarking, DevSecOps for cloud-native energy systems, AI governance, digital twins and human-in-the-loop control. Each chapter also has its own DOI (10.58532/nbennurV6B3568C2 to C16). IIP Series issued Nihar a Certificate of Recognition as Editor of the book (publication date 24 November 2026, E-ISBN 978-81-6430-322-9, DOI 10.58532/nbennurV6B3568), and its publication team emailed the completed-publication notice with the book and DOI links. The IIP Series chapter certificates for all 15 of Nihar's chapters (Chapters 2 to 16, each with its own DOI 10.58532/nbennurV6B3568C2 to C16 and the 24 November 2026 publication date) are attached.",
+      "summary": "Edited book published by Iterative International Publishers in the IIP Series, Volume 6 (published 24 November 2026), E-ISBN 978-81-6430-322-9, DOI 10.58532/nbennurV6B3568. Nihar is co-author, with Rakesh Kumar Agrawal and Wasim Mohammed Amin Tambe, of 15 of its 16 chapters (Chapters 2–16), and is listed on the book's editorial board. The chapters cover AI for energy forecasting, cyber-resilience benchmarking, DevSecOps for cloud-native energy systems, AI governance, digital twins and human-in-the-loop control. Each chapter has its own DOI (10.58532/nbennurV6B3568C2 to C16). Attached are IIP Series' Certificate of Recognition naming Nihar as Editor of the book, a chapter certificate for each of his 15 chapters, and the publication team's completed-publication notice.",
       "impact": "A book-length body of work on reproducible and secure AI for energy systems, with a DOI for each chapter.",
       "links": [
         "https://doi.org/10.58532/nbennurV6B3568",
@@ -2499,7 +2499,7 @@
       "group": "Published technical content",
       "status": "ready",
       "date": "2026-07-30",
-      "summary": "Author of this re:Post article. It identifies the cause of a sign-in redirect loop (an Identity Center application that requires assignments but has none, or a restrictive customer-managed KMS key) and gives two verified fixes. As of 29 December 2026 the article shows 539 views on AWS re:Post, with Nihar named as the author.",
+      "summary": "Author of this re:Post article. It identifies the cause of a sign-in redirect loop (an Identity Center application that requires assignments but has none, or a restrictive customer-managed KMS key) and gives two verified fixes. As of 29 December 2026 the article shows 542 views on AWS re:Post, with Nihar named as the author.",
       "impact": "Root-cause analysis and fix for a sign-in failure affecting Kiro enterprise customers.",
       "links": [
         "https://repost.aws/articles/AR8rAx-pcOS2O5OkB0s_4uaw/how-to-resolve-kiro-web-app-redirecting-to-q-developer-page"
@@ -2528,7 +2528,7 @@
       "group": "Published technical content",
       "status": "ready",
       "date": "2026-07-05",
-      "summary": "Author of this re:Post article. It explains why the unsubscribe option is hidden (no Kiro profile in the subscription's region) and walks customers through cancelling to stop billing. As of 29 December 2026 the article shows 516 views on AWS re:Post, with Nihar named as the author.",
+      "summary": "Author of this re:Post article. It explains why the unsubscribe option is hidden (no Kiro profile in the subscription's region) and walks customers through cancelling to stop billing. As of 29 December 2026 the article shows 517 views on AWS re:Post, with Nihar named as the author.",
       "impact": "Practical guidance that resolves a common billing problem for Amazon Q Developer customers.",
       "links": [
         "https://repost.aws/articles/ARW81Qt3yARRu5QRUAp-G8oQ/how-to-cancel-unsubscribe-your-amazon-q-developer-pro-subscription"
@@ -2557,7 +2557,7 @@
       "group": "Published technical content",
       "status": "ready",
       "date": "2026-06-23",
-      "summary": "Author of this re:Post article. It covers onboarding Kiro Enterprise from the management or a member account and explains why existing AssumeRole workflows are unaffected. As of 29 December 2026 the article shows 842 views on AWS re:Post, with Nihar named as the author.",
+      "summary": "Author of this re:Post article. It covers onboarding Kiro Enterprise from the management or a member account and explains why existing AssumeRole workflows are unaffected. As of 29 December 2026 the article shows 845 views on AWS re:Post, with Nihar named as the author.",
       "impact": "Architecture guidance for enterprises adopting Kiro across multiple AWS accounts.",
       "links": [
         "https://repost.aws/articles/AR275kg6NETeqZ0Ju445zpfw/how-do-i-set-up-aws-kiro-enterprise-subscription-when-using-a-cross-account-iam-assumerole-architecture"
